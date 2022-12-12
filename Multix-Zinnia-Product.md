@@ -1,1 +1,0 @@
-# Multix Zinnia Product
