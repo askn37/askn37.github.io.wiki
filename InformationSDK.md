@@ -58,7 +58,7 @@
 |-|-|-|-|-|-|
 |megaAVR-0
 ||28|ATmega808|ATmega1608|ATmega3208|__ATmega4808__
-||32|ATmega808|ATmega1608|ATmega3208|ATmega4808
+||32|ATmega808|ATmega1608|ATmega3208|__ATmega4808__
 ||40|         |          |          |__ATmega4809__
 ||48|ATmega809|ATmega1609|ATmega3209|__ATmega4809__
 
