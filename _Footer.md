@@ -1,4 +1,4 @@
-#
+# Copyright and Contact
 
 Twitter: [@askn37](https://twitter.com/askn37) \
 GitHub: [https://github.com/askn37/](https://github.com/askn37/) \
