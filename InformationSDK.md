@@ -8,6 +8,15 @@
 - 目的のアーキテクチャを選択して「インストール」\
    `megaAVR` `modernAVR` `reduceAVR`
 
+### Developer Preview
+
+- 上記リンクは更新がある程度まとまってから差し替えられるため、公開リポジトリより古い場合がある。
+なる早で Arduino IDE に更新を取り込みたい場合は、下記リンクを使用されたい。
+  - [`https://askn37.github.io/package_multix_zinnia_index_preview.json`](https://askn37.github.io/package_multix_zinnia_index_preview.json)
+
+> `main`リポジトリがそのまま主開発ブランチで、ある程度の区切り毎に`vX.Y.Z`ブランチが記録されるスタイル。\
+> 現在活性化中なのは `v0.0.nn` : 主に文書拡充修正
+
 ## 対応するホストOS
 
 - Windows (32bit/64bit)
