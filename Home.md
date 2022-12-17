@@ -7,8 +7,8 @@
 - Core Modules リファレンス
   - [Macro_API](https://github.com/askn37/askn37.github.io/wiki/Macro_API)
   - [Micro_API](https://github.com/askn37/askn37.github.io/wiki/Micro_API)
-  - HarfUART
-  - TWIM
+  - [HarfUART](https://github.com/askn37/askn37.github.io/wiki/HarfUART)
+  - [TWIM](https://github.com/askn37/askn37.github.io/wiki/TWIM)
 - Core Libraries リファレンス
   - FlashNVM
   - FontSets
@@ -26,3 +26,5 @@
   - M5_OLED_SH1107
   - M5_TOF_VL53L0X
 - 様々なサンプルスケッチ
+- Appendix
+  - [modernAVR 周辺機能比較一覧](https://github.com/askn37/askn37.github.io/wiki/Peripheral.md)
