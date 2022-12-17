@@ -94,9 +94,9 @@ void delay_micros (uint32_t _us) {
 `スケッチ.ino`を含むフォルダの絶対パスを保持しているマクロ定数。
 ダブルクォートはされていない。また末尾にパス区切子`/`や`\\`を持たない。
 
-> `スケッチ.ino`以外の、キャッシュされる可能性のあるライブラリファイル中では参照すべきではない。
+- `スケッチ.ino`以外の、キャッシュされる可能性のあるライブラリファイル中では参照すべきではない。
 
-実際の使用例は[[Import_BinFileサンプル]](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Miscellaneous/Import_BinFile)を参照のこと。
+> 実際の使用例は[[Import_BinFileサンプル]](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Miscellaneous/Import_BinFile)を参照のこと。
 
 ## Serial
 
@@ -115,6 +115,10 @@ Serial.begin(CONSOLE_BAUD);
 
 > 複数UART選択可能な場合は`Serial1` `Serial2`等の追加のマクロ定義がある。\
 > 真の（マクロではない）クラスインスタンスには`Serial0A` `Serial0B`等の PORTMUX選択枝番が付いている。
+
+- UARTクラスインスタンス実体（HarfUART）のリンク結合は、リンクプロセスまで遅延される。
+つまりそれを示すマクロがコード中の何処にもないのであれば（結果はコンパイル最適化によって除外され）
+実体もまた結合されないことに注意されたい。
 
 ## SW_BUILTIN
 
