@@ -27,4 +27,4 @@
   - M5_TOF_VL53L0X
 - 様々なサンプルスケッチ
 - Appendix
-  - [modernAVR 周辺機能比較一覧](https://github.com/askn37/askn37.github.io/wiki/Peripheral.md)
+  - [modernAVR 周辺機能比較一覧](https://github.com/askn37/askn37.github.io/wiki/Peripheral)

@@ -60,7 +60,7 @@ Serial.begin(CONSOLE_BAUD);
 > インスタンスが複数あっても同一周辺機能なら同時使用できないことに注意。\
 \
 > どの型番でどの周辺機能が使用できるかは
-[[modernAVR 周辺機能比較一覧]](https://github.com/askn37/askn37.github.io/wiki/Peripheral.md)
+[[modernAVR 周辺機能比較一覧]](https://github.com/askn37/askn37.github.io/wiki/Peripheral)
 を参照のこと。
 
 ## HarfUART_Class& HarfUART_Class::begin (const uint32\_t \_baudrate)

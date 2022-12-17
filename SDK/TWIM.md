@@ -94,7 +94,7 @@ TWIM_Class Wire1D {&TWI1, &_portmux_twi1d}; /* TWI1_ALT_3 */
 > インスタンスが複数あっても同一周辺機能なら同時使用できないことに注意。\
 \
 > どの型番でどの周辺機能が使用できるかは
-[[modernAVR 周辺機能比較一覧]](https://github.com/askn37/askn37.github.io/wiki/Peripheral.md)
+[[modernAVR 周辺機能比較一覧]](https://github.com/askn37/askn37.github.io/wiki/Peripheral)
 を参照のこと。
 
 ## TWIM_Class& TWIM_Class::begin (const uint32_t \_baudrate = 100000L, bool \_pullup = true)
