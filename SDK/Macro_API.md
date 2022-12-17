@@ -36,7 +36,7 @@ int main (void) {
 タイマーイベントを駆動させたり、
 タイムスライスを切り替えるような場合に使われる。
 
-__協調マルチタスク__ の実装については
+__協調的マルチタスク__ の実装については
 [[TaskChangerサンプル]](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/TaskChanger)が詳しい。
 
 # \<api/macro_api.h\>
