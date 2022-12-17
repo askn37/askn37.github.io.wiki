@@ -1,18 +1,4 @@
-# Macro_API
-
-`Macro_API`はマクロによって Arduino標準API の一部を模倣する。
-これによって少なくとも`Blink.ino`はエラーなくビルドすることが出来る。
-
-`Macro_API`は普通`<Arduino.h>`に拠ってインクルードされるため
-`スケッチ.ino`では既定で（強制的に）組み込まれている。
-この挙動を抑制するには事前に`ENABLE_MACRO_API`を
-未定義（`#undef ENABLE_MACRO_API`）とするか、
-`DISABLE_MACRO_API`を定義する。
-
-その他の`C言語.c` `C++言語.cpp` `アセンブラ.S`ファイルについてはそうではない。
-明示的にインクルード文を書かなければ使用されない。
-
-## \<api/macro_api.h\>
+# \<api/macro_api.h\>
 
 Macro/Micro API導入ヘッダ。
 Arduino互換APIに準じた機能別名を提供し、
@@ -30,7 +16,17 @@ AVR-LIBCのうち多用する一部も一括して組み込む。
 
 > `<avr/io.h>` `<variant.h>` はボード定義依存。
 
-### 別名マクロ
+- `Macro_API`はマクロによって Arduino標準API の一部を模倣する。
+これによって少なくとも`Blink.ino`はエラーなくビルドすることが出来る。
+- `Macro_API`は普通`<Arduino.h>`に拠ってインクルードされるため
+`スケッチ.ino`では既定で（強制的に）組み込まれている。
+この挙動を抑制するには事前に`ENABLE_MACRO_API`を
+未定義（`#undef ENABLE_MACRO_API`）とするか、
+`DISABLE_MACRO_API`を定義する。
+- その他の`C言語.c` `C++言語.cpp` `アセンブラ.S`ファイルについてはそうではない。
+明示的にインクルード文を書かなければ使用されない。
+
+## 別名マクロ
 
 以下の別名マクロは事前に`DISABLE_ALIAS_<大文字別名>`が定義されていると個別に無効化出来る。
 
@@ -49,7 +45,7 @@ AVR-LIBCのうち多用する一部も一括して組み込む。
 > マクロなので他の同名関数は`namespace` `class`メンバーにも関係なく、こちらで上書きされることに注意。\
 > この場合別名マクロを無効化しないと、意図しないコードが出力あるいはエラーになることだろう。
 
-### #define NIMEM \_\_attribute__ ((section (".noinit")))
+## #define NIMEM \_\_attribute__ ((section (".noinit")))
 
 この属性を付加した SRAMデータ領域宣言は、スタートアップコードで初期化されないことを保証する。
 暗黙のゼロ初期化もされない。
@@ -58,7 +54,7 @@ AVR-LIBCのうち多用する一部も一括して組み込む。
 char sram_store[128] NIMEM;
 ```
 
-### #define ROMEM \_\_attribute__ ((section (".progmem.nvm")))
+## #define ROMEM \_\_attribute__ ((section (".progmem.nvm")))
 
 この属性を付加した データ領域宣言は、初期値を与えてフラッシュメモリ領域に配置される。必然的に`const`を併用する。
 読込アクセス方法は`PGMEM`属性に同じ。
@@ -68,7 +64,7 @@ char sram_store[128] NIMEM;
 const char message[] ROMEM = "Hello World!";
 ```
 
-### #define NVMEM \_\_attribute__ ((section (".nvmem")))
+## #define NVMEM \_\_attribute__ ((section (".nvmem")))
 
 この属性を付加した データ領域宣言は、__初期値を与えずに__ フラッシュメモリ領域に配置される。
 最終出力HEX/binファイルには含まれない。
@@ -81,7 +77,7 @@ char storage[] NVMEM;
 > 自己フラッシュメモリ書換領域を事前予約および型宣言するために使用する。\
 > 当該機能を使用しない場合は単に無意味なスペースを費やすに過ぎない。
 
-### #define PGM_ALIGN alignas(PROGMEM_PAGE_SIZE)
+## #define PGM_ALIGN alignas(PROGMEM_PAGE_SIZE)
 
 領域宣言に付加するとそれを（ボード選択に依存する）フラッシュメモリページ境界に合わせる。
 `PGMEM` `ROMEM` `NVMEM` と同時に使用できる。
@@ -95,7 +91,7 @@ char object1[33] PGMEM PGM_ALIGN;
 char object2[33] PGMEM PGM_ALIGN;
 ```
 
-### #define PAGE_ALIGN(sect)
+## #define PAGE_ALIGN(sect)
 
 後続の指定セクションに属す領域宣言を（ボード選択に依存する）フラッシュメモリページ境界に合わせる。
 セクション名は `".text"` `".progmem"` `".nvmem"` が有効。
@@ -111,7 +107,7 @@ char object1[33] PGMEM;
 char object2[33] PGMEM;
 ```
 
-### #define \_\_DEPLOY(S)
+## #define \_\_DEPLOY(S)
 
 多重参照されたマクロ内容を、マクロ名に変換する。変換後のマクロ名が未定義ならエラー。
 
@@ -120,7 +116,7 @@ char object2[33] PGMEM;
 ISR(_vector(__DEPLOY(USE_NMI))) {...} /* NMI_vector と解釈される */
 ```
 
-### #define \_\_QUOTE(S)
+## #define \_\_QUOTE(S)
 
 引数をダブルクォート文字列に書き換える。
 
@@ -128,7 +124,7 @@ ISR(_vector(__DEPLOY(USE_NMI))) {...} /* NMI_vector と解釈される */
 IMPORT_BINFILE(".progmem", FooBin, __QUOTE(SKETCH_PATH) "/" "foo.bin");
 ```
 
-### #define IMPORT_BINFILE(sect, sym, file)
+## #define IMPORT_BINFILE(sect, sym, file)
 
 指定のバイナリファイルを指定セクションに取り込んで、指定のシンボルを名付ける。
 ファイルパスは絶対パス文字列でなければならない。
@@ -145,7 +141,7 @@ const size_t _sizeof_FooBin = FooBin_end - FooBin; // ファイルサイズに�
 
 > 実際の使用例は[[Import_BinFileサンプル]](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Miscellaneous/Import_BinFile)を参照のこと。
 
-### #define IMPORT_BINFILE_PART(sect, sym, file, ofs, siz)
+## #define IMPORT_BINFILE_PART(sect, sym, file, ofs, siz)
 
 指定のバイナリファイルを指定セクションに取り込んで、指定のシンボルを名付ける。
 ファイルパスは絶対パス文字列でなければならない。
@@ -163,17 +159,17 @@ const size_t _sizeof_FooBinDat = (FooBinDat_end - FooBinDat); // これは'siz'�
 
 > 実際の使用例は[[Import_BinFileサンプル]](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Miscellaneous/Import_BinFile)を参照のこと。
 
-## \<api/delay_busywait.h\>
+# \<api/delay_busywait.h\>
 
-計時器を使わない busy-wait 遅延ループ。
+計時器周辺機能を使わない busy-wait 遅延ループ。
 故に割込禁止中でも動作するが、割込禁止でない場合は他の割込の影響を受ける。
 時間精度はコンパイル時に決定される静的な F_CPU マクロ定数に依存する。
 
-有効なら`ENABLE_DELAY_BUSYWAIT`マクロが1に定義される
+このヘッダが有効なら`ENABLE_DELAY_BUSYWAIT`マクロが1に定義される
 
 > AVR-GCC固有ビルトイン関数`__builtin_avr_delay_cycles`で実装されている。
 
-### void delay\_micros (uint32\_t \_us)
+## void delay\_micros (uint32\_t \_us)
 
 マイクロ秒単位指定。
 引数はコンパイル時に決定される静的な定数でなければならず、変数での可変サイクル数は支援されない。
@@ -187,7 +183,7 @@ delay_micros(1000);
 
 > `MacroAPI`有効化時は`delayMicroseconds()`の別名でも使える。
 
-### void delay\_millis (uint32\_t \_ms)
+## void delay\_millis (uint32\_t \_ms)
 
 ミリ秒単位指定。
 引数はコンパイル時に決定される静的な定数でなければならず、変数での可変サイクル数は支援されない。
@@ -201,13 +197,13 @@ delay_millis(1000);
 
 > `MacroAPI`有効化時は`delay()`の別名でも使える。
 
-### extern void _busy_loop_3_8 (uint8_t _count)
+## extern void _busy_loop_3_8 (uint8_t _count)
 
-### extern void _busy_loop_4_8 (uint8_t _count)
+## extern void _busy_loop_4_8 (uint8_t _count)
 
-### extern void _busy_loop_4_16 (uint16_t _count)
+## extern void _busy_loop_4_16 (uint16_t _count)
 
-### extern void _busy_loop_5_16 (uint16_t _count)
+## extern void _busy_loop_5_16 (uint16_t _count)
 
 アセンブラで書かれた特殊な busy-wait 遅延ループ。引数は指定幅の動的変数でも良い。
 "CPUサイクル数×指定値＋α" の遅延を生成する。
@@ -219,28 +215,28 @@ _busy_loop_3_8(w);
 
 > これらは特殊なタイミング調整用途で、普通には使用されない。__reduceAVR__ にも対応する。
 
-## \<api/macro_digital.h\>
+# \<api/macro_digital.h\>
 
 外部ピン入出力操作のためのマクロ宣言。
 `ENABLE_MACRO_API`が有効であれば別名も使用できる。
 
-有効なら`ENABLE_MACRO_DIGITAL`マクロが1に定義される
+このヘッダが有効なら`ENABLE_MACRO_DIGITAL`マクロが1に定義される
 
 依存性： `<variant.h>`
 
-### #define pinModeMacro(PIN_NAME, STATE)
+## #define pinModeMacro(PIN_NAME, STATE)
 
 - `STATE` := `INPUT` | `OUTPUT` | `INPUT_PULLUP`
 
-### #define digitalWriteMacro(PIN_NAME, STATE)
+## #define digitalWriteMacro(PIN_NAME, STATE)
 
 - `STATE` := `LOW` | `HIGH` | `TOGGLE`
 
-### #define digitalReadMacro(PIN_NAME)
+## #define digitalReadMacro(PIN_NAME)
 
 - Return: (boolean) 0 or not 0
 
-### #define openDrainWriteMacro(PIN_NAME, STATE)
+## #define openDrainWriteMacro(PIN_NAME, STATE)
 
 - `STATE` := `LOW` | `HIGH` | `TOGGLE`
 
@@ -297,7 +293,7 @@ MCU初期化した場合の外部端子既定状態は
 その前に`pinMode()`あるいは`pinControlRegister()`
 でデジタル入力を許可しなければならない。
 
-### #define pinControlRegister(PIN\_NAME)
+## #define pinControlRegister(PIN\_NAME)
 
 PIN_NAME に対応する`PORTx.PINnCTRL`レジスタを指すショートカット。
 右辺にも左辺にも書ける。
@@ -310,7 +306,7 @@ pinControlRegister(PIN_PA7) = PORT_PULLUPEN_bm;
 
 > __reduceAVR__ でこれは機能しない。
 
-### #define pinPosition(PIN\_NAME)
+## #define pinPosition(PIN\_NAME)
 
 PIN_NAME に対応する`PINn_bp`値を返す。
 
@@ -319,7 +315,7 @@ portRegister(PIN_PA4).OUT &= ~_BV( pinPosition(PIN_PA4) );
 /* digitalWriteMacro(PIN_PA4, LOW) に同等 */
 ```
 
-### #define portIntrruptVector(PIN\_NAME)
+## #define portIntrruptVector(PIN\_NAME)
 
 PIN_NAME に対応する`PORTx_PORT_vect`ラベルを指す別名。
 外部ポート群割込を宣言する際に使う。
@@ -344,7 +340,7 @@ ISR( portIntrruptVector(PIN_SPI0_SS) ) {
 > 旧世代AVRと違って modernAVR 世代では割込完了フラグをクリアする必要があることに注意。\
 > 多重マクロ参照は`__DEPLOY()`の展開補助が必要な場合がある。\
 
-### #define portRegister(PIN\_NAME)
+## #define portRegister(PIN\_NAME)
 
 PIN_NAME に対応する```PORTx```群レジスタを指す別名。
 レジスタ名を添えることで右辺にも左辺にも書ける。
