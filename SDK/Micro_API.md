@@ -330,6 +330,8 @@ CPU動作のみ休止し、他の周辺機能はすべて活性状態に置か�
 `<api/HarfUART.h>` や `<api/TWIM.h>` 等で使われる print支援クラス。
 いずれも自身のオブジェクトを返すので、メソッドチェーンを後続できる。
 
+> __reduceAVR__ では実質使用不可
+
 ## Print& ln(...)
 
 `\r\n`を出力する。
@@ -355,6 +357,7 @@ Serial
 .println(number, SIGN, -10)     // 10進符号付き左寄せ10カラム空白埋め出力
 .println(number, ZFILL, 10)     // 10進符号なし右寄せ10カラムゼロ埋め出力
 .println(number, ZFILL|HEX, 4)  // 16進符号なし右寄せ4カラムゼロ埋め出力
+.println(number, ZHEX, 4)       // 同上
 ;
 Serial.println("foo");          // 文字列出力（null文字打ち切り）
 Serial.println(F("bar"));       // 文字列定数出力（const PROGMEM）
@@ -367,6 +370,8 @@ Serial.println(...).flush();    // エラー：これはチェーン出来ない
 
 浮動小数点出力では、指数表現を含む表現範囲外は `inf` または `ovf` で表される。（簡易実装のため）
 
+> __reduceAVR__ では実質使用不可
+
 ## Print& printf("%format", ...)
 
 printfフォーマットに従って出力する。フォーマット文は`F()`マクロで指定しても良い。
@@ -376,10 +381,14 @@ printfライブラリをリンクするため、その分の実装記憶が増�
 浮動小数点表現指示子`%f`は、追加のライブラリ結合を必要とする。\
 __`Build "printf"`__ サブメニューで許可。（最大約2.5K追加）
 
+> __reduceAVR__ では実質使用不可
+
 ## Print& printHex (const uint8\_t* \_source, size\_t \_length, uint8\_t \_separator = 0)
 
 指定のバイト列から指定の長さを読んで、16進HEXダンプリスト出力する。
 `_separator` を略すとベタ書き、文字を指定するとそれをバイト間に挿入する。
+
+> __reduceAVR__ では実質使用不可
 
 ## size\_t write (const uint8\_t* \_buffer, size_t \_length)
 
@@ -430,6 +439,8 @@ Wire.start(OLED_ADDR).write(P(display_init), sizeof(display_init));
 これを継承することで制御が異なる仕様
 （単線半二重やRS485等）
 の`begin()`/`end()`を実装するのに使う。
+
+> 半二重通信用。割込バッファは使用しない。
 
 # \<variant.h\>
 
