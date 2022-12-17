@@ -6,7 +6,7 @@
   - [`https://askn37.github.io/package_multix_zinnia_index.json`](https://askn37.github.io/package_multix_zinnia_index.json)
 - 「ボードマネージャー」ダイアログパネルを開き、検索欄に "multix" と入力
 - 目的のアーキテクチャを選択して「インストール」\
-   `megaAVR` `modernAVR` `reduceAVR`
+  `megaAVR` `modernAVR` `reduceAVR`
 
 ### Developer Preview
 
