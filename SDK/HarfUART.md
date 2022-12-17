@@ -1,4 +1,4 @@
-# <api/HarfUART_Class.h>
+# <api/HarfUART.h>
 
 最小フットプリントの、二線式半二重UART通信`HarfUART_Class`基本クラス。
 Arduino互換APIの`<HardwareSerial.h>`を代替する。
@@ -8,7 +8,7 @@ Arduino互換APIの`<HardwareSerial.h>`を代替する。
 
 > reduceAVR は未対応
 
-有効なら`ENABLE_CLASS_HarfUART_Class`マクロに1が定義される。
+有効なら`ENABLE_CLASS_HarfUART`マクロに1が定義される。
 
 クラスインスタンスは`スケッチ.ino`では自動で設定され、無宣言で使用できる。
 そうでなければ`<peripheral.h>`（`{build.variant}`に置かれている）
