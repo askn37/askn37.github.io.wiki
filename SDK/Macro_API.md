@@ -333,12 +333,16 @@ pinControlRegister(PIN_SPI0_SS) = PORT_ISC_LEVEL_gc;
 /* 割込ハンドラ */
 ISR( portIntrruptVector(PIN_SPI0_SS) ) {
 
-  /* 割込フラグをクリア */
+  /* 割込完了フラグをクリア */
   portRegister(PIN_SPI0_SS).INTFLAGS = _BV( pinPosition(PIN_SPI0_SS) );
 }
 ```
 
-> __reduceAVR__ でこれは機能しない。
+> __reduceAVR__ でこれは機能しない。\
+\
+> 外部ポート群割込は最大8端子がひとつのベクタ/ハンドラを共有することに注意。\
+> 旧世代AVRと違って modernAVR 世代では割込完了フラグをクリアする必要があることに注意。\
+> 多重マクロ参照は`__DEPLOY()`の展開補助が必要な場合がある。\
 
 ### #define portRegister(PIN\_NAME)
 
