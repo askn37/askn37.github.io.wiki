@@ -27,7 +27,7 @@ void loop (void) {
 ## #define Serial Serial0
 
 デフォルトインスタンスを指す`Serial`は通常、`Serial0`を指すエイリアスである。
-更に`Serial０`は普通`Serial0A`を指すように定義されている。
+更に`Serial0`は普通`Serial0A`を指すように定義されている。
 `Serial`はボードサブメニューやブートローダー選択に応じて Arduino IDE によって書換えられる。
 
 `<peripheral.h>`で定まる事前定義は次のようになっている。
