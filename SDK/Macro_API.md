@@ -197,13 +197,13 @@ delay_millis(1000);
 
 > `MacroAPI`有効化時は`delay()`の別名でも使える。
 
-## extern void _busy_loop_3_8 (uint8_t _count)
+## void _busy_loop_3_8 (uint8_t _count)
 
-## extern void _busy_loop_4_8 (uint8_t _count)
+## void _busy_loop_4_8 (uint8_t _count)
 
-## extern void _busy_loop_4_16 (uint16_t _count)
+## void _busy_loop_4_16 (uint16_t _count)
 
-## extern void _busy_loop_5_16 (uint16_t _count)
+## void _busy_loop_5_16 (uint16_t _count)
 
 アセンブラで書かれた特殊な busy-wait 遅延ループ。引数は指定幅の動的変数でも良い。
 "CPUサイクル数×指定値＋α" の遅延を生成する。
@@ -338,7 +338,7 @@ ISR( portIntrruptVector(PIN_SPI0_SS) ) {
 \
 > 外部ポート群割込は最大8端子がひとつのベクタ/ハンドラを共有することに注意。\
 > 旧世代AVRと違って modernAVR 世代では割込完了フラグをクリアする必要があることに注意。\
-> 多重マクロ参照は`__DEPLOY()`の展開補助が必要な場合がある。\
+> 多重マクロ参照は`__DEPLOY()`の展開補助が必要な場合があるので適宜対応のこと。
 
 ## #define portRegister(PIN\_NAME)
 
