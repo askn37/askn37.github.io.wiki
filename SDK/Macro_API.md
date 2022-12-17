@@ -1,3 +1,40 @@
+# \<Arduino.h\>
+
+`スケッチ.ino`からは無条件で組み込まれるC/C++ヘッダファイル。
+他の`C言語.c` `C++言語.cpp`ファイルからは明示的に指定しなければ読み込まれない。
+
+## \_\_attribute\_\_((weak)) void yield (void)
+
+## \_\_attribute\_\_((weak)) void setup (void)
+
+## \_\_attribute\_\_((weak)) void loop (void)
+
+## \_\_attribute\_\_((weak,OS_main)) int main (void)
+
+これらはユーザー関数で再定義可能な標準C関数のスタブ。
+再定義されなければ `main()` は以下の関数で代替され、
+他は空の関数で代替される。
+
+> つまり使用しなくても（typoで関数名を間違えていても）警告にもエラーにもならない。
+
+```c
+int main (void) {
+  initVariant();  /* #include <variant.h> */
+  __builtin_avr_sei();
+  setup();
+  for (;;) loop();
+}
+```
+
+`yield()`は API内では使われていない。
+これは`delay()`を代替する実装での遅延ループ内で
+空き時間に任意のコードを間欠駆動させたり、
+タイマーイベントを駆動させたり、
+タイムスライスを切り替えるような場合に使われる。
+
+__協調マルチタスク__ の実装については
+[[TaskChangerサンプル]](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/TaskChanger)が詳しい。
+
 # \<api/macro_api.h\>
 
 Macro/Micro API導入ヘッダ。
