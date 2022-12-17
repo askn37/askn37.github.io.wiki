@@ -8,7 +8,7 @@ Arduino互換APIの`<HardwareSerial.h>`を代替する。
 
 > reduceAVR は未対応
 
-有効なら`ENABLE_CLASS_HarfUART`マクロに1が定義される。
+有効なら`ENABLE_CLASS_HARFUART`マクロに1が定義される。
 
 クラスインスタンスは`スケッチ.ino`では自動で設定され、無宣言で使用できる。
 そうでなければ`<peripheral.h>`（`{build.variant}`に置かれている）
