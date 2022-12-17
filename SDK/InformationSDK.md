@@ -109,6 +109,12 @@
 > __太字__ は実物確認済\
 > *斜体* は現在未対応（Variant選択なし）
 
+## 関連リンク
+
+- [[Multix Zinnia Product : WiKi]](https://github.com/askn37/askn37.github.io/wiki)
+- [[AVR.JP]](https://avr.jp)(日本語訳)
+- [[AVR-LIBC]](https://cega.jp/avr-libc-jp/)(日本語訳)
+
 ## 許諾
 
 各構成要素はそれぞれ異なる配布ライセンスに属する。条件はそれぞれの規約に従う。
@@ -118,5 +124,6 @@
 - GNU General Public License v2.0
   - avr-gcc
   - avrdude
+  - optiboot (clone)
 - MIT License
   - other original document and code
