@@ -11,7 +11,7 @@
 
 ## \_\_attribute\_\_((weak,OS_main)) int main (void)
 
-これらはユーザー関数で再定義可能な標準C関数のスタブ。
+これらはユーザー関数で再定義可能な標準C関数の`weak`スタブ。
 再定義されなければ `main()` は以下の関数で代替され、
 他は空の関数で代替される。
 
@@ -94,8 +94,8 @@ char sram_store[128] NIMEM;
 ## #define ROMEM \_\_attribute__ ((section (".progmem.nvm")))
 
 この属性を付加した データ領域宣言は、初期値を与えてフラッシュメモリ領域に配置される。必然的に`const`を併用する。
-読込アクセス方法は`PGMEM`属性に同じ。
-効能も`PGMEM`属性に同じだが、リンクプロセス時に最後方へ配置される。
+読込アクセス方法は`PROGMEM`属性に同じ。
+効能も`PROGMEM`属性に同じだが、リンクプロセス時に最後方へ配置される。
 
 ```c
 const char message[] ROMEM = "Hello World!";
@@ -105,7 +105,7 @@ const char message[] ROMEM = "Hello World!";
 
 この属性を付加した データ領域宣言は、__初期値を与えずに__ フラッシュメモリ領域に配置される。
 最終出力HEX/binファイルには含まれない。
-読込アクセス方法は`PGMEM`属性に同じ。
+読込アクセス方法は`PROGMEM`属性に同じ。
 
 ```c
 char storage[] NVMEM;
@@ -117,15 +117,15 @@ char storage[] NVMEM;
 ## #define PGM_ALIGN alignas(PROGMEM_PAGE_SIZE)
 
 領域宣言に付加するとそれを（ボード選択に依存する）フラッシュメモリページ境界に合わせる。
-`PGMEM` `ROMEM` `NVMEM` と同時に使用できる。
+`PROGMEM` `ROMEM` `NVMEM` と同時に使用できる。
 
 > 当該オブジェクト先頭はページ境界となり、次のオブジェクトとの間には強制的にパディングが入る。
 つまり該当フラッシュメモリページ内には、ただひとつのオブジェクトだけが配置される。
 
 ```c
-char object1[33] PGMEM PGM_ALIGN;
+char object1[33] PROGMEM PGM_ALIGN;
 /* ここに隙間が空く */
-char object2[33] PGMEM PGM_ALIGN;
+char object2[33] PROGMEM PGM_ALIGN;
 ```
 
 ## #define PAGE_ALIGN(sect)
@@ -139,9 +139,9 @@ char object2[33] PGMEM PGM_ALIGN;
 
 ```c
 PAGE_ALIGN(".progmem");
-char object1[33] PGMEM;
+char object1[33] PROGMEM;
 /* ここに隙間が空かない */
-char object2[33] PGMEM;
+char object2[33] PROGMEM;
 ```
 
 ## #define \_\_DEPLOY(S)

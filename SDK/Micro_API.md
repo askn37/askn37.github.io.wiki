@@ -1,0 +1,589 @@
+# \<api/btools.h\>
+
+データ操作関数群。
+
+依存性： `<inttypes.h>` `<stddef.h>` `<avr/pgmspace.h>` `<util/crc16.h>`
+
+> このヘッダは `<api/macro_api.h>` でも組み込まれる。
+
+## #define _PTRB(p) ((int8*)&(p))
+
+## #define _PTRW(p) ((int16_t*)&(p))
+
+## #define _PTRD(p) ((int32_t*)&(p))
+
+## #define _PTRQ(p) ((int64_t*)&(p))
+
+## #define _PTR8(p) ((uint8_t*)&(p))
+
+## #define _PTR16(p) ((uint16_t*)&(p))
+
+## #define _PTR32(p) ((uint32_t*)&(p))
+
+## #define _PTR64(p) ((uint64_t*)&(p))
+
+ポインタ操作ショートカットマクロ。右辺にも左辺にも使える。
+
+```c
+int b_array[] = { 0x1234, 0x5678 };
+_PTR8(b_array)[1]; // 0x12 (little endian high byte)
+```
+
+## #define constrain(amt,low,high) ((amt)<(low)?(low):((amt)>(high)?(high):(amt)))
+
+`amt`を `min`〜`max` 範囲内に丸めて返す。
+マクロなので副作用に注意。
+
+```c
+int X = 256;
+constrain(X, 0, 255); // return to 255
+```
+
+## uint16\_t wbits (const uint8\_t \_bits)
+
+バイト幅ビットマップを2バイト幅に拡大する。半角幅フォントを全角幅フォントに変換する用途。
+
+## uint8\_t bitrev (const uint8\_t \_bits)
+
+バイト幅ビットマップのMSB-LSBを、LSB-MSBに反転する。フォントデータの鏡像操作用途。
+
+## uint16\_t bswap16 (uint16\_t \_word)
+
+## uint32\_t bswap32 (uint32\_t \_dword)
+
+## uint64\_t bswap64 (uint64\_t \_qword)
+
+マルチバイト変数のエンディアンを入れ替える。（ビッグエンディアン⇔リトルエンディアン相互変換）
+
+なお 1バイト値の上下ニブルを入れ替えるには
+AVR-GCC固有ビルトイン関数`__builtin_avr_swap`が使用できる。
+
+## void byterev (void\* \_ptr, size\_t \_len)
+
+指定バイト列の前後順序を逆転するように直接書き換える。
+`void`ポインタで受けるため`cast`に注意。
+`const`には使えない。
+
+## char btoh (uint8\_t \_x)
+
+指定バイトの下位4ビットを、HEXキャラクタ（0~9,A~F）に変換して返す。
+小文字のレターケースが欲しい場合は（ASCIIの場合は）`0x20` を論理和する。
+
+## uint8\_t htob (char \_x)
+
+指定文字をHEXキャラクタと見なして、0〜15の数値に変換して返す。
+レターケース不問。HEXキャラクタでない場合の結果は不定。
+
+## uint8\_t stob (char \_s[])
+
+指定位置の2文字のHEXキャラクタを、0x00〜0xFFの数値に変換して返す。
+レターケース不問。HEXキャラクタでない場合の結果は不定。
+
+```c
+char h_str[] = "0123456789ABCDEF";
+stob(&h_str[2]); // return to 0x23
+```
+
+## short map\_short (short x, short in\_min, short in\_max, short out\_min, short out\_max)
+
+数値範囲射影変換。ADC取得値などを他の単位系に射影する際に使う。
+変換は直線的。
+範囲外オーバーフローは（そのほうが便利なので）考慮されない。
+範囲外を丸めたい場合は `constrain()` マクロを併用する。
+上位下位の順序は逆であっても良く、正負が反転する。
+
+この関数は演算精度が`short`型に制限されている。乗除算が使用される。
+
+## long map\_long (long x, long in\_min, long in\_max, long out\_min, long out\_max)
+
+数値範囲射影変換。ADC取得値などを他の単位系に射影する際に使う。
+変換は直線的。
+範囲外オーバーフローは（そのほうが便利なので）考慮されない。
+範囲外を丸めたい場合は `constrain()` マクロを併用する。
+上位下位の順序は逆であっても良く、正負が反転する。
+
+乗除算が使用される。
+
+`map_long()`は Arduino互換API の`map()`に同等。
+
+> Macro_API が有効ならば別名`map()`が宣言されている。
+
+## uint8\_t csm8 (const void\* \_data, size_t \_len)
+
+8bit 単純加算(ADD)チェックサムを検証する。
+すべてのバイトを加算した値の 1の補数を返す。
+Intel HEX 等に使われる。
+
+## uint8\_t bcc8 (const void\* \_data, size\_t \_len)
+
+8bit 排他論理和(XOR)チェックサムを検証する。
+ISO/JIS規格
+SOH/STX/ETXペイロードの BCC などに使われる。
+
+## uint8\_t crc8 (const void\* \_data, size\_t \_len)
+
+8bit CRC を検証する。SMBus の PEC で使われる。
+`<util/crc16.h>`の`_crc8_ccitt_update()`を使用する。
+
+> x8 + x2 + x + 1 (0xE0 rev) init 0
+
+## uint8\_t crc8\_ccitt (const void\* \_data, size\_t \_len)
+
+8bit CRC（CCITT型）を検証する。
+`<util/crc16.h>`の`_crc8_ccitt_update()`を使用する。
+
+> x8 + x2 + x + 1 (0xE0 rev) init -1
+
+## uint8\_t crc8\_ibutton (const void\* \_data, size\_t \_len)
+
+8bit CRC（iButton型）を検証する。1-Wireで使われる。
+`<util/crc16.h>`の`_crc_ibutton_update()`を使用する。
+
+> x8 + x5 + x4 + 1 (0x8C rev) init 0
+
+## uint8_t crc8_dallas (void* \_data, size_t \_len)
+
+8bit CRC（Dallas型）を検証する。1-Wireで使われる。
+`_crc_dallas_update()`を使用する。
+
+> x8 + x5 + x4 + 1 (0x31) init -1
+
+## uint8_t \_crc_dallas_update (uint8_t \_crc, uint8_t \_data)
+
+8bit CRC（Dallas型）を計算する。1-Wireで使われる。
+
+> x8 + x5 + x4 + 1 (0x31)
+
+## uint16\_t crc16 (const void\* \_data, size_t \_len)
+
+16bit CRC を検証する。
+`<util/crc16.h>`の`_crc16_update()`を使用する。
+
+> x16 + x15 + x2 + 1 (0xA001 rev) init -1
+
+## uint16\_t crc16\_ccitt (const void\* \_data, size_t \_len)
+
+16bit CRC（CCITT型）を検証する。
+`<util/crc16.h>`の`_crc_ccitt_update()`を使用する。
+
+> x16 + x12 + x5 + 1 (0x8408 rev) init -1
+
+## uint16\_t crc16\_xmodem (const void\* \_data, size\_t \_len)
+
+16bit CRC（XMODEM型）を検証する。
+`<util/crc16.h>`の`_crc_xmodem_update()`を使用する。
+
+> x16 + x12 + x5 + 1 (0x1021) init 0
+
+## uint32\_t crc32 (const void\* \_data, size\_t \_len)
+
+32bit CRC を検証する。（省フットプリントだが低速）
+`_crc32_update()`を使用する。
+
+> x32 + x26 + x23 + x22 + x16 + x12 + x11 + x10 + x8 + x7 + x5 + x4 + x2 + x + 1 (0xEDB88320 rev) init -1
+
+## uint32_t \_crc32_update (uint32_t \_crc, uint8_t \_data)
+
+32bit CRC を計算する。（省フットプリントだが低速）
+
+> x32 + x26 + x23 + x22 + x16 + x12 + x11 + x10 + x8 + x7 + x5 + x4 + x2 + x + 1 (0xEDB88320 rev)
+
+....
+
+一連の SUM/CRC検証では、ペイロード全長を _len に渡して __0が返れば__ 検証成功となる。
+
+一連の SUM/CRC生成では、ペイロードから末尾の SUM/CRC部を除いた _len を渡して得られた結果が
+求める SUM/CRC値となるので、それを末尾の SUM/CRC部に書けば良い。
+
+バッファメモリを使わずストリームで逐次的にSUM/CRCを
+検証・生成するには`<util/crc16.h>`を利用するとよい。
+
+> `_crc_dallas_update`と`_crc32_update`は`<util/crc16.h>`ではない。
+
+# \<api/capsule.h\>
+
+カプセル共有体宣言。
+主にバイナリペイロード用途。
+
+## typedef union capsule16\_t
+
+16bit幅共有体。
+
+## typedef union capsule32\_t
+
+32bit幅共有体。
+
+## typedef union capsule64\_t
+
+64bit幅共有体。
+
+```c
+/* ストリーム中でのエンディアン変換 */
+capsule16_t length;
+length->bytes[1] = Serial1.read();
+length->bytes[0] = Serial1.read();
+Serial0.println(length->word, DEC);
+```
+
+## #define \_CAPS16(ptr) ((capsule16\_t*)(&ptr))
+
+## #define \_CAPS32(ptr) ((capsule32\_t*)(&ptr))
+
+## #define \_CAPS64(ptr) ((capsule64\_t*)(&ptr))
+
+カプセル変換マクロ。
+
+```c
+/* 連結計時器捕獲採取 */
+uint32_t count1;
+ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
+  _CAPS32(count1)->words[0] = TCB0.CCMP;
+  _CAPS32(count1)->words[1] = TCB1.CCMP;
+}
+Serial.println(count1, DEC);
+```
+
+# \<api/CLKCTRL\_***.h\>
+
+`***`は`modernAVR` `megaAVR` `reduceAVR`の何れか。
+`initVariant()`から呼ばれるCPU主クロック設定の実体が定義されている。
+`{build.core}`に応じて対応するファイルは異なり、どれが使われるかは
+`<variant.h>`で指定される。
+
+依存性：`<api/io.h>`
+
+## inline void _CLKCTRL_SETUP (void)
+
+対象 MCUの内蔵発振器と分周器で生成可能なすべての `F_CPU` 値に対応した設定を施す。
+最高速度は 24Mhz（あるいは 8M、20M、32Mhz）、最低速度は 512Hz（あるいは 500Hz）である。
+ボードサブメニューで選べるのはその代表的な一部にすぎない。
+
+- 外部発振器には対応していない。それを使うには自前で設定しなければならない。
+
+# \<peripheral.h\>
+
+ボード選択固有ペリフェラル定義。
+`{build.variant}` 位置に置かれる。
+`<api/HarfUART.h>` や `<api/TWIM.h>` が使用される際の
+固有外部端子情報（ポート割付）が列挙され、
+これを読むことでペリフェラル周辺機能のインスタンスが準備される。
+未使用で実体化されないインスタンスはFLASHに書き込まれない。
+
+依存性： `<api/HarfUART.h>` `<api/TWIM.h>` `<avr/io.h>`
+
+# \<api/Portmux.h\>
+
+PORTMUXに関する構造体を宣言する。
+これは`<api/HarfUART.h>` `<api/TWIM.h>`等のインスタンス宣言に使われる。
+
+依存性：`<avr/io.h>`
+
+# \<api/power.h\>
+
+CPU休止制御補助。
+いずれも全体割込は許可される。
+既定の割込条件を満たすとCPUは再活性化される。
+
+依存性：`<avr/sleep.h>`
+
+## #define power_down()
+
+`SLEEP_MODE_PWR_DOWN`設定で休止する。
+CPU主クロックも停止する。
+外部ピン割込または RTC/PIT周辺機能の割込、WDT割込またはリセットのみが、この状態から脱することができる。
+外部ピン割込は ISC_BOTHEDGE または ISC_LOWLEVEL でなければならない。
+再開時にはCPU主クロック安定化遅延がかかる。
+
+## #define power_idle()
+
+`SLEEP_MODE_IDLE`設定で休止する。
+CPU動作のみ休止し、他の周辺機能はすべて活性状態に置かれる。
+
+## #define power_standby()
+
+`SLEEP_MODE_STANDBY`設定で休止する。
+`RUNSTDBY`フラグが許可されていない周辺機能へのクロック供給も停止する。
+
+## #define power_adc()
+
+可能なら`SLEEP_MODE_ADC`設定で休止する。
+それがない MCU品種では
+`SLEEP_MODE_IDLE`あるいは
+`SLEEP_MODE_STANDBY`で休止する。
+（後述）
+
+## #define SLEEP_MODE_ADC
+
+`SLEEP_MODE_ADC` は reduceAVR 系統でのみ機能する。
+それ以外では他の別名として定義されるが、
+どちらであっても`ADCn_CTRLA`の`RUNSTDBY`フラグを立てれば
+`SLEEP_MODE_STANDBY`で機能するため
+この休止オプションを明示的に選ぶ意味はない。
+
+- megaAVR or tinyAVR-0/1 --> `SLEEP_MODE_IDLE`
+- modernAVR or tinyAVR-2 --> `SLEEP_MODE_STANDBY`
+
+この定義は```TCA0_CTRLA```の```RUNSTDBY```フラグの有無と一致するようになっている。
+
+# \<api/Print.h\>
+
+`<api/HarfUART.h>` や `<api/TWIM.h>` 等で使われる print支援クラス。
+いずれも自身のオブジェクトを返すので、メソッドチェーンを後続できる。
+
+## Print& ln(...)
+
+`\r\n`を出力する。
+
+## Print& print(...)
+
+## Print& println(...)
+
+指定の数値や文字列を出力する。
+`println()`は末尾に`\r\n`を付加する。
+
+printfライブラリはリンクされないが、多様な型を混ぜて使うとその分のリソースが増加する。
+結果として printfを使ったほうが効率の高まる場合もある。
+
+```c
+int number = 20;
+Serial
+.println(number)                // char型文字出力
+.println(number, DEC)           // 10進数値出力（char型でも数値として出力）
+.println(number, OCT)           // 8進数値出力
+.println(number, BIN)           // 2進数値出力
+.println(number, HEX)           // 16進数値出力
+.println(number, SIGN, -10)     // 10進符号付き左寄せ10カラム空白埋め出力
+.println(number, ZFILL, 10)     // 10進符号なし右寄せ10カラムゼロ埋め出力
+.println(number, ZFILL|HEX, 4)  // 16進符号なし右寄せ4カラムゼロ埋め出力
+;
+Serial.println("foo");          // 文字列出力（null文字打ち切り）
+Serial.println(F("bar"));       // 文字列定数出力（const PROGMEM）
+Serial.println(_str, _len);     // 文字列指定桁出力（null文字含む）
+;
+Serial.println(_float, 3, 10);  // 浮動小数点以下3桁右寄せ10カラム出力
+;
+Serial.println(...).flush();    // エラー：これはチェーン出来ない（仮想関数ではない）
+```
+
+浮動小数点出力では、指数表現を含む表現範囲外は `inf` または `ovf` で表される。（簡易実装のため）
+
+## Print& printf("%format", ...)
+
+printfフォーマットに従って出力する。フォーマット文は`F()`マクロで指定しても良い。
+
+printfライブラリをリンクするため、その分の実装記憶が増大する。（最大約1.5K）
+
+浮動小数点表現指示子`%f`は、追加のライブラリ結合を必要とする。\
+__`Build "printf"`__ サブメニューで許可。（最大約2.5K追加）
+
+## Print& printHex (const uint8\_t* \_source, size\_t \_length, uint8\_t \_separator = 0)
+
+指定のバイト列から指定の長さを読んで、16進HEXダンプリスト出力する。
+`_separator` を略すとベタ書き、文字を指定するとそれをバイト間に挿入する。
+
+## size\_t write (const uint8\_t* \_buffer, size_t \_length)
+
+## size\_t write (const PGM\_t* \_buffer, size_t \_length)
+
+指定のバイト列を指定の長さまで書き出す。
+実際に書けた長さを返す。
+メソッドチェーンはできない。
+バイト列は`F()`マクロで指定しても良い。
+
+## size\_t puts (const char \_str[])
+
+## size\_t puts (const PGM\_t \_str[])
+
+ヌル文字`\0`で終端された文字列を出力する。
+書けた長さを返す。
+メソッドチェーンはできない。
+文字列は`F()`マクロで指定しても良い。
+
+# \<api/String.h\>
+
+print文でプログラムメモリ定義定数列を扱えるようにする支援クラス。
+
+## #define F(pmem\_str) (reinterpret\_cast\<const PGM\_t \*\>(PSTR(pmem\_str)))
+
+指定の文字列をプログラムメモリに配置する支援マクロ。
+`PGM_t`参照クラス型を返す。
+
+```c
+Serial.println(F("foo"));
+```
+
+## #define P(pmem\_ptr) (reinterpret\_cast\<const PGM\_t *\>(pmem\_ptr))
+
+指定の`PROGMEM`属性ポインタを
+`PGM_t`参照クラス型に変換して返す。
+`F()`マクロに対応した関数なら、それに変えて使用できる。
+
+```c
+const uint8_t display_init[] PROGMEM = {...};
+
+Wire.start(OLED_ADDR).write(P(display_init), sizeof(display_init));
+```
+
+# \<api/UsartBaseClass.h\>
+
+`<api/HarfUART.h>`等が使う基底クラス。
+これを継承することで制御が異なる仕様
+（単線半二重やRS485等）
+の`begin()`/`end()`を実装するのに使う。
+
+# \<variant.h\>
+
+ボード選択固有宣言。
+`{build.variant}` 位置に置かれる。
+外部ピンや固有ペリフェラルの情報が書かれている。
+
+依存性： `<variant_io.h>`
+
+## #define PIN_Pxn [number]
+
+特定の外部ピンを指す定数マクロ。
+__modernAVR__ / __megaAVR__ での採番は；
+
+`PORTA` レジスタIOアドレス `0x0400` を起点として
+`PORT[A-G].PIN[0-7]_CTRL` レジスタを指す 8bit幅インデックス値（の 10進表現）
+
+- `0x0400` に加算すると直接 `PORT[A-G]_PIN[0-7]_CTRL` レジスタIOアドレスに一致する
+- 更に ~31 との論理積を取ると `PORT[A-G]` レジスタIOアドレスに一致する
+- b[765] は 0~6 で `PORT[A-G]` を表す ※ 7==PORTHは存在しない
+- b[4] は 1固定
+- b[3] は 0固定
+- b[210] は 0~7 で `PIN[0-7]_bp` マクロ定数値に一致
+
+[`<api/macro_digital.h>`](https://github.com/askn37/askn37.github.io/wiki/Macro_API#apimacro_digitalh)も参照のこと。
+
+> __reduceAVR__ はこのルールに従わず独自の採番となる
+
+## inline void initVariant (void)
+
+既定の `main()` から呼ばれる、ボード固有ペリフェラル初期化関数。
+指定の`F_CPU`に合致するよう主クロック制御器を調律する。
+
+またすべての外部ピンのデジタル入力緩衝部を無効（`ISC_INPUT_DISABLE`）にする。
+詳しくは各個別 AVR データシートを参照のこと。
+
+# \<variant_io.h\>
+
+ボード選択固有宣言の補助ヘッダ。
+`{build.variant}` 位置に置かれる。
+異なるバリアント間で、同一だが異名宣言されているような
+データシート由来の差異を隠蔽するマクロや構造体、列挙型が書かれる。
+部分的には アセンブラソース```.S```でも利用可能。
+
+依存性：`<avr/io.h>`
+
+## #define USART\_RS485\_EXT\_gc
+
+## #define USART\_RS485\_INT\_gc
+
+AVR_Dx 系統に対してのみ、__megaAVR-0__ __tinyAVR-0/1/2__ 系統互換の RS485 設定フラグを定義する。
+
+データシートに`USART_RS485_INT_gc`相当は記載のない予約ビットだが
+実際のMCUでは正しく読み書きできて意図したとおりに機能する。
+これがないと単線半二重駆動時に必要な自動方向切替遅延サイクルが挿入されず、
+外部ゲート素子連携が意図通りに制御できない。
+
+> 将来のシリコン改定で改定されるか、エラッタとして除去されるか、データシートに追記されるかは不確実。
+
+有効なら`AVR_MEGAAVR_LIKE_MODERNAVR`マクロが宣言される。
+
+```c
+/* for UPDI communication host setup */
+
+/* before setting : pinMode(TXD, INPUT_PULLUP) */
+/*   and TPI mode : pinMode(XCK, OUTPUT) */
+
+#if defined(AVR_MEGAAVR_LIKE_MODERNAVR)
+/* megaAVR-0 RS485 single wire settings : auto driving XDIR */
+USART0_CTRLA = USART_LBME_bm         /* single wire loopback mode enable */
+             | USART_RS485_EXT_gc    /* auto XDIR output control enable */
+             | USART_RS485_INT_gc;   /* auto XDIR delay cycle enable */
+#else
+USART0_CTRLA = USART_LBME_bm         /* single wire loopback mode enable */
+             | USART_RS485_ENABLE_gc /* auto XDIR output control enable */
+             | 0x02;                 /* AVR Dx undocumented bit flag enable */
+#endif
+USART0_CTRLC = USART_CHSIZE_8BIT_gc
+             | USART_PMODE_EVEN_gc
+             | USART_CMODE_ASYNCHRONOUS_gc
+             | USART_SBMODE_2BIT_gc;
+USART0_CTRLB = USART_TXEN_bm
+             | USART_RXEN_bm
+             | USART_ODME_bm         /* single wire open-drain mode enable */
+             | USART_RXMODE_NORMAL_gc;
+```
+
+- 単線半二重非同期RS485は UDPI通信ホスト（XDIR付）を、
+単線半二重同期RS485は TPI通信ホスト（XDIR+XCK付）を、
+それぞれ簡単にハードウェアUSARTで実装できる。
+
+## typedef enum EVSYS\_CHANNEL0\_enum (etc...)
+
+__megaAVR-0__ 系統の`EVSYS`事象システムに対して __AVR_Dx__ 系統互換の糖衣文を与える。
+この系統はバイナリ的には以後の系統に対する下位互換だが、
+当代に限って命名規則に後世代との一貫性が欠けるのを隠蔽できる。
+
+有効なら```AVR_MODERNAVR_LIKE_MEGAAVR```マクロが宣言される。
+
+```diff
+- /* megaAVR-0 original EVSYS syntax */
+- EVSYS_CAHNNEL4 = EVSYS_GENERATOR_TCA0_OVF_LUNF_gc;
+- EVSYS_USERTCB0 = EVSYS_CHANNEL_CHANNEL4_gc;
+- EVSYS_STROBE = EVSYS_STROBE0_EV_STROBE_CH4_gc;
++ /* AVR_MODERNAVR_LIKE_MEGAAVR */
++ EVSYS_CHANNEL4 = EVSYS_CHANNEL4_TCA0_OVF_LUNF_gc;
++ EVSYS_USERTCB0CAPT = EVSYS_USER_CHANNEL4_gc;
++ EVSYS_SWEVENTA = EVSYS_SWEVENTA_CH4_gc;
+```
+
+なお __tinyAVR-2__ の`EVSYS`事象システムは
+記法も機能も __AVR_Dx__ 系統と互換で、
+兄弟関係にある __tinyAVR-0/1__ とは
+機能的にもバイナリ的にも互換性はない。
+両者は大きく異なるので糖衣文も書けない。
+
+## #define \_PROTECTED\_WRITE(reg, value) *etc...*
+
+__reduceAVR__ の`<avr/io.h>`に対して、
+__modernAVR__ に寄せた糖衣文を追加する。
+これにより最新世代に準じた可読性に勝る記法で多くを書けるようになる。
+両者が混在しても構わない。
+
+> 一部重複するマクロには独自の別名を与えられる。PORTB→IOPORTBなど。
+
+有効なら`AVR_MODERNAVR_LIKE_REDUCEAVR`マクロが宣言される。
+
+```diff
+  /* for ATtiny10 */
+  /* Master Clock control */
+
+- /* original */
+- CCP = 0xD8; CLKMSR = 0;  // select OSC8M
+- CCP = 0xD8; CLKPSR = 3;  // select prescale division 8X
++ /* AVR_MODERNAVR_LIKE_REDUCEAVR */
++ _PROTECTED_WRITE(CLKCTRL_MCLKCTRLA, CLKCTRL_CLKSEL_OSC8M_gc);
++ _PROTECTED_WRITE(CLKCTRL_MCLKCTRLB, CLKCTRL_PDIV_8X_gc);
+
+  /* GPIO */
+
+- /* original */
+- DDRB = (1 << DDB1);      // PB1 (PWM OC0B) direction output
++ /* AVR_MODERNAVR_LIKE_REDUCEAVR */
++ PORTB_DIR |= PIN1_bm;
++ // pinMode(PIN_PB1, OUTPUT); /* macro_api enable */
+
+  /* Timer Control */
+
+- /* original */
+- TCCR0A = (0 << WGM00) | (1 << COM0B0);  // Wave Generate CTC, Compare OC0B Toggle
+- TCCR0B = (1 << WGM02) | (3 << CS00);    // CTC mode; use OCR0A; Clock Prescale division 64
+- OCR0A = 15624;                          // 1 second; ie 0.5Hz (== 1000000L / 64 - 1)
++ /* AVR_MODERNAVR_LIKE_REDUCEAVR */
++ TIM0_CTRLA = TIM_WGMODE_CTC_CMPA_L_gc | TIM_CPMODE_OC0B_TOGGLE_gc;
++ TIM0_CTRLB = TIM_WGMODE_CTC_CMPA_H_gc | TIM_CLKSEL_CLKDIV64_gc;
++ TIM0_CMPA = 1000000L / 64 - 1;
+```
