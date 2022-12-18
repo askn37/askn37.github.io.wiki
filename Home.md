@@ -2,6 +2,14 @@
 
 ## Multix Zinnia Product SDK [*AVR] for Arduino IDE
 
+このソフトウェア開発キットは、主に新世代のAVRファミリ
+（Microchipブランド統合以降で発表されたもの）
+について、Arduino IDEでの開発を支援するために構成されている。
+AVR-GCC/AVR-LIBC を用いて書かれた C/C++/アセンブラ プログラムを
+avrdude を用いて対象MCUにアップロードするまでの作業フローを提供する。
+
+__警告: Arduino互換API はサポートされていない。__
+
 - [SDK紹介](https://github.com/askn37/askn37.github.io/wiki/InformationSDK) -- 概要
   - [__Multix Zinnia Product SDK [megaAVR]__](https://github.com/askn37/multix-zinnia-sdk-megaAVR)
     - megaAVR-0 と tinyAVR-0/1/2 系統。（Atmelブランド世代）
