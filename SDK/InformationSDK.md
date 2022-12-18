@@ -1,5 +1,13 @@
 # Multix Zinnia Product SDK [*AVR] for Arduino IDE
 
+このソフトウェア開発キットは、主に新世代のAVRファミリ
+（Microchipブランド統合以降で発表されたもの）
+について、Arduino IDEでの開発を支援するために構成されている。
+AVR-GCC/AVR-LIBC を用いて書かれた C/C++/アセンブラ プログラムを
+avrdude を用いて対象MCUにアップロードするまでの作業フローを提供する。
+
+__警告: Arduino互換API はサポートされていない。__
+
 ## 導入方法
 
 - Arduino IDE の「環境設定」「追加のボードマネージャーのURL」に以下のリンクを追加
