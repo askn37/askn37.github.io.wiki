@@ -1,5 +1,7 @@
 # \<Arduino.h\>
 
+- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main)
+
 `スケッチ.ino`からは無条件で組み込まれるC/C++ヘッダファイル。
 他の`C言語.c` `C++言語.cpp`ファイルからは明示的に指定しなければ読み込まれない。
 
@@ -40,6 +42,8 @@ __協調的マルチタスク__ の実装については
 [[TaskChangerサンプル]](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/TaskChanger)が詳しい。
 
 # \<api/macro_api.h\>
+
+- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
 
 Macro/Micro API導入ヘッダ。
 Arduino互換APIに準じた機能別名を提供し、
@@ -202,6 +206,8 @@ const size_t _sizeof_FooBinDat = (FooBinDat_end - FooBinDat); // これは'siz'�
 
 # \<api/delay_busywait.h\>
 
+- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
+
 計時器周辺機能を使わない busy-wait 遅延ループ。
 故に割込禁止中でも動作するが、割込禁止でない場合は他の割込の影響を受ける。
 時間精度はコンパイル時に決定される静的な F_CPU マクロ定数に依存する。
@@ -257,6 +263,8 @@ _busy_loop_3_8(w);
 > これらは特殊なタイミング調整用途で、普通には使用されない。__reduceAVR__ にも対応する。
 
 # \<api/macro_digital.h\>
+
+- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
 
 外部ピン入出力操作のためのマクロ宣言。
 `ENABLE_MACRO_API`が有効であれば別名も使用できる。

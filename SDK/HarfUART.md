@@ -1,5 +1,7 @@
 # <api/HarfUART.h>
 
+- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
+
 最小フットプリントの、二線式半二重UART通信`HarfUART_Class`基本クラス。
 Arduino互換APIの`<HardwareSerial.h>`を代替する。
 プロトコルは 8N1 専用。

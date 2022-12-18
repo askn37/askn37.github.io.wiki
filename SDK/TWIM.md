@@ -1,5 +1,7 @@
 # \<api/TWIM.h\>
 
+- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
+
 最小フットプリントの、二線式I2C通信主装置用`TWIM_Class`基本クラス。
 Arduino互換APIの`<Wire.h>`を代替する。
 最大1000kbpsに対応する。

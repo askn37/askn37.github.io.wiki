@@ -1,5 +1,7 @@
 # \<api/btools.h\>
 
+- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
+
 データ操作関数群。
 
 依存性： `<inttypes.h>` `<stddef.h>` `<avr/pgmspace.h>` `<util/crc16.h>`
@@ -202,6 +204,8 @@ SOH/STX/ETXペイロードの BCC などに使われる。
 
 # \<api/capsule.h\>
 
+- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
+
 カプセル共有体宣言。
 主にバイナリペイロード用途。
 
@@ -245,6 +249,8 @@ Serial.println(count1, DEC);
 
 # \<api/CLKCTRL\_***.h\>
 
+- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
+
 `***`は`modernAVR` `megaAVR` `reduceAVR`の何れか。
 `initVariant()`から呼ばれるCPU主クロック設定の実体が定義されている。
 `{build.core}`に応じて対応するファイルは異なり、どれが使われるかは
@@ -273,12 +279,16 @@ Serial.println(count1, DEC);
 
 # \<api/Portmux.h\>
 
+- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
+
 PORTMUXに関する構造体を宣言する。
 これは`<api/HarfUART.h>` `<api/TWIM.h>`等のインスタンス宣言に使われる。
 
 依存性：`<avr/io.h>`
 
 # \<api/power.h\>
+
+- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
 
 CPU休止制御補助。
 いずれも全体割込は許可される。
@@ -326,6 +336,8 @@ CPU動作のみ休止し、他の周辺機能はすべて活性状態に置か�
 この定義は```TCA0_CTRLA```の```RUNSTDBY```フラグの有無と一致するようになっている。
 
 # \<api/Print.h\>
+
+- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
 
 `<api/HarfUART.h>` や `<api/TWIM.h>` 等で使われる print支援クラス。
 いずれも自身のオブジェクトを返すので、メソッドチェーンを後続できる。
@@ -410,6 +422,8 @@ __`Build "printf"`__ サブメニューで許可。（最大約2.5K追加）
 
 # \<api/String.h\>
 
+- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
+
 print文でプログラムメモリ定義定数列を扱えるようにする支援クラス。
 
 ## #define F(pmem\_str) (reinterpret\_cast\<const PGM\_t \*\>(PSTR(pmem\_str)))
@@ -434,6 +448,8 @@ Wire.start(OLED_ADDR).write(P(display_init), sizeof(display_init));
 ```
 
 # \<api/UsartBaseClass.h\>
+
+- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
 
 `<api/HarfUART.h>`等が使う基底クラス。
 これを継承することで制御が異なる仕様
