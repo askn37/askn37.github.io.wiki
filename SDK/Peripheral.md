@@ -1115,6 +1115,10 @@ PORTMUX機能は EVSYS事象システムと密な関係にあり、
 XDIR は RS485動作時、XCK は同期動作時、RxDは受信有効時、TxDは送信有効時のみで使われ、
 未動作または無効時は使用されないため空き端子は他の用途に用いても良い。
 
+- AVR_DD14/20 では`PC0`端子が欠けているため複数USART同時使用には制約がある。
+これについては
+[[Special_AVR_DD14]](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/UART%20and%20USART/Special_AVR_DD14)が詳しい。
+
 ### SPI 対応端子割付
 
 |機能|代替|MOSI|MISO|SCK|SS |8p|14p|20p|24p|型番
