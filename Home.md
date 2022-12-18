@@ -24,7 +24,7 @@ __警告: Arduino互換APIは提供されない。__
   - [HarfUART](https://github.com/askn37/askn37.github.io/wiki/HarfUART) -- 割込を使わない半二重非同期UARTクラス
   - [TWIM](https://github.com/askn37/askn37.github.io/wiki/TWIM) -- 割込を使わない二線式I2C主装置クラス
 - Core Libraries リファレンス -- マイクロコントローラーデバイス応用開発支援
-  - FlashNVM -- フラッシュメモリ自己書換支援
+  - [FlashNVM](https://github.com/askn37/askn37.github.io/wiki/FlashNVM) -- フラッシュメモリ自己書換支援
   - FontSets -- OLED/LCD用英数フォント
   - GPS_RMS -- 簡易的GPS位置/時刻情報取得支援
   - SoftwareUART -- 割込を使わない半二重非同期UARTクラス（ソフトウェア動作）

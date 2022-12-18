@@ -1,0 +1,197 @@
+# \<FlashNVM.h\>
+
+- [place of folder](https://github.com/askn37/MacroMicroAPI_lib/tree/main/src)
+
+フラッシュメモリ自己書換支援ツール。
+これはスケッチプログラムを書き込んだ後の残りの、未使用フラッシュメモリ領域を
+スケッチの中から書換可能な不揮発記憶領域として扱うことを支援する。
+この機能は以下のブートローダーが、
+スケッチプログラムよりも前方に存在していることを前提に動作する。
+
+- 対応ブートローダー；
+  - [[Bootloaders for modernAVR]](https://github.com/askn37/multix-zinnia-sdk-modernAVR/tree/main/bootloaders)
+  - [[Bootloaders for megaAVR / tinyAVR]](https://github.com/askn37/multix-zinnia-sdk-megaAVR/tree/main/bootloaders)
+
+端的に言えばこれらのブートローダーがスケッチプログラムをフラッシュメモリ領域に書き込む能力を
+プログラムから借り受けて使用するものだ。
+当然のことながら、記憶されているスケッチプログラムそれ自体を
+破壊したり消したりも容易に出来ることに注意されたい。
+
+- この支援ツールの機能は *namespace* `FlashNVM`に属するメンバー関数として提供される。
+
+依存性：`<avr/pgmspace.h>` `<avr/io.h>`
+
+> これらは暗黙のうちに読み込まれる。
+
+## 使用例
+
+```c
+#include <FlashNVM.h>
+
+/* 機能サポート確認 */
+if (! FlashNVM::spm_support_check()) {
+  /* FlashNVM tools not supported */
+  return;
+}
+
+/* NVNEN領域に1ページ分のスペースを確保 */
+const char nvm_store[PROGMEM_PAGE_SIZE] PGM_ALIGN NVMEM;
+
+/* SRAM上のバッファ確保 */
+char nvm_buffer[PROGMEM_PAGE_SIZE];
+
+/* <avr/pgmspace.h> の関数を使って */
+/* NVMEM領域から SRAM にコピー : 領域位置が 64KiB以内の場合 : 以下同（接尾子 _P） */
+memcpy_P(&nvm_buffer, &nvm_store, sizeof(nvm_buffer));
+
+/* NVMEM領域から SRAM にコピー : 領域位置が 64KiB超の場合 : 以下同（接尾子 _PF） */
+memcpy_PF(&nvm_buffer, pgm_get_far_address(nvm_store), sizeof(nvm_buffer));
+
+/* nvm_storeバッファメモリを適当に書換えて。。。 */
+
+/* ページ消去 */
+if ( FlashNVM::page_erase_P( &nvm_store, sizeof(nvm_buffer) ) )
+{ /* success */ }
+
+if ( FlashNVM::page_erase_PF( pgm_get_far_address(nvm_store), sizeof(nvm_buffer) ) )
+{ /* success */ }
+
+/* ページ書込 */
+if ( FlashNVM::page_update_P( &nvm_store, &nvm_buffer, sizeof(nvm_buffer) ) )
+{ /* success */ }
+
+if ( FlashNVM::page_update_PF( pgm_get_far_address(nvm_store), &nvm_buffer, sizeof(nvm_buffer) ) )
+{ /* success */ }
+```
+
+### ページ粒度
+
+支援ツールが出来ることは、フラッシュメモリ領域の指定ページを消去することと、
+そしてそれに書き込むことだけだ。
+消去と書込は個別の機能関数である。
+
+消去操作はフラッシュメモリ領域に固有の __ページ粒度__ を最小単位とする。
+ページ粒度は __使用するAVRの型番に固有__ の大きさを持っている。
+そのバイト量は`PROGMEM_PAGE_SIZE`定数で知ることが出来る。
+
+> `PROGMEM_PAGE_SIZE`の大きさは 64、128、512 の何れかだ。256 の存在は現在知られていない。\
+> 詳細は[[modernAVR 周辺機能比較一覧]](https://github.com/askn37/askn37.github.io/wiki/Peripheral)の[フラッシュメモリ量目](https://github.com/askn37/askn37.github.io/wiki/Peripheral#フラッシュメモリ量目)項を参照されたい。
+
+### ページ境界
+
+書き換えるフラッシュメモリ領域の開始点もまた`PROGMEM_PAGE_SIZE`に支配されている。
+従ってそれは正しいページアライメントに整列していなければならない。
+これはそのスペースを確保する際に`PGM_ALIGN`属性を付加することで調整できる。
+
+スケッチプログラム自体を破壊せずに済む、安全な書換可能領域を求めるには
+`NVMEM`属性を使用する。これはプログラムの存在しない空領域内にスペースを予約することが出来る。
+
+### ページ数
+
+書換可能な空領域が具体的にどの程度あるかを知ることは難しい。
+これはプログラムが実際にビルドされ、リンクプロセスを経るまで知ることは出来ないからだ。
+ただし目安として以下の値を参照することは出来る。
+
+|宣言名|説明|備考|
+|-|-|-|
+|PROGMEM_END|フラッシュメモリ終了番地|
+|__data_load_end|フラッシュメモリ未使用先頭番地|要extern参照シンボル
+
+> `extern const uint8_t* __data_load_end;`
+
+`__data_load_end`に続くページアライメント境界が`NVMEM`領域最初の先頭位置となる。
+従って両者の差を求め`PROGMEM_PAGE_SIZE`で割った商は、使用可能な最大ページ数に等しい。
+
+### 消去と書込
+
+フラッシュメモリ領域を確実に書き換えるにはその前に、そのページ内容を消去しなくてはならない。
+これはページ全体を`0xFF`で埋め尽くすことに等しい。
+そしてフラッシュメモリ領域の書込とは、新たな値と現在そこにある値との論理和をとって、それを書き残すことである。
+
+例えば：旧値`0xFF` AND 新値`0x5A` → 結果`0x5A`
+
+もしページ内容を確実に消さずに何らかの以前の値がそこに残っていた場合、
+書込後の値は書換えたかった本当の結果とは異なるだろう。
+
+例えば：旧値`0x6C` AND 新値`0x5A` → 結果`0x48`
+
+よって __書換は常に消去と書込操作のペア__ でなくてはならない。
+
+一方で、消去操作はフラッシュメモリ領域の寿命を必ず損ねる。
+これは書込操作に比して常にダメージが大きい。
+そこで書込結果が論理和になることを積極的に利用したストレージ設計を用いる戦略を考えることも出来る。
+消去と書込が別機能になっているのはそのような用法を可能にする。
+
+> 例えば、ページ消去操作を減らすために空きページと使用ページの違いを管理したい場合、
+空き/使用ページフラグを管理するビットマップページを論理和書込だけで更新する方法が考えられる。
+この場合空きがひとつもなくなるまでは、消去操作を一度もせずに済ませることが可能だろう。
+
+### 動作電圧
+
+フラッシュ領域消去と書換には十分な電力供給が必要で、不足すると不正な結果になる。
+書換後には`<avr/pgmspace.h>`に含まれる`strncmp_P`または`strncmp_PF`で比較確認するのが好ましい。
+
+> 操作中少なくとも 2.85V 以上は維持されるべきだ。\
+> サーボモーターや無線デバイスを操作している最中にこれらを実行するのは危険である。
+
+## bool FlashNVM::spm_support_check (void)
+
+現在の環境が`FlashNVM`ツールに対応しているなら真を返す。
+これが偽の場合に以下のメンバー関数を呼び出した場合の挙動は保証されない。
+
+これは必要なスニペットが特定プログラムアドレスにマジックナンバーとして現れることを確認している。
+正しく対応しているブートローダーが存在しなければ、マジックナンバーは合致しないだろう。
+
+## bool FlashNVM::page_erase_P (const void* \_page_addr, size_t \_page_size = 1)
+
+`_page_addr`を含むページを消去する。
+成功すると真を返す。
+
+`_page_size`を省略したなら該当する1ページだけが消される。
+`_page_size`を指定するとその領域を含む複数ページが消される。
+`_page_addr`がページ境界先頭でなかった場合、
+`_page_size`は意図しない複数ページに跨っている場合があり、
+その場合は跨がれた全てのページが消される。
+
+```c
+FlashNVM::page_erase_P( &nvm_store, sizeof(nvm_buffer) )
+```
+
+> `_page_addr`で指定するのは 64KiB境界を超えない範囲でなくてはならない。\
+> __megaAVR / tinyAVR__ 版では`PROGMEM_PAGE_SIZE`に同量の追加SRAMを一時使用する。
+
+## bool FlashNVM::page_erase_PF (const nvmptr_t \_page_addr, size_t \_page_size = 1)
+
+`page_erase_P`を 64KiB を超える範囲に拡張した版。
+`_page_addr`は常に`pgm_get_far_address`マクロを介して与える。
+成功すると真を返す。
+
+```c
+FlashNVM::page_erase_PF( pgm_get_far_address(nvm_store), sizeof(nvm_buffer) )
+```
+
+> フラッシュ総量が 64KiB以下の環境で使っても問題はない。
+
+## bool FlashNVM::page_update_P (const void\* \_page_addr, const void\* \_data_addr, size_t \_save_size)
+
+`_page_addr`に対してSRAM領域`_data_addr`から`_save_size`バイトを書き込む。
+`_page_addr`が指す領域は事前に消去されていることが期待される。
+成功すると真を返す。
+
+```c
+FlashNVM::page_update_P( &nvm_store, &nvm_buffer, sizeof(nvm_buffer) );
+```
+
+> `_page_addr`で指定するのは 64KiB境界を超えない範囲でなくてはならない。
+
+## bool FlashNVM::page_update_PF (const nvmptr_t \_page_addr, const void\* \_data_addr, size_t \_save_size)
+
+`page_update_P`を 64KiB を超える範囲に拡張した版。
+`_page_addr`は常に`pgm_get_far_address`マクロを介して与える。
+成功すると真を返す。
+
+```c
+FlashNVM::page_update_PF( pgm_get_far_address(nvm_store), &nvm_buffer, sizeof(nvm_buffer) );
+```
+
+> フラッシュ総量が 64KiB以下の環境で使っても問題はない。
