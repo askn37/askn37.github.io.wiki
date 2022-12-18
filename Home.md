@@ -9,8 +9,7 @@
     - AVR DA/DB/DD 系統。（Microchipブランド世代）
   - [__Multix Zinnia Product SDK [reduceAVR]__](https://github.com/askn37/multix-zinnia-sdk-reduceAVR)
     - 旧世代AVRのうち TPI方式に対応した系統。（Atmelブランド世代）
-- [BuildOptions](https://github.com/askn37/askn37.github.io/wiki/SDK_BuildOptions)
-  - IDEサブメニューで変更できるビルド設定
+- [BuildOptions](https://github.com/askn37/askn37.github.io/wiki/SDK_BuildOptions) -- IDEサブメニューで変更できるビルド設定
 - Core Modules リファレンス
   - [Macro_API](https://github.com/askn37/askn37.github.io/wiki/Macro_API)
   - [Micro_API](https://github.com/askn37/askn37.github.io/wiki/Micro_API)
