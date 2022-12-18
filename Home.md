@@ -35,4 +35,6 @@
 - Appendix
   - [modernAVR 周辺機能比較一覧](https://github.com/askn37/askn37.github.io/wiki/Peripheral)
   - [Bootloaders for modernAVR](https://github.com/askn37/multix-zinnia-sdk-modernAVR/tree/main/bootloaders)
-  - [Bootloaders for megaAVR/tinyAVR](https://github.com/askn37/multix-zinnia-sdk-megaAVR/tree/main/bootloaders)
+  - [Bootloaders for megaAVR / tinyAVR](https://github.com/askn37/multix-zinnia-sdk-megaAVR/tree/main/bootloaders)
+  - [UPDI4AVR Firmware](https://github.com/askn37/UPDI4AVR)
+  - [TPI4AVR Firmware](https://github.com/askn37/TPI4AVR)
