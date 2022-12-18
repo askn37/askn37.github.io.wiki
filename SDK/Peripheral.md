@@ -1064,7 +1064,7 @@ PORTMUX機能は EVSYS事象システムと密な関係にあり、
 |USART0|ALT1   |PA1|PA2|-  |-  |○|×|×|×|ATtiny202/402 ATtiny212/412
 ||
 |USART1|DEFAULT|PA1|PA2|PA3|PA4|×|○|○|○|ATtiny424/824/1624/3224 ATtiny426/826/1626/3226 ATtiny427/827/1627/3227
-|USART1|ALT1   |PC2|PC1|PC0|PC1|×|○|○|○|ATtiny424/824/1624/3224 ATtiny426/826/1626/3226 ATtiny427/827/1627/3227
+|USART1|ALT1   |PC2|PC1|PC0|PC3|×|○|○|○|ATtiny424/824/1624/3224 ATtiny426/826/1626/3226 ATtiny427/827/1627/3227
 
 > tinyAVR-0/1/2 の PA0 は RESET/UPDI機能と排他。\
 > tinyAVR-0/1 の UARTは1組。\
@@ -1406,7 +1406,7 @@ ADC0|-  |-  |-  |PD4|PD5|PD6|PD7|-  |-  |-  |-  |-  |-  |-  |-  |-  |-  |-  |-  
 |DAC0|PA6|×|×|○|×|×|×|×|×|ATtiny416/816/1616/3216
 |DAC0|PA6|×|○|×|×|×|×|×|×|ATtiny214/414/814/1614
 |DAC0|PA6|○|×|×|×|×|×|×|×|ATtiny212/412
-|DAC0|PD6|×|×|×|×|○|○|○|○|AVR_DA28/32/48/64 AVR_DB28/32/48/64 AVR_DD14/20/28/32
+|DAC0|PD6|×|○|○|○|○|○|○|○|AVR_DA28/32/48/64 AVR_DB28/32/48/64 AVR_DD14/20/28/32
 
 > DAC機能は tinyAVR-0/2 と megaAVR-0 にはない。\
 > DAC0 だけが OUT端子を持つ。DAC1/2に外部端子割当はない。
