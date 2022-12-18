@@ -7,18 +7,18 @@
 - Core Modules リファレンス
   - [Macro_API](https://github.com/askn37/askn37.github.io/wiki/Macro_API)
   - [Micro_API](https://github.com/askn37/askn37.github.io/wiki/Micro_API)
-  - [HarfUART](https://github.com/askn37/askn37.github.io/wiki/HarfUART)
-  - [TWIM](https://github.com/askn37/askn37.github.io/wiki/TWIM)
-- Core Libraries リファレンス
-  - FlashNVM
-  - FontSets
-  - GPS_RMS
-  - SoftwareUART
-  - TaskChanger
-  - TimeoutTimer
-  - XRTC_PCF85063A
-  - bcddatetime
-- M5 Modules リファレンス
+  - [HarfUART](https://github.com/askn37/askn37.github.io/wiki/HarfUART) -- 割込を使わない半二重非同期UARTクラス
+  - [TWIM](https://github.com/askn37/askn37.github.io/wiki/TWIM) -- 割込を使わない二線式I2C主装置クラス
+- Core Libraries リファレンス -- マイクロコントローラーデバイス応用開発支援
+  - FlashNVM -- フラッシュメモリ自己書換支援
+  - FontSets -- OLED/LCD用英数フォント
+  - GPS_RMS -- 簡易的GPS位置/時刻情報取得支援
+  - SoftwareUART -- 割込を使わない半二重非同期UARTクラス（ソフトウェア動作）
+  - TaskChanger -- 協調的マルチタスク支援
+  - TimeoutTimer -- タイムアウトタイマー実装
+  - XRTC_PCF85063A -- I2CカレンダーICクラス
+  - bcddatetime -- BCD時間表現とMJD通日可換支援
+- M5 Modules リファレンス -- 半田付不要のラピッドプロトタイピング支援
   - M5_ENV3_QMP6988
   - M5_ENV3_SHT3X
   - M5_HUB_PCA9548AP
