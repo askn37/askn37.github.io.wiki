@@ -389,19 +389,24 @@ CPU動作のみ休止し、他の周辺機能はすべて活性状態に置か�
 
 > __reduceAVR__ では実質使用不可
 
-### Print& ln(...)
+### Print& ln (void)
 
 `\r\n`を出力する。
+空引数の`println(void)`もこの動作をする。
 
-### Print& print(...)
+### Print& print (...)
 
-### Print& println(...)
+### Print& println (...)
 
 指定の数値や文字列を出力する。
-`println()`は末尾に`\r\n`を付加する。
+`println(...)`は出力末尾に`\r\n`を付加する。\
+第1引数は各型の変数または`F()` `P()`マクロを受け取る。\
+追加の
+第2引数は出力変換する基数、または小数点以下桁数、または`+`符号出力許可、\
+第3引数は最低出力文字列長で、正数で右寄せ、負数で左寄せを行う。
 
-printfライブラリはリンクされないが、多様な型を混ぜて使うとその分のリソースが増加する。
-結果として printfを使ったほうが効率の高まる場合もある。
+printfライブラリはリンクされないが、多様な型を混ぜて使うとその分のリソースが増加する。\
+結果として`printf(...)`を使ったほうが効率の高まる場合もある。
 
 ```c
 int number = 20;
@@ -429,9 +434,9 @@ Serial.println(...).flush();    // エラー：これはチェーン出来ない
 
 > __reduceAVR__ では実質使用不可
 
-### Print& printf("%format", ...)
+### Print& printf ("%format", ...)
 
-printfフォーマットに従って出力する。フォーマット文は`F()`マクロで指定しても良い。
+printfフォーマットに従って出力する。フォーマット文は`F()` `P()`マクロで指定しても良い。
 
 printfライブラリをリンクするため、その分の実装記憶が増大する。（最大約1.5K）
 
@@ -440,25 +445,25 @@ __`Build "printf"`__ サブメニューで許可。（最大約2.5K追加）
 
 > __reduceAVR__ では実質使用不可
 
-### Print& printHex (const uint8\_t* \_source, size\_t \_length, uint8\_t \_separator = 0)
+### Print& printHex (const uint8_t* \_source, size_t \_length, uint8_t \_separator = 0)
 
 指定のバイト列から指定の長さを読んで、16進HEXダンプリスト出力する。
 `_separator` を略すとベタ書き、文字を指定するとそれをバイト間に挿入する。
 
 > __reduceAVR__ では実質使用不可
 
-### size\_t write (const uint8\_t* \_buffer, size_t \_length)
+### size_t write (const uint8_t* \_buffer, size_t \_length)
 
-### size\_t write (const PGM\_t* \_buffer, size_t \_length)
+### size_t write (const PGM_t* \_buffer, size_t \_length)
 
 指定のバイト列を指定の長さまで書き出す。
 実際に書けた長さを返す。
 メソッドチェーンはできない。
 バイト列は`F()`マクロで指定しても良い。
 
-### size\_t puts (const char \_str[])
+### size_t puts (const char \_str[])
 
-### size\_t puts (const PGM\_t \_str[])
+### size_t puts (const PGM_t \_str[])
 
 ヌル文字`\0`で終端された文字列を出力する。
 書けた長さを返す。

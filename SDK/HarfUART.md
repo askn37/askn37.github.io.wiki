@@ -40,8 +40,8 @@ void setup (void) {
 }
 void loop (void) {
   size_t length;
-  char buff[INTERNAL_SRAM_SIZE / 4]; // 適当な大きさのバッファメモリ
-  length = Serial.readBytes(&buff, sizeof(buff), '\n'); // `\n` で方向切替許可
+  char buff[INTERNAL_SRAM_SIZE / 4]; // 適当な大きさの1行ぶんのバッファメモリ
+  length = Serial.readBytes(&buff, sizeof(buff), '\n'); // `\n` 受信で方向切替
   if (length) Serial.write(&buff, length);
 }
 ```
@@ -165,10 +165,14 @@ RX線の内蔵プルアップも無効になる。
 受信キャラクタが`\0`であればそれは含まれる。
 そしてBREAK と見做して受信待機を打ち切るだろう。
 
-このメソッドが呼ばれると、少なくとも12bit時間のあいだ通信線を監視して
+このメソッドが呼ばれると、少なくとも 20bit時間のあいだ通信線を監視して
 IDLE 状態が続いたなら何も取得せずに終了し`0`を返す。
 
 > つまりNOBLOCK動作であるから、必要に応じて繰り返し呼び出さなければならない。
+
+逆に`_buffer`に格納される最初の文字はその前に 約10bit長以上の IDLE 状態が検出されなければならない。
+
+> 従って例えば シリアルGPSの NMEA出力は、概ね新たな行頭から採取されるだろう。
 
 `_swevent`が`0`以外であるなら、それは事象システム EVSYS ストローブ指令と解釈され、
 最初の受信キャラクタ検出の瞬間に以下の IOレジスタへ代入し、
@@ -180,7 +184,8 @@ IDLE 状態が続いたなら何も取得せずに終了し`0`を返す。
 
 > `EVSYS`チャネル番号[0-7]に対応。チャネル8番以上には対応していない。\
 > 発火イベントが割込を惹起する場合はそちらの実行が優先され、そして受信落ちを経験するだろう。
-だが全体割込禁止中でもこのメソッドが機能することは留意されたい。
+だが全体割込禁止中でもこのメソッドが機能することは留意されたい。\
+> この機能は例えば 1PPS割込のない シリアルGPSで、秒タイミングを測るのに使える。
 
 ### size\_t available (void)
 
@@ -206,7 +211,7 @@ IDLE 状態が続いたなら何も取得せずに終了し`0`を返す。
 
 ### Print& print (...)
 
-print文とその派生メソッドは`<api/Print.h>`を参照のこと。
+print文とその派生メソッドは[`<api/Print.h>`](https://github.com/askn37/askn37.github.io/wiki/Micro_API#apiprinth)を参照のこと。
 
 ....
 
