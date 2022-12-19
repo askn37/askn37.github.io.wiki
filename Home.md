@@ -28,7 +28,7 @@ __警告: Arduino互換APIは提供されない。__
   - [FontSets](https://github.com/askn37/askn37.github.io/wiki/FontSets) -- OLED/LCD用英数フォント
   - [GPS_RMC](https://github.com/askn37/askn37.github.io/wiki/GPS_RMC) -- 簡易的GPS位置/時刻情報取得支援クラス
   - [SoftwareUART](https://github.com/askn37/askn37.github.io/wiki/SoftwareUART) -- 割込を使わない半二重非同期UARTクラス（ソフトウェア動作）
-  - TaskChanger -- 協調的マルチタスク支援ツール
+  - [TaskChanger](https://github.com/askn37/askn37.github.io/wiki/TaskChanger) -- 協調的マルチタスク支援ツール
   - TimeoutTimer -- タイムアウトタイマー支援ツール
   - XRTC_PCF85063A -- I2CカレンダーICクラス
   - bcddatetime -- BCD時間表現とMJD通日可換支援
