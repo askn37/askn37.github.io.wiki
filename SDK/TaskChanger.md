@@ -34,18 +34,27 @@ void task3 (void) { while(true) yield(); }
 この形態は __協調的マルチタスク__（ノンプリエンプティブ・マルチタスク）と呼ばれる。
 
 `loop()`は無条件に繰り返されるが、その他のタスクはそうではない。
-それぞれのタスクは自身の中で必要なだけ処理をループを続けなければならない。
+それぞれのタスクは自身の中で必要なだけ処理ループを続けなければならない。
 そうでなければタスクは終了し、登録エントリから破棄され、
 改めて再登録されかつ呼び出されるまで再び実行権を得ることはない。
 
 `<TaskChanger.h>`はインクルードされた時点で
 [`<TimeoutTimer.h>`](https://github.com/askn37/askn37.github.io/wiki/TimeoutTimer)
 ライブラリも有効化する。
+`TimeoutTimer::delay()`はその内部で遅延時間中にグローバル空間の`yield()`を繰り返し呼びだす。
+従って次例のように、異なるLEDを個別の周期でLチカさせるようなコードが容易く書ける。
 
-`yield()`はタイマー割込ベクタの中から呼ぶこともできる。
+```c
+void loop  (void) {             digitalWrite(LED0, TOGGLE); delay(1000); }
+void task1 (void) { while(true) digitalWrite(LED1, TOGGLE); delay(1100); }
+void task2 (void) { while(true) digitalWrite(LED2, TOGGLE); delay(1200); }
+void task3 (void) { while(true) digitalWrite(LED3, TOGGLE); delay(1300); }
+```
+
+また`yield()`はタイマー割込ベクタの中から呼ぶこともできる。
 するとこれはタイマー間隔で強制的にタスク実行権を横取り（プリエンプション）するようになるので
 __プリエンプティブ・マルチタスク__ にすることができる。
-ただし、これは現在の不可分処理が中断されたくない場合でも実行権が他へ移りうるため、
+ただしこれは現在の不可分処理が中断されたくない場合でも実行権が他へ移りうるため、
 用途によっては好ましくない結果になる。実装可否は慎重に吟味しなければならない。
 
 ## 制約
