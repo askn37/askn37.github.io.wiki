@@ -17,10 +17,8 @@ Arduino互換APIの`<SoftwareSerial.h>`を代替するが上位互換ではな�
 SoftwareUART_Class SoftSerial = {PIN_USART0_TXD, PIN_USART0_RXD};
 
 void setup (void) {
-  pinMode(LED_BUILTIN, OUTPUT);
   SoftSerial.begin(CONSOLE_BAUD);
 }
-
 void loop (void) {
   size_t length;
   char buff[INTERNAL_SRAM_SIZE / 4]; // 適当な大きさの1行ぶんのバッファメモリ
