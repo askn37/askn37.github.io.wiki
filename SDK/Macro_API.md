@@ -1,47 +1,6 @@
-# \<Arduino.h\>
+# Miacro_API リファレンス
 
-- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main)
-
-`スケッチ.ino`からは無条件で組み込まれるC/C++ヘッダファイル。
-他の`C言語.c` `C++言語.cpp`ファイルからは明示的に指定しなければ読み込まれない。
-
-> スケッチフォルダ中に最低ひとつは（その中身が空であっても）
-`スケッチ.ino`が存在しなければならないので、必ず1回はビルド中に読み込まれることに注意。
-
-## \_\_attribute\_\_((weak)) void yield (void)
-
-## \_\_attribute\_\_((weak)) void setup (void)
-
-## \_\_attribute\_\_((weak)) void loop (void)
-
-## \_\_attribute\_\_((weak,OS_main)) int main (void)
-
-これらはユーザー関数で再定義可能な標準C関数の`weak`スタブ。
-再定義されなければ `main()` は以下の関数で代替され、
-他は空の関数で代替される。
-
-> つまり使用しなくても（typoで関数名を間違えていても）警告にもエラーにもならない。\
-> `アセンブラソース.S`で関数実体を代替しても良い。
-
-```c
-int main (void) {
-  initVariant();  /* #include <variant.h> */
-  __builtin_avr_sei();
-  setup();
-  for (;;) loop();
-}
-```
-
-`yield()`は API内では使われていない。
-これは`delay()`を代替する実装での遅延ループ内で
-空き時間に任意のコードを間欠駆動させたり、
-タイマーイベントを駆動させたり、
-タイムスライスを切り替えるような場合に使われる。
-
-__協調的マルチタスク__ の実装については
-[[TaskChangerサンプル]](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/TaskChanger)が詳しい。
-
-# \<api/macro_api.h\>
+## \<api/macro_api.h\>
 
 - [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
 
@@ -56,22 +15,22 @@ AVR-LIBCのうち多用する一部も一括して組み込む。
 
 - `<avr/io.h>` `<avr/interrupt.h>` `<avr/pgmspace.h>` `<avr/sleep.h>`
 `<util/atomic.h>` `<inttypes.h>` `<stdbool.h>` `<api/btools.h>`
-`<api/delay_busywait.h>` `<api/macro_digital.h>` `<api/power.h>`
-`<variant.h>`
+`<api/delay_busywait.h>` `<api/macro_digital.h>` `<api/memspace.h>`
+`<api/power.h>` `<variant.h>`
 
 > `<avr/io.h>` `<variant.h>` はボード定義依存。
 
 - `Macro_API`はマクロによって Arduino標準API の一部を模倣する。
 これによって少なくとも`Blink.ino`はエラーなくビルドすることが出来る。
-- `Macro_API`は普通`<Arduino.h>`に拠ってインクルードされるため
+- `Macro_API`は`<Arduino.h>`によりインクルードされるため
 `スケッチ.ino`では既定で（強制的に）組み込まれている。
 この挙動を抑制するには事前に`ENABLE_MACRO_API`を
 未定義（`#undef ENABLE_MACRO_API`）とするか、
 `DISABLE_MACRO_API`を定義する。
-- その他の`C言語.c` `C++言語.cpp` `アセンブラ.S`ファイルについてはそうではない。
-明示的にインクルード文を書かなければ使用されない。
+- その他の`C言語.c` `C++言語.cpp`ファイル（場合によっては`アセンブラ.S`も）
+についてはそうではない。明示的にインクルード文を書かなければ組み込まれない。
 
-## 別名マクロ
+### 別名マクロ
 
 以下の別名マクロは事前に`DISABLE_ALIAS_<大文字別名>`が定義されていると個別に無効化出来る。
 
@@ -90,7 +49,13 @@ AVR-LIBCのうち多用する一部も一括して組み込む。
 > マクロなので他の同名関数は`namespace` `class`メンバーにも関係なく、こちらで上書きされることに注意。\
 > この場合別名マクロを無効化しないと、意図しないコードが出力あるいはエラーになることだろう。
 
-## #define NIMEM \_\_attribute__ ((section (".noinit")))
+## \<api/memspace.h\>
+
+- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
+
+これはプログラムメモリ拡張属性等とそれを補うマクロ等を定義している。
+
+### #define NIMEM \_\_attribute__ ((section (".noinit")))
 
 この属性を付加した SRAMデータ領域宣言は、スタートアップコードで初期化されないことを保証する。
 暗黙のゼロ初期化もされない。
@@ -99,7 +64,7 @@ AVR-LIBCのうち多用する一部も一括して組み込む。
 char sram_store[128] NIMEM;
 ```
 
-## #define ROMEM \_\_attribute__ ((section (".progmem.nvm")))
+### #define ROMEM \_\_attribute__ ((section (".progmem.nvm")))
 
 この属性を付加した データ領域宣言は、初期値を与えてフラッシュメモリ領域に配置される。必然的に`const`を併用する。
 読込アクセス方法は`PROGMEM`属性に同じ。
@@ -109,7 +74,7 @@ char sram_store[128] NIMEM;
 const char message[] ROMEM = "Hello World!";
 ```
 
-## #define NVMEM \_\_attribute__ ((section (".nvmem")))
+### #define NVMEM \_\_attribute__ ((section (".nvmem")))
 
 この属性を付加した データ領域宣言は、__初期値を与えずに__ フラッシュメモリ領域に配置される。
 最終出力HEX/binファイルには含まれない。
@@ -122,7 +87,7 @@ char storage[] NVMEM;
 > 自己フラッシュメモリ書換領域を事前予約および型宣言するために使用する。\
 > 当該機能を使用しない場合は単に無意味なスペースを費やすに過ぎない。
 
-## #define PGM_ALIGN alignas(PROGMEM_PAGE_SIZE)
+### #define PGM_ALIGN alignas(PROGMEM_PAGE_SIZE)
 
 領域宣言に付加するとそれを（ボード選択に依存する）フラッシュメモリページ境界に合わせる。
 `PROGMEM` `ROMEM` `NVMEM` と同時に使用できる。
@@ -136,7 +101,7 @@ char object1[33] PROGMEM PGM_ALIGN;
 char object2[33] PROGMEM PGM_ALIGN;
 ```
 
-## #define PAGE_ALIGN(sect)
+### #define PAGE_ALIGN(sect)
 
 後続の指定セクションに属す領域宣言を（ボード選択に依存する）フラッシュメモリページ境界に合わせる。
 セクション名は `".text"` `".progmem"` `".nvmem"` が有効。
@@ -152,7 +117,7 @@ char object1[33] PROGMEM;
 char object2[33] PROGMEM;
 ```
 
-## #define \_\_DEPLOY(S)
+### #define \_\_DEPLOY(S)
 
 多重参照されたマクロ内容を、マクロ名に変換する。変換後のマクロ名が未定義ならエラー。
 
@@ -161,7 +126,7 @@ char object2[33] PROGMEM;
 ISR(_vector(__DEPLOY(USE_NMI))) {...} /* NMI_vector と解釈される */
 ```
 
-## #define \_\_QUOTE(S)
+### #define \_\_QUOTE(S)
 
 引数をダブルクォート文字列に書き換える。
 
@@ -169,7 +134,7 @@ ISR(_vector(__DEPLOY(USE_NMI))) {...} /* NMI_vector と解釈される */
 IMPORT_BINFILE(".progmem", FooBin, __QUOTE(SKETCH_PATH) "/" "foo.bin");
 ```
 
-## #define IMPORT_BINFILE(sect, sym, file)
+### #define IMPORT_BINFILE(sect, sym, file)
 
 指定のバイナリファイルを指定セクションに取り込んで、指定のシンボルを名付ける。
 ファイルパスは絶対パス文字列でなければならない。
@@ -186,7 +151,7 @@ const size_t _sizeof_FooBin = FooBin_end - FooBin; // ファイルサイズに�
 
 > 実際の使用例は[[Import_BinFileサンプル]](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Miscellaneous/Import_BinFile)を参照のこと。
 
-## #define IMPORT_BINFILE_PART(sect, sym, file, ofs, siz)
+### #define IMPORT_BINFILE_PART(sect, sym, file, ofs, siz)
 
 指定のバイナリファイルを指定セクションに取り込んで、指定のシンボルを名付ける。
 ファイルパスは絶対パス文字列でなければならない。
@@ -204,7 +169,7 @@ const size_t _sizeof_FooBinDat = (FooBinDat_end - FooBinDat); // これは'siz'�
 
 > 実際の使用例は[[Import_BinFileサンプル]](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Miscellaneous/Import_BinFile)を参照のこと。
 
-# \<api/delay_busywait.h\>
+## \<api/delay_busywait.h\>
 
 - [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
 
@@ -216,7 +181,7 @@ const size_t _sizeof_FooBinDat = (FooBinDat_end - FooBinDat); // これは'siz'�
 
 > AVR-GCC固有ビルトイン関数`__builtin_avr_delay_cycles`で実装されている。
 
-## void delay\_micros (uint32\_t \_us)
+### void delay\_micros (uint32\_t \_us)
 
 マイクロ秒単位指定。
 引数はコンパイル時に決定される静的な定数でなければならず、変数での可変サイクル数は支援されない。
@@ -230,7 +195,7 @@ delay_micros(1000);
 
 > `MacroAPI`有効化時は`delayMicroseconds()`の別名でも使える。
 
-## void delay\_millis (uint32\_t \_ms)
+### void delay\_millis (uint32\_t \_ms)
 
 ミリ秒単位指定。
 引数はコンパイル時に決定される静的な定数でなければならず、変数での可変サイクル数は支援されない。
@@ -244,13 +209,13 @@ delay_millis(1000);
 
 > `MacroAPI`有効化時は`delay()`の別名でも使える。
 
-## void _busy_loop_3_8 (uint8_t _count)
+### void _busy_loop_3_8 (uint8_t _count)
 
-## void _busy_loop_4_8 (uint8_t _count)
+### void _busy_loop_4_8 (uint8_t _count)
 
-## void _busy_loop_4_16 (uint16_t _count)
+### void _busy_loop_4_16 (uint16_t _count)
 
-## void _busy_loop_5_16 (uint16_t _count)
+### void _busy_loop_5_16 (uint16_t _count)
 
 アセンブラで書かれた特殊な busy-wait 遅延ループ。引数は指定幅の動的変数でも良い。
 "CPUサイクル数×指定値＋α" の遅延を生成する。
@@ -262,7 +227,7 @@ _busy_loop_3_8(w);
 
 > これらは特殊なタイミング調整用途で、普通には使用されない。__reduceAVR__ にも対応する。
 
-# \<api/macro_digital.h\>
+## \<api/macro_digital.h\>
 
 - [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
 
@@ -273,19 +238,19 @@ _busy_loop_3_8(w);
 
 依存性： `<variant.h>`
 
-## #define pinModeMacro(PIN_NAME, STATE)
+### #define pinModeMacro(PIN_NAME, STATE)
 
 - `STATE` := `INPUT` | `OUTPUT` | `INPUT_PULLUP`
 
-## #define digitalWriteMacro(PIN_NAME, STATE)
+### #define digitalWriteMacro(PIN_NAME, STATE)
 
 - `STATE` := `LOW` | `HIGH` | `TOGGLE`
 
-## #define digitalReadMacro(PIN_NAME)
+### #define digitalReadMacro(PIN_NAME)
 
 - Return: (boolean) 0 or not 0
 
-## #define openDrainWriteMacro(PIN_NAME, STATE)
+### #define openDrainWriteMacro(PIN_NAME, STATE)
 
 - `STATE` := `LOW` | `HIGH` | `TOGGLE`
 
@@ -342,7 +307,7 @@ MCU初期化した場合の外部端子既定状態は
 その前に`pinMode()`あるいは`pinControlRegister()`
 でデジタル入力を許可しなければならない。
 
-## #define pinControlRegister(PIN\_NAME)
+### #define pinControlRegister(PIN\_NAME)
 
 PIN_NAME に対応する`PORTx.PINnCTRL`レジスタを指すショートカット。
 右辺にも左辺にも書ける。
@@ -355,7 +320,7 @@ pinControlRegister(PIN_PA7) = PORT_PULLUPEN_bm;
 
 > __reduceAVR__ でこれは機能しない。
 
-## #define pinPosition(PIN\_NAME)
+### #define pinPosition(PIN\_NAME)
 
 PIN_NAME に対応する`PINn_bp`値を返す。
 
@@ -364,7 +329,7 @@ portRegister(PIN_PA4).OUT &= ~_BV( pinPosition(PIN_PA4) );
 /* digitalWriteMacro(PIN_PA4, LOW) に同等 */
 ```
 
-## #define portIntrruptVector(PIN\_NAME)
+### #define portIntrruptVector(PIN\_NAME)
 
 PIN_NAME に対応する`PORTx_PORT_vect`ラベルを指す別名。
 外部ポート群割込を宣言する際に使う。
@@ -389,7 +354,7 @@ ISR( portIntrruptVector(PIN_SPI0_SS) ) {
 > 旧世代AVRと違って modernAVR 世代では割込完了フラグをクリアする必要があることに注意。\
 > 多重マクロ参照は`__DEPLOY()`の展開補助が必要な場合があるので適宜対応のこと。
 
-## #define portRegister(PIN\_NAME)
+### #define portRegister(PIN\_NAME)
 
 PIN_NAME に対応する```PORTx```群レジスタを指す別名。
 レジスタ名を添えることで右辺にも左辺にも書ける。
