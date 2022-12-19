@@ -1,6 +1,4 @@
-# <api/HarfUART.h>
-
-- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
+# HarfUART リファレンス
 
 最小フットプリントの、二線式半二重UART通信`HarfUART_Class`基本クラス。
 Arduino互換APIの`<HardwareSerial.h>`を代替する。
@@ -16,6 +14,8 @@ Arduino互換APIの`<HardwareSerial.h>`を代替する。
 そうでなければ`<peripheral.h>`（`{build.variant}`に置かれている）
 をインクルードすることで準備される。
 
+## 用例
+
 ```c
 /* #include <peripheral.h> */   /* *.ino 以外 */
 void setup (void) {
@@ -26,7 +26,13 @@ void loop (void) {
 }
 ```
 
-## #define Serial Serial0
+## <api/HarfUART.h>
+
+- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
+
+依存性：`<avr/io.h>` `<Portmux.h>` `<UsartBaseClass.h>` `<peripheral.h>`
+
+### #define Serial Serial0
 
 デフォルトインスタンスを指す`Serial`は通常、`Serial0`を指すエイリアスである。
 更に`Serial0`は普通`Serial0A`を指すように定義されている。
@@ -65,7 +71,7 @@ Serial.begin(CONSOLE_BAUD);
 [[modernAVR 周辺機能比較一覧]](https://github.com/askn37/askn37.github.io/wiki/Peripheral)
 を参照のこと。
 
-## HarfUART_Class& HarfUART_Class::begin (const uint32\_t \_baudrate)
+### HarfUART_Class& HarfUART_Class::begin (const uint32\_t \_baudrate)
 
 UARTの使用を、任意のボーレート値で開始する。
 自身のオブジェクトを返すので、メソッドチェーンを後続できる。
@@ -80,7 +86,7 @@ Serial.begin(CONSOLE_BAUD);
 CPU主クロックは設定ボーレートの 8倍以上 8192倍未満でなければならない。
 ただし限界付近ではマージンが不足するため安定しない。
 
-## HarfUART_Class& HarfUART_Class::initiate (const uint16\_t \_baudrate)
+### HarfUART_Class& HarfUART_Class::initiate (const uint16\_t \_baudrate)
 
 UARTの使用を、指定の定数ラベルで開始する。
 自身のオブジェクトを返すので、メソッドチェーンを後続できる。
@@ -99,7 +105,7 @@ Serial.initiate(UART_CONSOLE_BAUD);
 OSC-ULP 動作時は最大 2400bps、1200bps、あるいは 300bps の設定で上書きされるだろう。
 `F_CPU` が 2400 未満では、Arduino IDE のシリアルコンソール（下限300bps）とは通信できない。
 
-## void HarfUART_Class::end (void)
+### void HarfUART_Class::end (void)
 
 UART装置の使用を停止し、専有していた外部端子を開放する。
 RX線の内蔵プルアップも無効になる。
@@ -108,26 +114,26 @@ RX線の内蔵プルアップも無効になる。
 これを調べるには TX端子をデジタル入力許可に変えなければならない。
 `end()`後はそれが可能な状態になる。
 
-## size\_t HarfUART_Class::write (const uint8\_t \_c)
+### size\_t HarfUART_Class::write (const uint8\_t \_c)
 
 1キャラクタを出力する。
 送信緩衝バッファが空いていなければ空くまで待つ。
 常に1を返す。
 全体割込が禁止されていても動作する。
 
-## size\_t HarfUART_Class::write (const uint8\_t* \_buffer, size\_t \_length)
+### size\_t HarfUART_Class::write (const uint8\_t* \_buffer, size\_t \_length)
 
 指定のバッファから指定の量を書き出す。書けた量を返す。
 全体割込が禁止されていても動作する。
 
-## int HarfUART_Class::read (void)
+### int HarfUART_Class::read (void)
 
 1キャラクタを入力する。
 入力が空かフレームエラーがあれば -1 を返す。
 全体割込が禁止されていても動作するが、
 他の割込動作が2キャラクタ時間（20bit相当）以上継続すると、その間の入力は失われる。
 
-## size\_t HarfUART_Class::readBytes (void* \_buffer, size_t \_limit, char \_terminate = 0, uint8_t \_swevent = 0)
+### size\_t HarfUART_Class::readBytes (void* \_buffer, size_t \_limit, char \_terminate = 0, uint8_t \_swevent = 0)
 
 指定の`_buffer`に、最大`_limit`文字数、
 あるいは`_terminate`指定キャラクタ出現までを取得する。取得されたキャラクタ数を返す。
@@ -153,29 +159,29 @@ IDLE 状態が続いたなら何も取得せずに終了し`0`を返す。
 > 発火イベントが割込を惹起する場合はそちらの実行が優先され、そして受信落ちを経験するだろう。
 だが全体割込禁止中でもこのメソッドが機能することは留意されたい。
 
-## size\_t HarfUART_Class::available (void)
+### size\_t HarfUART_Class::available (void)
 
 受信緩衝バッファに1キャラクタが揃っていれば（read可能なら）1を返す。
 そうでなければ0を返す。
 全体割込が禁止されていても動作するが、
 他の割込動作が2キャラクタ時間（20bit相当）以上継続すると、その間の入力は失われる。
 
-## size\_t HarfUART_Class::availableForWrite (void)
+### size\_t HarfUART_Class::availableForWrite (void)
 
 送信緩衝バッファが空いていれば（待たずにwrite可能なら）1を返す。
 空いていなければ（送信待機中であれば）0を返す。
 全体割込が禁止されていても動作する。
 
-## void HarfUART_Class::flush (void)
+### void HarfUART_Class::flush (void)
 
 送信緩衝バッファが空でかつ送信完了になるのを待つ。
 全体割込が禁止されていても動作する。
 
-## int HarfUART_Class::peek (void)
+### int HarfUART_Class::peek (void)
 
 機能しない。常に -1 を返す。
 
-## Print& HarfUART_Class::print (...)
+### Print& HarfUART_Class::print (...)
 
 print文とその派生メソッドは`<api/Print.h>`を参照のこと。
 

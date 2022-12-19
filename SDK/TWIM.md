@@ -1,6 +1,4 @@
-# \<api/TWIM.h\>
-
-- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
+# TWIM リファレンス
 
 最小フットプリントの、二線式I2C通信主装置用`TWIM_Class`基本クラス。
 Arduino互換APIの`<Wire.h>`を代替する。
@@ -18,6 +16,8 @@ Arduino互換APIの`<Wire.h>`を代替する。
 クラスインスタンスは`スケッチ.ino`では自動で設定され、無宣言で使用できる。
 そうでなければ`<peripheral.h>`（`{build.variant}`に置かれている）
 をインクルードすることで準備される。
+
+## 用例
 
 `<Wire.h>`とコード互換性のある書き方をする場合は次の通り。
 ただし完全な機能互換ではないことに注意。
@@ -62,7 +62,13 @@ void loop (void) {
 }
 ```
 
-## #define Wire Wire0
+## \<api/TWIM.h\>
+
+- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
+
+依存性:`<avr/io.h>` `<avr/pgmspace.h>` `<util/atomic.h>` `<Portmux.h>` `<Print.h>` `<peripheral.h>`
+
+### #define Wire Wire0
 
 デフォルトインスタンスを指す`Wire`は通常、`Wire0`を指すエイリアスである。
 更に`Wire0`は`Wire0A`を指すように定義されている。
@@ -99,7 +105,7 @@ TWIM_Class Wire1D {&TWI1, &_portmux_twi1d}; /* TWI1_ALT_3 */
 [[modernAVR 周辺機能比較一覧]](https://github.com/askn37/askn37.github.io/wiki/Peripheral)
 を参照のこと。
 
-## TWIM_Class& TWIM_Class::begin (const uint32_t \_baudrate = 100000L, bool \_pullup = true)
+### TWIM_Class& TWIM_Class::begin (const uint32_t \_baudrate = 100000L, bool \_pullup = true)
 
 指定の通信速度で I2C主装置動作を開始する。第一引数省略時は 100kbps。
 第二引数には内蔵プルアップの有無を bool値で指定する。省略時は内蔵プルアップ有効。
@@ -117,7 +123,7 @@ CPU主クロックは設定ボーレートの 4倍以上 512倍未満でなけ�
 
 自身のオブジェクトを返すので、メソッドチェーンが後続できる。
 
-## TWIM_Class& TWIM_Class::initiate (const uint8_t \_baudrate, bool \_pullup = true)
+### TWIM_Class& TWIM_Class::initiate (const uint8_t \_baudrate, bool \_pullup = true)
 
 指定の通信速度ラベルで、I2C主装置動作を開始する。
 定数ラベルは`<api/Portmux_private.h>`で事前定義されており、
@@ -139,14 +145,14 @@ CPU主クロックは設定ボーレートの 4倍以上 512倍未満でなけ�
 
 自身のオブジェクトを返すので、メソッドチェーンが後続できる。
 
-## void TWIM_Class::end (void)
+### void TWIM_Class::end (void)
 
 主装置動作を終了して専有していた外部端子を開放する。
 
 データがまだ送信中または受信中にこれを行うと強制断となるので
 （I2Cバスが異常状態で無いならば）```stop()```を先に使用する。
 
-## bool TWIM_Class::scan (const uint8_t \_addr)
+### bool TWIM_Class::scan (const uint8_t \_addr)
 
 従装置アドレスを指定して、start condition と stop condition を続けて発効する。
 従装置が`ACK`を返したなら`true`を、そうでなければ`false`を返す。
@@ -154,7 +160,7 @@ CPU主クロックは設定ボーレートの 4倍以上 512倍未満でなけ�
 従装置が SMBus 装置でかつ BUS休眠動作に入っていたなら、
 これはその従装置を活性化させるだろう。
 
-## TWIM_Class& TWIM_Class::start (const uint8_t \_addr, size_t _count = ~0)
+### TWIM_Class& TWIM_Class::start (const uint8_t \_addr, size_t _count = ~0)
 
 従装置アドレスを指定して、start condition を発行する。
 成功するとI2Cバスは送信制御方向になり`write()`可能になる。
@@ -168,7 +174,7 @@ CPU主クロックは設定ボーレートの 4倍以上 512倍未満でなけ�
 事前に指定する。省略したなら`stop()`か`request()`が必要。
 `request()`が後続するなら省略しなければならない。
 
-## TWIM_Class& TWIM_Class::stop (void)
+### TWIM_Class& TWIM_Class::stop (void)
 
 stop condition を必要なら発行する。
 現在送受信が進行中ならばそれが済むまで待たされる。
@@ -182,21 +188,21 @@ stop condition を必要なら発行する。
 
 自身のオブジェクトを返すので、メソッドチェーンが後続できる。
 
-## size_t TWIM_Class::write (const uint8_t \_c)
+### size_t TWIM_Class::write (const uint8_t \_c)
 
 1バイトを書く。書けたなら 1を返す。
 書くことが出来ないバス状態であれば 0を返す。
 送信緩衝バッファにまだ前のデータが残っているなら空くまで待機する。
 全体割込禁止中でも使える。
 
-## size_t TWIM_Class::write (const uint8_t* \_buffer, size_t \_length)
+### size_t TWIM_Class::write (const uint8_t* \_buffer, size_t \_length)
 
 指定のバッファから指定の量を書き出す。書けた量を返す。
 
 - Arduino互換APIのWireでは普通 31バイトまでしか書けないが
 これは`SIZE_MAX-1`まで連続して書ける。
 
-## TWIM_Class& TWIM_Class::request (const uint8_t \_addr, size_t \_count)
+### TWIM_Class& TWIM_Class::request (const uint8_t \_addr, size_t \_count)
 
 従装置アドレスと要求量`_count`を指定して start/repeat condition を発行する。
 要求量は 1以上`SIZE\_MAX-1`以下の範囲で指定できる。
@@ -208,7 +214,7 @@ stop condition を必要なら発行する。
 - Arduino互換APIのWireでは普通 31までしか指定できないが
 これは`SIZE_MAX-1`まで許容する。
 
-## int TWIM_Class::read (void)
+### int TWIM_Class::read (void)
 
 受信緩衝バッファから1バイトを読む。
 読める状態になければ待機する。
@@ -217,7 +223,7 @@ stop condition を必要なら発行する。
 その最後の読み取りで自動的に`NACK`応答と stop condition が発行される。
 要求量に達してもうそれ以上読めないか`is_fail()`が真であるなら -1 を返す。
 
-## size_t TWIM_Class::read (uint8_t\* \_buff, size_t \_length)
+### size_t TWIM_Class::read (uint8_t\* \_buff, size_t \_length)
 
 指定の作業バッファに指定量まで読み込む。
 読める状態になければ待機する。
@@ -225,7 +231,7 @@ stop condition を必要なら発行する。
 `request()`で指定した要求量に達するとそこで打ち切られ
 `NACK`と stop condirion を発行する。
 
-## size_t WIM_Class::reverse_read (void* _buff, size_t _length)
+### size_t WIM_Class::reverse_read (void* _buff, size_t _length)
 
 指定の作業バッファに指定量までを「逆順に」読み込む。
 読める状態になければ待機する。
@@ -236,29 +242,29 @@ stop condition を必要なら発行する。
 
 > このメソッドは Big endian で結果を返却するデバイスに有用。
 
-## size\_t TWIM_Class::available (void)
+### size\_t TWIM_Class::available (void)
 
 `request()`で指定した要求量の残量を返す。
 それ以上`read()`できないなら 0を返す。
 
-## size\_t TWIM_Class::availableForWrite (void)
+### size\_t TWIM_Class::availableForWrite (void)
 
 `write()`可能かを調べ、書けるなら1を返す。
 従装置が NACKを返したか、書けなければ 0を返す。
 
-## int TWIM_Class::peek (void)
+### int TWIM_Class::peek (void)
 
 機能しない。常に -1 を返す。
 
-## void TWIM_Class::flush (void)
+### void TWIM_Class::flush (void)
 
 機能しない。送受信作業バッファを持たず割込通知もないので何もしない。
 
-## Print& TWIM_Class::print (...)
+### Print& TWIM_Class::print (...)
 
 print文とその派生メソッドは`<api/Print.h>`を参照のこと。
 
-## uint8_t TWIM_Class::is_baud (void)
+### uint8_t TWIM_Class::is_baud (void)
 
 現在の主装置速度値（TWIn.MBAUD レジスタの値）を返す。
 これは`initiate()`の第一引数に直接渡すことが出来る 0〜255 の数値である。
@@ -266,7 +272,7 @@ print文とその派生メソッドは`<api/Print.h>`を参照のこと。
 通信対象との相性や F_CPU に対するジッタ、プルアップ抵抗値、配線環境によっては、
 この値を加減しなければならない。（バスインピーダンス依存）
 
-## uint8_t TWIM_Class::is_status (void)
+### uint8_t TWIM_Class::is_status (void)
 
 現在の主装置状態（`TWI[01]_MSTATUS` レジスタの値）を返す。
 
@@ -296,7 +302,7 @@ print文とその派生メソッドは`<api/Print.h>`を参照のこと。
 
 受信完了と送信完了は排他で、同時に立つことはない。
 
-## bool TWIM_Class::is_ack (void)
+### bool TWIM_Class::is_ack (void)
 
 addr/data 送出 __完了__ 後の従装置の最新応答が`ACK`であるなら
 （かつバスエラーでも調停敗退でも無ければ）
@@ -316,78 +322,78 @@ for (uint8_t addr = 8; addr < 0x78; addr++) {
 Wire.end();    /* 制御終了 */
 ```
 
-## bool TWIM_Class::is_fail (void)
+### bool TWIM_Class::is_fail (void)
 
 I2Cバス制御を損ねた状態ならば真を返す。
 そうであるなら`end()`を実行すべき。
 
-## uint8_t WIM_Class::last_read (void)
+### uint8_t WIM_Class::last_read (void)
 
 一番最後に受信した、正当なバイトを保持している。
 
-## TWIM_Class& TWIM_Class::send (const uint8_t \_c)
+### TWIM_Class& TWIM_Class::send (const uint8_t \_c)
 
 `write(_c)`の代替で、メソッドチェーン可能。
 `_c`は`char` `int` `long`でもよい。
 
-## TWIM_Class& send (const uint8_t* \_buffer, size_t \_length)
+### TWIM_Class& send (const uint8_t* \_buffer, size_t \_length)
 
 `write(_buffer, _length)`の代替で、メソッドチェーン可能。
 `_buffer`は`const PGM_t*`型でも良い。
 
-## TWIM_Class& TWIM_Class::recv (void* \_buff, size_t \_length)
+### TWIM_Class& TWIM_Class::recv (void* \_buff, size_t \_length)
 
 `read(_buff, _length)`の代替で、メソッドチェーン可能。
 
-## TWIM_Class& WIM_Class::reverse_recv (void* \_buff, size_t \_length)
+### TWIM_Class& WIM_Class::reverse_recv (void* \_buff, size_t \_length)
 
 `reverse_read(_buff, _length)`の代替で、メソッドチェーン可能。
 
-## size_t WIM_Class::write_size (void)
+### size_t WIM_Class::write_size (void)
 
 連続する`send`系メソッドが`write`した総量を返す。
 メソッドチェーンの最後で呼ぶと便利。
 `start`メソッドでリセットされる。
 
-## size_t WIM_Class::read_size (void)
+### size_t WIM_Class::read_size (void)
 
 連続する`recv`系メソッドが`read`した総量を返す。
 メソッドチェーンの最後で呼ぶと便利。
 `request`メソッドでリセットされる。
 
-## TWIM_Class& TWIM_Class::loop_until_is_write (void)
+### TWIM_Class& TWIM_Class::loop_until_is_write (void)
 
 送信緩衝バッファが空くのを待つ。
 自身のオブジェクトを返すので、メソッドチェーンが後続できる。
 
-## TWIM_Class& TWIM_Class::loop_until_is_read (void)
+### TWIM_Class& TWIM_Class::loop_until_is_read (void)
 
 受信緩衝バッファが満たされるのを待つ。
 自身のオブジェクトを返すので、メソッドチェーンが後続できる。
 
-## TWIM_Class& TWIM_Class::loop_until_busy_idle (void)
+### TWIM_Class& TWIM_Class::loop_until_busy_idle (void)
 
 I2Cバスが待機状態以外になるのを待つ。
 バスエラーを検出してもループを抜ける。
 自身のオブジェクトを返すので、メソッドチェーンが後続できる。
 
-## TWIM_Class& TWIM_Class::loop_until_is_idle (void)
+### TWIM_Class& TWIM_Class::loop_until_is_idle (void)
 
 I2Cバスが待機状態になるのを待つ。
 自身のオブジェクトを返すので、メソッドチェーンが後続できる。
 
-## TWIM_Class& TWIM_Class::loop_until_is_owner (void)
+### TWIM_Class& TWIM_Class::loop_until_is_owner (void)
 
 I2Cバスが制御権獲得状態になるのを待つ。
 自身のオブジェクトを返すので、メソッドチェーンが後続できる。
 
-## void TWIM_Class::setClock (uint32_t frequency)
+### void TWIM_Class::setClock (uint32_t frequency)
 
-## void TWIM_Class::beginTransmission (uint8_t address)
+### void TWIM_Class::beginTransmission (uint8_t address)
 
-## uint8_t TWIM_Class::endTransmission (bool sendStop = true)
+### uint8_t TWIM_Class::endTransmission (bool sendStop = true)
 
-## uint8_t TWIM_Class::requestFrom (uint8_t address, size_t quantity, bool sendStop = true)
+### uint8_t TWIM_Class::requestFrom (uint8_t address, size_t quantity, bool sendStop = true)
 
 Arduino互換APIの`Wire`クラスに対する互換メソッド群。
 それぞれ`TWIM`クラスの同等メソッドにマッピングされるか、あるいは何もしない。

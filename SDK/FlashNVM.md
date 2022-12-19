@@ -1,6 +1,4 @@
-# \<FlashNVM.h\>
-
-- [place of folder](https://github.com/askn37/MacroMicroAPI_lib/tree/main/src)
+# FlashNVM リファレンス
 
 フラッシュメモリ自己書換支援ツール。
 これはスケッチプログラムを書き込んだ後の残りの、未使用フラッシュメモリ領域を
@@ -23,10 +21,6 @@
 破壊したり消したりも容易に出来ることに注意されたい。
 
 - この支援ツールの機能は *namespace* `FlashNVM`に属するメンバー関数として提供される。
-
-依存性：`<avr/io.h>` `<avr/pgmspace.h>` `<api/memspace.h>`
-
-> これらは暗黙のうちに読み込まれる。
 
 ## 用例
 
@@ -143,7 +137,11 @@ if ( FlashNVM::page_update_PF( pgm_get_far_address(nvm_store), &nvm_buffer, size
 > 操作中少なくとも 2.85V 以上は維持されるべきだ。\
 > サーボモーターや無線デバイスを操作している最中にこれらを実行するのは危険である。
 
-## リファレンス
+## \<FlashNVM.h\>
+
+- [place of folder](https://github.com/askn37/MacroMicroAPI_lib/tree/main/src)
+
+依存性：`<avr/io.h>` `<avr/pgmspace.h>` `<api/memspace.h>`
 
 ### #define NVMEM
 
@@ -205,7 +203,7 @@ const char nvm_store1[4] PGM_ALIGN NVMEM;
 `PGM_ALIGN`属性と違って効果を発揮するのは直後の同じセクションに属する要素だけである。
 
 ```c
-PAGE_ALIGN(".nvmem")
+PAGE_ALIGN(".nvmem");
 const char nvm_store0[4] NVMEM;
 /* ここに隙間は空かず密に配置される */
 const char nvm_store1[4] NVMEM;
