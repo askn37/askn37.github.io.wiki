@@ -24,12 +24,12 @@ __警告: Arduino互換APIは提供されない。__
   - [HarfUART](https://github.com/askn37/askn37.github.io/wiki/HarfUART) -- 割込を使わない半二重非同期UARTクラス
   - [TWIM](https://github.com/askn37/askn37.github.io/wiki/TWIM) -- 割込を使わない二線式I2C主装置クラス
 - Core Libraries リファレンス -- マイクロコントローラーデバイス応用開発支援
-  - [FlashNVM](https://github.com/askn37/askn37.github.io/wiki/FlashNVM) -- フラッシュメモリ自己書換支援
-  - FontSets -- OLED/LCD用英数フォント
-  - GPS_RMS -- 簡易的GPS位置/時刻情報取得支援
+  - [FlashNVM](https://github.com/askn37/askn37.github.io/wiki/FlashNVM) -- フラッシュメモリ自己書換支援ツール
+  - [FontSets](https://github.com/askn37/askn37.github.io/wiki/FontSets) -- OLED/LCD用英数フォント
+  - [GPS_RMC](https://github.com/askn37/askn37.github.io/wiki/GPS_RMC) -- 簡易的GPS位置/時刻情報取得支援クラス
   - SoftwareUART -- 割込を使わない半二重非同期UARTクラス（ソフトウェア動作）
-  - TaskChanger -- 協調的マルチタスク支援
-  - TimeoutTimer -- タイムアウトタイマー実装
+  - TaskChanger -- 協調的マルチタスク支援ツール
+  - TimeoutTimer -- タイムアウトタイマー支援ツール
   - XRTC_PCF85063A -- I2CカレンダーICクラス
   - bcddatetime -- BCD時間表現とMJD通日可換支援
 - M5 Modules リファレンス -- 半田付不要のラピッドプロトタイピング支援

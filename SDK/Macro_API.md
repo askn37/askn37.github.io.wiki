@@ -1,4 +1,4 @@
-# Miacro_API リファレンス
+# Miacro_API マクロリファレンス
 
 ## \<api/macro_api.h\>
 

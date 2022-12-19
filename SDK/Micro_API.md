@@ -1,4 +1,4 @@
-# Micro_API リファレンス
+# Micro_API ツールリファレンス
 
 ## \<Arduino.h\>
 

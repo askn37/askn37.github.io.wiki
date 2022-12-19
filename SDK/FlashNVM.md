@@ -1,9 +1,9 @@
-# FlashNVM リファレンス
+# FlashNVM ツールリファレンス
 
 フラッシュメモリ自己書換支援ツール。
 これはスケッチプログラムを書き込んだ後の残りの、未使用フラッシュメモリ領域を
 スケッチの中から書換可能な不揮発記憶領域として扱うことを支援する。
-これは EEPROM 領域に比べると数桁大きなまとまった容量を扱える一方、
+フラッシュメモリ領域は EEPROM 領域に比して数桁大きなまとまった容量を扱える一方、
 書換可能限度回数は1桁以上低い。
 
 この機能は以下の対応ブートローダーが、
@@ -63,6 +63,8 @@ if ( FlashNVM::page_update_PF( pgm_get_far_address(nvm_store), &nvm_buffer, size
 { /* success */ }
 ```
 
+## 概念
+
 ### ページ粒度
 
 支援ツールが出来ることは、フラッシュメモリ領域の指定ページを消去することと、
@@ -74,17 +76,18 @@ if ( FlashNVM::page_update_PF( pgm_get_far_address(nvm_store), &nvm_buffer, size
 そのバイト量は`PROGMEM_PAGE_SIZE`定数で知ることが出来る。
 
 > `PROGMEM_PAGE_SIZE`の大きさは 64、128、512 の何れかだ。256 の存在は現在知られていない。\
-> 詳細は[[modernAVR 周辺機能比較一覧]](https://github.com/askn37/askn37.github.io/wiki/Peripheral)の[フラッシュメモリ量目](https://github.com/askn37/askn37.github.io/wiki/Peripheral#フラッシュメモリ量目)項を参照されたい。
+> 詳細は[[modernAVR 周辺機能比較一覧]](https://github.com/askn37/askn37.github.io/wiki/Peripheral)の
+[フラッシュメモリ量目](https://github.com/askn37/askn37.github.io/wiki/Peripheral#フラッシュメモリ量目)項を参照されたい。
 
 ### ページ境界
 
 書き換えるフラッシュメモリ領域の開始点もまた`PROGMEM_PAGE_SIZE`に支配されている。
-従ってそれは正しいページアライメントに整列していなければならない。
-これはそのスペースを確保する際に`PGM_ALIGN`属性を付加することで調整できる。
+従ってそれは正しいページアライメントに整列していなければならないが、
+スペースを確保する際に`PGM_ALIGN`属性を付加することで調整できる。
 
 スケッチプログラム自体を破壊せずに済む、安全な書換可能領域を予約するには
 `NVMEM`または`ROMEM`属性および`PGM_ALIGN`属性を付加し、
-`PROGMEM_PAGE_SIZE`を意識した構造体宣言などを設計しなければならない。
+`PROGMEM_PAGE_SIZE`を意識した構造体宣言などを与えなければならない。
 
 ### ページ数
 
@@ -94,7 +97,7 @@ if ( FlashNVM::page_update_PF( pgm_get_far_address(nvm_store), &nvm_buffer, size
 
 |宣言名|説明|備考|
 |-|-|-|
-|PROGMEM_END|フラッシュメモリ終了番地|0xFFFF等
+|PROGMEM_END|フラッシュメモリ終了番地|0x1FFFF等（16bit以下とは限らない）
 |__data_load_end|フラッシュメモリ未使用先頭番地|要extern参照シンボル
 
 > `extern const uint8_t* __data_load_end;`
@@ -127,7 +130,7 @@ if ( FlashNVM::page_update_PF( pgm_get_far_address(nvm_store), &nvm_buffer, size
 
 > 例えば、ページ消去操作を減らすために空きページと使用ページの違いを詳細に管理したい場合、
 空き/使用ページフラグを管理するビットマップページを論理和書込だけで更新する方法が考えられる。
-この場合空きページがひとつもなくなるまでは、消去操作をせずに済ませることが可能だろう。
+この場合空きページが足りなくなるまでは一括消去操作（コンパクション）を遅らせることが可能だろう。
 
 ### 動作電圧
 

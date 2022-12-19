@@ -1,4 +1,4 @@
-# HarfUART リファレンス
+# HarfUART クラスリファレンス
 
 最小フットプリントの、二線式半二重UART通信`HarfUART_Class`基本クラス。
 Arduino互換APIの`<HardwareSerial.h>`を代替する。
