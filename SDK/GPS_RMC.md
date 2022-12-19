@@ -30,7 +30,7 @@ void setup (void) {
   Serial1.begin(9600);        /* from GPS NMEA */
 }
 void loop (void) {
-  /* 注：RMS以外の出力を抑制していないのなら 1024 は必要だろう */
+  /* 注：RMC以外の出力を抑制していないのなら 1024 は必要だろう */
   /* 抑制されているなら 1行読めれば良い */
   char buff[ 80 ];
 
@@ -39,10 +39,10 @@ void loop (void) {
 
   if (0 < length && '$' == buff[0]) {
     /* 行頭が`$`文字ならば */
-    if (GPS_RMS.update(&buff, length)) {
+    if (GPS_RMC.update(&buff, length)) {
       /* 解析に成功したならば */
       /* 情報を構造体に取得 */
-      gpsdata_t gpsdata = GPS_RMS.getData();
+      gpsdata_t gpsdata = GPS_RMC.getData();
 
       /* 時刻情報が更新されたなら */
       if (gpsdata.update.stamp) {
@@ -80,9 +80,9 @@ void loop (void) {
 [[M5_GPS_LatLonサンプル]](https://github.com/askn37/M5_Modules_lib/tree/main/examples/M5_GPS_LatLon)
 が詳しい。
 
-## \<GPS_RMS.h\>
+## \<GPS_RMC.h\>
 
-`GPS_RMS_Class`を定義する。
+`GPS_RMC_Class`を定義する。
 
 - [place of folder](https://github.com/askn37/MacroMicroAPI_lib/tree/main/src)
 
@@ -101,22 +101,22 @@ void loop (void) {
 ||.update|.coordinate|bool|位置情報更新|更新で真
 |||.stamp|bool|時刻情報更新|更新で真
 
-### bool GPS_RMS_Class::update (void\* \_buffer, size_t \_limit)
+### bool GPS_RMC_Class::update (void\* \_buffer, size_t \_limit)
 
 `NMEA`テキストを含む`_buffer`を先頭から最大`_limit`量まで解析し、
 チェックサムを計算／照合し、
 `$**RMC`行の取得に成功したなら真を返す。
 
 ```c
-bool result = GPS_RMS.update(&buff, length);
+bool result = GPS_RMC.update(&buff, length);
 ```
 
-### gpsdata_t GPS_RMS_Class::getData (void)
+### gpsdata_t GPS_RMC_Class::getData (void)
 
 `update()`で取得された`$**RMC`行の解析結果を`gpsdata_t`構造体で返す。
 
 ```c
-gpsdata_t gpsdata = GPS_RMS.getData();
+gpsdata_t gpsdata = GPS_RMC.getData();
 
 long latitude   = gpsdata.coordinate.latitude;
 long longitude  = gpsdata.coordinate.longitude;
@@ -126,21 +126,21 @@ bool coordinate = gpsdata.update.coordinate;
 bool stamp      = gpsdata.update.stamp;
 ```
 
-### uint8_t GPS_RMS_Class::calcCheckSum (void\* \_buffer, size_t \_limit)
+### uint8_t GPS_RMC_Class::calcCheckSum (void\* \_buffer, size_t \_limit)
 
 `NMEA`行を`_buffer`とその長さ`_limit`で与え、計算されたチェックサムを返す。
 与える行は`$`で始まり`*`で終わる範囲である。
 
 ```c
 char nmea[] = "$PCAS03,0,0,0,0,1,0,0,0*";
-uint8_t chksum = GPS_RMS.calcCheckSum(&nmea, sizeof(nmea-1)); // Return the 0x03
+uint8_t chksum = GPS_RMC.calcCheckSum(&nmea, sizeof(nmea-1)); // Return the 0x03
 ```
 
-### bool GPS_RMS_Class::testCheckSum (void\* \_buffer, size_t \_limit)
+### bool GPS_RMC_Class::testCheckSum (void\* \_buffer, size_t \_limit)
 
 `NMEA`行を`_buffer`とその長さ`_limit`で与え、末尾のチェックサムを照合した結果を真理値で返す。
 
 ```c
 char nmea[] = "$PCAS03,0,0,0,0,1,0,0,0*03";
-bool result = GPS_RMS.calcCheckSum(&nmea, sizeof(nmea-1)); // Return the true
+bool result = GPS_RMC.calcCheckSum(&nmea, sizeof(nmea-1)); // Return the true
 ```
