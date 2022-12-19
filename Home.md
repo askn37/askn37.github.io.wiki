@@ -29,7 +29,7 @@ __警告: Arduino互換APIは提供されない。__
   - [GPS_RMC](https://github.com/askn37/askn37.github.io/wiki/GPS_RMC) -- 簡易的GPS位置/時刻情報取得支援クラス
   - [SoftwareUART](https://github.com/askn37/askn37.github.io/wiki/SoftwareUART) -- 割込を使わない半二重非同期UARTクラス（ソフトウェア動作）
   - [TaskChanger](https://github.com/askn37/askn37.github.io/wiki/TaskChanger) -- 協調的マルチタスク支援ツール
-  - TimeoutTimer -- タイムアウトタイマー支援ツール
+  - [TimeoutTimer](https://github.com/askn37/askn37.github.io/wiki/TimeoutTimer) -- タイムアウトタイマー支援ツール
   - XRTC_PCF85063A -- I2CカレンダーICクラス
   - bcddatetime -- BCD時間表現とMJD通日可換支援
 - __M5 Modules リファレンス__ -- 半田付不要のラピッドプロトタイピング支援
