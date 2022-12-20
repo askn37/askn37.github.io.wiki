@@ -30,8 +30,8 @@ __警告: Arduino互換APIは提供されない。__
   - [SoftwareUART](https://github.com/askn37/askn37.github.io/wiki/SoftwareUART) -- 割込を使わない半二重非同期UARTクラス（ソフトウェア動作）
   - [TaskChanger](https://github.com/askn37/askn37.github.io/wiki/TaskChanger) -- 協調的マルチタスク支援ツール
   - [TimeoutTimer](https://github.com/askn37/askn37.github.io/wiki/TimeoutTimer) -- タイムアウトタイマー支援ツール
-  - XRTC_PCF85063A -- I2CカレンダーICクラス
-  - bcddatetime -- BCD時間表現とMJD通日可換支援
+  - [XRTC_PCF85063A](https://github.com/askn37/askn37.github.io/wiki/XRTC_PCF85063A) -- I2CカレンダーICクラス
+  - [bcddatetime](https://github.com/askn37/askn37.github.io/wiki/bcddatetime) -- BCD時間表現とMJD通日可換支援
 - __M5 Modules リファレンス__ -- 半田付不要のラピッドプロトタイピング支援
   - M5_ENV3_QMP6988
   - M5_ENV3_SHT3X
