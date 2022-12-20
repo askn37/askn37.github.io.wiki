@@ -125,6 +125,8 @@ XRTC.stop();
 この性質から100年毎の同月同日の曜日はただ4通りしかなく、
 それを超える範囲は曜日補正法では求めることが出来ない。
 
+> もしそれが必要なら西暦上位桁を`setRamByte()`で保持しておいて補うと良い。
+
 ## \<XRTC_PCF85063A.h\>
 
 - [place of folder](https://github.com/askn37/MacroMicroAPI_lib/tree/main/src)
