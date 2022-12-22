@@ -8,6 +8,8 @@ avrdude を用いて対象MCUにアップロードするまでの作業フロー
 
 __警告: Arduino互換APIは提供されない。__
 
+[[Multix Zinnia Product : WiKi]へ移動](https://github.com/askn37/askn37.github.io/wiki)
+
 ## 導入方法
 
 - Arduino IDE の「環境設定」「追加のボードマネージャーのURL」に以下のリンクを追加
