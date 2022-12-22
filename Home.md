@@ -32,14 +32,29 @@ __警告: Arduino互換APIは提供されない。__
   - [TimeoutTimer](https://github.com/askn37/askn37.github.io/wiki/TimeoutTimer) -- タイムアウトタイマー支援ツール
   - [XRTC_PCF85063A](https://github.com/askn37/askn37.github.io/wiki/XRTC_PCF85063A) -- I2CカレンダーICクラス
   - [bcddatetime](https://github.com/askn37/askn37.github.io/wiki/bcddatetime) -- BCD時間表現とMJD通日可換支援
-- __M5 Modules リファレンス__ -- 半田付不要のラピッドプロトタイピング支援
+- __Core Libraries サンプルスケッチ__
+  - 多彩な方法で「Lチカ」応用記述
+    - [基本的な遅延ループで"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_01_Basic)
+    - [TCB計時機で"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_02_delay)
+    - [PIT周期割込で"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_03_PIT)
+    - [PIT周期割込＋CPU休止で"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_04_PIT_sleep)
+    - [PWM信号を生成して"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_05_PIT_PWM)
+    - [PFM信号を生成して"Blink"実演（ホタル点滅）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_06_PFM)
+    - [PITでPFM信号生成して"Blink"実演（ホタル点滅）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_07_PIT_PFM)
+    - [RTC計時機で"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_08_delay_SLOW)
+    - [CPUを512Hzの超低速駆動で"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_10_ULP)
+  - 不揮発メモリ制御記述
+  - 様々な計時器/計数器応用記述
+  - UART制御応用記述
+  - I2C制御応用記述
+  - その他の応用記述
+- __M5 Modules サンプルスケッチ__ -- 半田付不要のラピッドプロトタイピング支援
   - M5_ENV3_QMP6988
   - M5_ENV3_SHT3X
   - M5_HUB_PCA9548AP
   - M5_NCIR_MLX90614
   - M5_OLED_SH1107
   - M5_TOF_VL53L0X
-- __様々なサンプルスケッチ__
 - __Appendix__
   - [modernAVR 周辺機能比較一覧](https://github.com/askn37/askn37.github.io/wiki/Peripheral)
   - [Bootloaders for modernAVR](https://github.com/askn37/multix-zinnia-sdk-modernAVR/tree/main/bootloaders)
