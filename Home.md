@@ -43,8 +43,18 @@ __警告: Arduino互換APIは提供されない。__
     - [PITでPFM信号生成して"Blink"実演（ホタル点滅）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_07_PIT_PFM)
     - [RTC計時機で"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_08_delay_SLOW)
     - [CPUを512Hzの超低速駆動で"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_10_ULP)
-  - 不揮発メモリ制御記述
+  - 不揮発メモリ制御応用記述
+    - [SRAMによる疑似不揮発メモリ実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/EEPROM%20and%20NVM/SRAM_persistent)
+    - [EEPROMを読み書きする実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/EEPROM%20and%20NVM/EEPROM_sample)
+    - [フラッシュメモリ領域を読み書きする実演その1](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/EEPROM%20and%20NVM/FlashNVM_sample)
+    - [フラッシュメモリ領域を読み書きする実演その2](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/EEPROM%20and%20NVM/FlashNVM_fillspace)
+    - [自分自身を消去してブートローダーだけを残す実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/EEPROM%20and%20NVM/SelfErase)
   - 様々な計時器/計数器応用記述
+    - [コード実行時間を計測するベンチマーク実演（TCD 32bit計数器使用）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/Benchmark)
+    - [フォトICで照度を計測する実演（S9705用）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/PHOTOIC_S9705)
+    - [サーボモーターをPWM制御する実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/Servo_TCB2)
+    - [タイムアウトブロック実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/TimeoutTimer)
+    - [協調的マルチタスク実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/TaskChanger)
   - UART制御応用記述
   - I2C制御応用記述
   - その他の応用記述
