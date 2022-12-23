@@ -27,14 +27,14 @@
 ```c
 #include <FlashNVM.h>
 
+/* NVMEN領域に1ページ分のスペースを確保 */
+const char nvm_store[PROGMEM_PAGE_SIZE] PGM_ALIGN NVMEM;
+
 /* 機能サポート確認 */
 if (! FlashNVM::spm_support_check()) {
   /* FlashNVM tools not supported */
   return;
 }
-
-/* NVNEN領域に1ページ分のスペースを確保 */
-const char nvm_store[PROGMEM_PAGE_SIZE] PGM_ALIGN NVMEM;
 
 /* SRAM上のバッファ確保 */
 char nvm_buffer[PROGMEM_PAGE_SIZE];
@@ -161,6 +161,7 @@ const char nvm_store[PROGMEM_PAGE_SIZE] PGM_ALIGN NVMEM;
 ```
 
 > `PROGMEM`属性との違いは配置される領域が異なるのと初期化されないことで、その他の機能は同じである。
+> なのでこの領域宣言は（64KiB境界を超えていなければ）`<String.h>`の`P()`マクロでポインタ参照ができるから`print`コマンドでも直接扱える。
 
 ### #define ROMEM
 
@@ -178,6 +179,7 @@ const char nvm_store[] PGM_ALIGN ROMEM = "Hello World!";
 ```
 
 > `PROGMEM`属性との違いは配置される領域が異なるだけで、その他の機能は同じである。
+> なのでこの領域宣言は（64KiB境界を超えていなければ）`<String.h>`の`P()`マクロでポインタ参照ができるから`print`コマンドでも直接扱える。
 
 ### #define PGM_ALIGN
 
@@ -211,6 +213,10 @@ const char nvm_store0[4] NVMEM;
 /* ここに隙間は空かず密に配置される */
 const char nvm_store1[4] NVMEM;
 ```
+
+ただしこれは複数の要素が一度に書き換えねばならないのと同義なので
+メモリ管理を完全に自前で行うのでなければ使用することはないだろう。
+普通は構造体（セクター）を定義して、ページ単位で領域割り付けと書き換えを行うべきだ。
 
 - `PGM_ALIGN`または`PAGE_ALIGN()`を伴わない領域に消去/書込を行うと
 同一ページ内に属していた他の情報は破壊されうる。
