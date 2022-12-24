@@ -39,8 +39,8 @@ __警告: Arduino互換APIは提供されない。__
     - [PIT周期割込で"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_03_PIT)
     - [PIT周期割込＋CPU休止で"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_04_PIT_sleep)
     - [PWM信号を生成して"Blink"実演（CPU不使用）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_05_PIT_PWM)
-    - [PFM信号を生成して"Blink"実演（ホタル点滅：CPU不使用）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_06_PFM)
-    - [PITでPFM信号生成して"Blink"実演（ホタル点滅）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_07_PIT_PFM)
+    - [PFM信号を生成して"Blink"実演（ホタル明滅：CPU不使用）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_06_PFM)
+    - [PITでPFM信号生成して"Blink"実演（ホタル明滅）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_07_PIT_PFM)
     - [RTC計時機で"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_08_delay_SLOW)
     - [CPUを512Hzの超低速駆動で"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_10_ULP)
   - 不揮発メモリ制御応用記述
@@ -52,6 +52,7 @@ __警告: Arduino互換APIは提供されない。__
   - 様々な計時器/計数器応用記述
     - [コード実行時間を計測するベンチマーク実演（TCB2組32bit計数器使用）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/Benchmark)
     - [フォトICで照度を計測表示するシリアルプロッタ実演（S9705用）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/PHIC_S9705)
+    - [フォトICで得た照度でLEDの明滅速度を変化させる実演（S9705用）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/PHIC_S9705_PFM)
     - [サーボモーターをPWM制御する実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/Servo_TCB2)
     - [タイムアウトブロック実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/TimeoutTimer)
     - [協調的マルチタスク実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/TaskChanger)
