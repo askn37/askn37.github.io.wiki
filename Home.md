@@ -51,7 +51,7 @@ __警告: Arduino互換APIは提供されない。__
     - [自分自身を消去してブートローダーだけを残す実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/EEPROM%20and%20NVM/SelfErase)
   - 様々な計時器/計数器応用記述
     - [コード実行時間を計測するベンチマーク実演（TCB2組32bit計数器使用）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/Benchmark)
-    - [フォトICで照度を計測する実演（S9705用）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/PHOTOIC_S9705)
+    - [フォトICで照度を計測表示するシリアルプロッタ実演（S9705用）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/PHIC_S9705)
     - [サーボモーターをPWM制御する実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/Servo_TCB2)
     - [タイムアウトブロック実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/TimeoutTimer)
     - [協調的マルチタスク実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/TaskChanger)
