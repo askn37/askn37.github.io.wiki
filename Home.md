@@ -18,12 +18,12 @@ __警告: Arduino互換APIは提供されない。__
   - [__Multix Zinnia Product SDK [reduceAVR]__](https://github.com/askn37/multix-zinnia-sdk-reduceAVR)
     - 旧世代AVRのうち TPI方式に対応した系統。（Atmelブランド世代）
 - [__BuildOptions__](https://github.com/askn37/askn37.github.io/wiki/SDK_BuildOptions) -- IDEサブメニューで変更できるビルド設定
-- __Core Modules リファレンス__
+- __[Core Modules](https://github.com/askn37/MacroMicroAPI_core) リファレンス__
   - [Macro_API](https://github.com/askn37/askn37.github.io/wiki/Macro_API)
   - [Micro_API](https://github.com/askn37/askn37.github.io/wiki/Micro_API)
   - [HarfUART](https://github.com/askn37/askn37.github.io/wiki/HarfUART) -- 割込を使わない半二重非同期UARTクラス
   - [TWIM](https://github.com/askn37/askn37.github.io/wiki/TWIM) -- 割込を使わない二線式I2C主装置クラス
-- __Core Libraries リファレンス__ -- マイクロコントローラーデバイス応用開発支援
+- __[Core Libraries](https://github.com/askn37/MacroMicroAPI_lib) リファレンス__ -- マイクロコントローラーデバイス応用開発支援
   - [FlashNVM](https://github.com/askn37/askn37.github.io/wiki/FlashNVM) -- フラッシュメモリ自己書換支援ツール
   - [FontSets](https://github.com/askn37/askn37.github.io/wiki/FontSets) -- OLED/LCD用英数フォント
   - [GPS_RMC](https://github.com/askn37/askn37.github.io/wiki/GPS_RMC) -- 簡易的GPS位置/時刻情報取得支援クラス
@@ -32,7 +32,7 @@ __警告: Arduino互換APIは提供されない。__
   - [TimeoutTimer](https://github.com/askn37/askn37.github.io/wiki/TimeoutTimer) -- タイムアウトタイマー支援ツール
   - [XRTC_PCF85063A](https://github.com/askn37/askn37.github.io/wiki/XRTC_PCF85063A) -- I2CカレンダーICクラス
   - [bcddatetime](https://github.com/askn37/askn37.github.io/wiki/bcddatetime) -- BCD時間表現とMJD通日可換支援
-- __Core Libraries サンプルスケッチ__
+- __[Core Libraries](https://github.com/askn37/MacroMicroAPI_lib) サンプルスケッチ__
   - 多彩な方法で「Lチカ」応用記述
     - [基本的な遅延ループで"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_01_Basic)
     - [TCB計時機で"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_02_delay)
@@ -57,9 +57,12 @@ __警告: Arduino互換APIは提供されない。__
     - [タイムアウトブロック実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/TimeoutTimer)
     - [協調的マルチタスク実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/TaskChanger)
   - UART制御応用記述
+    - [単純な組込ハードウェア実装UARTの実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/UART%20and%20USART/HardwareUART_Echo)
+    - [単純なソフトウェア実装UARTの実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/UART%20and%20USART/SoftwareUART_Echo)
+    - [AVR_DD14/20品種での USART1_TXD 端子代替方法の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/UART%20and%20USART/Special_AVR_DD14)
   - I2C制御応用記述
   - その他の応用記述
-- __M5 Modules サンプルスケッチ__ -- 半田付不要のラピッドプロトタイピング支援
+- __[M5 Modules](https://github.com/askn37/M5_Modules_lib) サンプルスケッチ__ -- 半田付不要のラピッドプロトタイピング支援
   - M5_ENV3_QMP6988
   - M5_ENV3_SHT3X
   - M5_HUB_PCA9548AP
