@@ -53,7 +53,7 @@ __警告: Arduino互換APIは提供されない。__
     - [コード実行時間を計測するベンチマーク実演（TCB2組32bit計数器使用）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/Benchmark)
     - [フォトICで照度を計測表示するシリアルプロッタ実演（S9705用）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/PHIC_S9705)
     - [フォトICで得た照度でLEDの明滅速度を変化させる実演（S9705用）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/PHIC_S9705_PFM)
-    - [サーボモーターをPWM制御する実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/Servo_TCB2)
+    - [サーボモーターをPWM制御する実演（FS0403用）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/Servo_TCB2)
     - [タイムアウトブロック実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/TimeoutTimer)
     - [協調的マルチタスク実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/TaskChanger)
   - UART制御応用記述
