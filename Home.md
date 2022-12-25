@@ -61,7 +61,19 @@ __警告: Arduino互換APIは提供されない。__
     - [単純なソフトウェア実装UARTの実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/UART%20and%20USART/SoftwareUART_Echo)
     - [AVR_DD14/20品種での USART1_TXD 端子代替方法の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/UART%20and%20USART/Special_AVR_DD14)
   - I2C制御応用記述
+	  - [TWI/I2Cバス捜索の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/TWI_BUS_Scan)
+    - 外部カレンダーRTC `PCF85063A`の応用記述
+	    - [アラーム割込によるCPU休止解除の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/External_RTC/XRTC_Interrupt)
+      - [シリアルモニターからのUARTによる時刻設定の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/External_RTC/XRTC_ConsoleAdjust)
+      - [UART式GPSからの時刻設定の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/External_RTC/XRTC_GPS_Adjust)
+      - [12時間表示モード時刻の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/External_RTC/XRTC_12HourMode)
+      - [400年カレンダー時刻の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/External_RTC/XRTC_CenturyDays)
+      - [CPU動作周波数校正の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/External_RTC/XRTC_FreqCalibHF)
+      - [外部RTCと内蔵RTCでのPFM信号生成"Blink"実演（ホタル明滅）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/External_RTC/XRTC_Blink_PFM)
   - その他の応用記述
+    - [全外部端子による"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Miscellaneous/Blink_PINALL)
+    - [外部バイナリファイルをコード中にインポートする実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Miscellaneous/Import_BinFile)
+    - [標準C言語ライブラリを含まない純粋C言語記述の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Miscellaneous/NativeC)
 - __[M5 Modules](https://github.com/askn37/M5_Modules_lib) サンプルスケッチ__ -- 半田付不要のラピッドプロトタイピング支援
   - M5_ENV3_QMP6988
   - M5_ENV3_SHT3X
