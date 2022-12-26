@@ -75,12 +75,14 @@ __警告: Arduino互換APIは提供されない。__
     - [外部バイナリファイルをコード中にインポートする実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Miscellaneous/Import_BinFile)
     - [標準C言語ライブラリを含まない純粋C言語記述の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Miscellaneous/NativeC)
 - __[M5 Modules](https://github.com/askn37/M5_Modules_lib) サンプルスケッチ__ -- 半田付不要のラピッドプロトタイピング支援
-  - M5_ENV3_QMP6988
-  - M5_ENV3_SHT3X
-  - M5_HUB_PCA9548AP
-  - M5_NCIR_MLX90614
-  - M5_OLED_SH1107
-  - M5_TOF_VL53L0X
+  - [ENV III環境センサー（U001-C）実演](https://github.com/askn37/M5_Modules_lib/tree/main/examples/M5_ENV3)
+  - [TOF測距センサー（U010）実演](https://github.com/askn37/M5_Modules_lib/tree/main/examples/M5_TOF)
+  - [NCIR非接触温度センサー（U028）実演](https://github.com/askn37/M5_Modules_lib/tree/main/examples/M5_NCIR)
+  - [OLEDディスプレイ（U119）キャラクタコンソール実演](https://github.com/askn37/M5_Modules_lib/tree/main/examples/M5_OLED_Console)
+  - [OLEDディスプレイ（U119）周波数表示実演](https://github.com/askn37/M5_Modules_lib/tree/main/examples/M5_OLED_Freq)
+  - [NCIR非接触温度センサー＋OLEDディスプレイ表示（U028+U119）実演](https://github.com/askn37/M5_Modules_lib/tree/main/examples/M5_NCIR_OLED)
+  - [Mini GPS/BDS（U032）NMEA表示実演](https://github.com/askn37/M5_Modules_lib/tree/main/examples/M5_GPS_NMEA)
+  - [Mini GPS/BDS（U032）緯度経度表示実演](https://github.com/askn37/M5_Modules_lib/tree/main/examples/M5_GPS_LatLon)
 - __Appendix__
   - [modernAVR 周辺機能比較一覧](https://github.com/askn37/askn37.github.io/wiki/Peripheral)
   - [Bootloaders for modernAVR](https://github.com/askn37/multix-zinnia-sdk-modernAVR/tree/main/bootloaders)
