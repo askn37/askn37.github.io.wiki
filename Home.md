@@ -61,9 +61,9 @@ __警告: Arduino互換APIは提供されない。__
     - [単純なソフトウェア実装UARTの実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/UART%20and%20USART/SoftwareUART_Echo)
     - [AVR_DD14/20品種での USART1_TXD 端子代替方法の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/UART%20and%20USART/Special_AVR_DD14)
   - I2C制御応用記述
-	  - [TWI/I2Cバス捜索の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/TWI_BUS_Scan)
+    - [TWI/I2Cバス捜索の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/TWI_BUS_Scan)
     - 外部カレンダーRTC `PCF85063A`の応用記述
-	    - [アラーム割込によるCPU休止解除の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/External_RTC/XRTC_Interrupt)
+      - [アラーム割込によるCPU休止解除の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/External_RTC/XRTC_Interrupt)
       - [シリアルモニターからのUARTによる時刻設定の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/External_RTC/XRTC_ConsoleAdjust)
       - [UART式GPSからの時刻設定の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/External_RTC/XRTC_GPS_Adjust)
       - [12時間表示モード時刻の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/External_RTC/XRTC_12HourMode)
