@@ -223,3 +223,7 @@ __[Zinnia Duino](https://github.com/askn37/askn37.github.io/tree/main/product/Du
 それを使用しないぶんには`microUPDI`、`mEDBG`に対して上位互換だ。
 逆刺し通電しても回路を壊す可能性は低い。
 旧来のMIL/6Pフラットケーブルを使用するコネクタとしてはおそらく最も多機能だろう。
+
+> `HTCR`が3番なのは旧来の書込機だとそれが`SCK`なので、動作設定を間違えても
+ターゲット側は`RxD`で受けることになって影響がないからだ。
+`HRCT`は消去法で4番に納まっている。
