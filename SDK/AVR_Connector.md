@@ -12,7 +12,7 @@
 - Arduino UNO とその互換機
 - SPI方式の AVR全般
 
-![MIL/6P-ISP](img/AVR-ICSP-M6P-ISP.drawio.svg)
+![MIL/6P-ISP](https://askn37.github.io/svg/AVR-ICSP-M6P-ISP.drawio.svg)
 
 一番良く見かける`ISP`方式用の（標準）MIL/6Pヘッダ。
 大抵は 100mil 2x3 ピンヘッダだが、
@@ -37,7 +37,7 @@
 - TPI方式の AVRrc系列（reduceAVR）
 - ATtiny4/5/9/10/20/40/102/104
 
-![MIL/6P-TPI](img/AVR-ICSP-M6P-TPI.drawio.svg)
+![MIL/6P-TPI](https://askn37.github.io/svg/AVR-ICSP-M6P-TPI.drawio.svg)
 
 `TPI`方式の場合、`PDI`よりも制御信号がひとつ少なく4番端子が NC（未接続）となる。
 それ以外のコネクタ形態は同じで、`/RST`のHV制御も同じ12V受電だ。
@@ -61,7 +61,7 @@ MCUを書込器に使用すると簡単にインタフェースが実装でき�
 
 - PDI方式の一部の AVR系列
 
-![MIL/6P-PDI](img/AVR-ICSP-M6P-PDI.drawio.svg)
+![MIL/6P-PDI](https://askn37.github.io/svg/AVR-ICSP-M6P-PDI.drawio.svg)
 
 `PDI`方式は1線式同期シリアル通信で、現在はまず見ることがない。
 対応する書込器も終売した古いものしかなく、事実上既に消滅している。
@@ -74,7 +74,7 @@ MCUを書込器に使用すると簡単にインタフェースが実装でき�
 - UPDI方式の AVR系列第一世代
 - megaAVR-0 tinyAVR-0/1/2
 
-![MIL/6P-UPDIv1](img/AVR-ICSP-M6P-UPDIv1.drawio.svg)
+![MIL/6P-UPDIv1](https://askn37.github.io/svg/AVR-ICSP-M6P-UPDIv1.drawio.svg)
 
 `UPDI`方式は"Atmel"が"Microchip"に買収されて以後登場した新しい通信規約で、
 以後の新製品はすべて`UPDI`になっている。
@@ -100,7 +100,7 @@ MCUを書込器に使用すると簡単にインタフェースが実装でき�
 - UPDI方式の AVR系列第二世代
 - AVR_DA/DB/DD
 
-![MIL/6P-UPDIv2](img/AVR-ICSP-M6P-UPDIv2.drawio.svg)
+![MIL/6P-UPDIv2](https://askn37.github.io/svg/AVR-ICSP-M6P-UPDIv2.drawio.svg)
 
 AVRの刻印から"Atmel"ロゴが省かれ、
 名実ともに"Microchip"ブランドになると同時に
@@ -131,7 +131,7 @@ AVRの刻印から"Atmel"ロゴが省かれ、
 - UPDI方式の AVR系列第二世代
 - AVR_DD
 
-![SIP/4P-UPDIv2](img/AVR-ICSP-S4P-UPDIv2.drawio.svg)
+![SIP/4P-UPDIv2](https://askn37.github.io/svg/AVR-ICSP-S4P-UPDIv2.drawio.svg)
 
 AVR_DDのデータシートに掲載されている公式の推奨`UPDI(ver.2)`コネクタは、
 100mil/単列4Pの単純なものだ。
@@ -159,7 +159,7 @@ AVR_DDのデータシートに掲載されている公式の推奨`UPDI(ver.2)`�
 
 - ATMEL-ICE / JTAG-ICE3
 
-![MIL/10P-JTAG](img/AVR-JTAG-M10P.drawio.svg)
+![MIL/10P-JTAG](https://askn37.github.io/svg/AVR-JTAG-M10P.drawio.svg)
 
 公式コネクタ規格は一箇所にまとめておきたいので便宜上ここに置くが、
 これは`ATMEL`公式デバッガで使われる MIL/10P `JTAG`コネクタの端子配置図だ。
@@ -183,7 +183,7 @@ AVR_DDのデータシートに掲載されている公式の推奨`UPDI(ver.2)`�
 
 ## AVR-ICSP MIL/6P Type-microUPDI
 
-![MIL/6P-microUPDI](img/AVR-ICSP-M6P-microUPDI.drawio.svg)
+![MIL/6P-microUPDI](https://askn37.github.io/svg/AVR-ICSP-M6P-microUPDI.drawio.svg)
 
 この配列は`UPDI(ver.1)`から派生した
 [`microUPDI`](https://github.com/MCUdude/microUPDI)
@@ -207,7 +207,7 @@ AVR_DDの登場で事情が変わってしまった。
 - UPDI方式の AVR系列すべて
 - megaAVR-0、tinyAVR-0/1/2、AVR_DA/DB/DD
 
-![MIL/6P-UPDI4AVR](img/AVR-ICSP-M6P-UPDI4AVR.drawio.svg)
+![MIL/6P-UPDI4AVR](https://askn37.github.io/svg/AVR-ICSP-M6P-UPDI4AVR.drawio.svg)
 
 __[UPDI4AVR](https://github.com/askn37/askn37.github.io/tree/main/product/UPDI4AVR)__
 と
