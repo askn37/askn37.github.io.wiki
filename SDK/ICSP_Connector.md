@@ -395,9 +395,9 @@ SIL/6Pヘッダ用に並べ替えたものだ。
 > 逆刺しの場合`VCC`は`UPDI`に入ってプルアップ抵抗を介し、
 `GND`は`HTCR:Rxd`に入るが既定は Hi-Z なので浮きになる。
 
-# JTAG/SWD
+## JTAG/SWD
 
-## JTAG-ICE/J-LINK MIL/20P
+### JTAG-ICE/J-LINK MIL/20P
 
 - 昔は全部これだった
 
@@ -427,7 +427,7 @@ SIL/6Pヘッダ用に並べ替えたものだ。
 
 結局、標準コネクタであるが故に、コイツが一番信用してはならない。
 
-## SWD MIL/10P
+### SWD MIL/10P
 
 - ARM系列汎用SWDインタフェース
 
@@ -439,30 +439,30 @@ MIL/10Pコネクタ＋IDC/10Pフラットケーブルの SWD方式インタフ�
 実装基板上に載っているのは昨今だとほぼハーフピッチの方だ。
 書込器側の`VTref`は受電用で、給電はしないのが一般的。
 
-## ST-LINK V2 MIL/10P
+### ST-Link/V2 MIL/10P
 
 - STMicro SWDインタフェース（旧式）
 
-![ST-LINK V2 MIL/10P](https://askn37.github.io/svg/STLINKV2-M10P.drawio.svg)
+![ST-Link/V2 MIL/10P](https://askn37.github.io/svg/STLINKV2-M10P.drawio.svg)
 
-"STMicro"の`ST-LINK V2`といったらこれである。
-フルピッチ100mil MIL/10Pコネクタの SWD方式インタフェースだが、
+"STMicro"の`ST-Link/V2`といったらこれである。
+フルピッチ100mil MIL/10Pボックスコネクタの SWD方式インタフェースだが、
 IDC/10Pフラットケーブルよりもっぱらバラ線で使われることが多い。
 `SWD MIL/10P`とは`SWO`端子位置が異なり、
 2電源供給になっているのが大きな違いだ。
 このため自作用途では廉価な互換機が大いに普及したが、
 電源系に6端子も取っているので拡張性が全く無い。
 なので"STMicro"公式ではもうこのタイプは使用しておらず、
-`STDC14 MIL/14P`に取って代わられた。
+`STDC14`に取って代わられた。
 
-## WCH-LINK MIL/10P
+### WCH-LINK MIL/10P
 
-- VCPモニター付の ST-LINK V2変種
+- VCPモニター付の ST-Link/V2変種
 
 ![WCH-LINK MIL/10P](https://askn37.github.io/svg/WCHLINK-M10P.drawio.svg)
 
 フルピッチ100mil の MIL/10Pコネクタ SWD方式インタフェースで
-`ST-LINK V2`の変種。
+`ST-LINK V2`の変種。コネクタはピンヘッダでドングル型本体から生えている。
 `SWO`端子はデバッグ用単線シリアルなので、
 トレース＆ブレークする必要がないのなら用がない。
 `nTRST`もプログラム書込用途では必須でもないので、
@@ -475,21 +475,80 @@ IDC/10Pフラットケーブルよりもっぱらバラ線で使われること�
 
 > [CH32/STM32[WCH-LINK]](https://www.aitendo.com/product/20767)
 
-## ST-LINK V3 STDC14 MIL/14P
+### ST-Link/V3 "STDC14" MIL/14P
 
 - STMicro SWDインタフェース（現行）
 
-![ST-LINK V3 STDC14 MIL/10P](https://askn37.github.io/svg/STLINKV3-M14P.drawio.svg)
+![ST-Link/V3 STDC14 MIL/10P](https://askn37.github.io/svg/STLINKV3-M14P.drawio.svg)
 
-`ST-LINK V3 STDC14 MIL/14P`は
+`ST-Link/V3 "STDC14" MIL/14P`は
 MIL/14Pコネクタ＋IDC/14Pフラットケーブルの SWD/JTAG方式デュアルインタフェースだ。
+`STDC14`と通称されているこのコネクタには
 フルピッチ100mil と ハーフピッチ50mil の2種類があるが、
-`V3 Mini`と呼ばれるハーフピッチの方がもっぱらの主流である。
+ハーフピッチ`STDC14 Mini`の方がもっぱらの主流である。
 
 このコネクタの端子配列は
-`ST-LINK V2 MIL/10P`ではなく、
+`ST-Link/V2 MIL/10P`ではなく、
 `SWD MIL/10P`に対する上位互換である。
 コネクタ左右に2端子ずつ増やし、2本は将来用の予備、
 2本は常時VCPモニター用シリアル通信端子になっている。
 そして実装対象認識時に11番端子が`GND`に接地しているなら（3-12端子が）`SWDモード`、
 そうでなければ`JTAGモード`に切り替えられるように設計されている。
+
+### ST-Link/V2 "Nucleo" SIL/6P
+
+- STMicro "Nusleo"用 SWDインタフェース
+
+![ST-Link/V2 SIL/6P](https://askn37.github.io/svg/STLINKV2-S6P.drawio.svg)
+
+"STMicro"の`Nucleo`といったらこれである。
+フルピッチ100mil SIL/6Pコネクタの SWD方式インタフェースだが、もっぱらバラ線で使われる。
+これは単体では販売されているわけではなく`STM32 Nucleo`シリーズの
+オンボード搭載`ST-Link/V2`として存在するが、
+64端子以上の STM32を搭載している製品なら基板のスリットを切り離すことで
+単体のデバッグボード部分が独立分割できるよう配慮されている。
+
+そのボード上に生えている6端子の直列ピンヘッダがこれだ。
+安いものだと実売2000円を切るのにデバッグ＆トレースできるし、
+仮想COMポート（VCP）も使えるので自作派には重宝する。
+
+## ESP32
+
+### ESP32 "Downloader" SIL/6P
+
+- ESP32用 SWDインタフェース
+
+![ESP32-DL SIL/6P](https://askn37.github.io/svg/ESP32DL-S6P.drawio.svg)
+
+`ESP32`もプログラミングは SWD方式インタフェースなのだが、
+`EN`端子と`G0`端子を USB-UARTの`DTR`と`RTS`で制御して
+PCからブートローダー動作を切り替えたりする形態が一般的だ。
+
+この`ESP32 "Downloader" SIL/6P`は
+"M5STACK"の`ESP32 "Downloader"`に使われている配列で、
+書込側は 100mil/6P直列ピンヘッダになっており、
+ターゲットに直刺しするか、バラ線ケーブルで繋ぐ形態になっている。
+ただし配列上、逆刺し配慮は全くされていない。
+
+### ESP32 "Downloader" MIL/6P
+
+- ESP32用 SWDインタフェース
+
+![ESP32-DL MIL/6P](https://askn37.github.io/svg/ESP32DL-M6P.drawio.svg)
+
+これは`ESP32 "Downloader" SIL/6P`を MIL/6Pボックスヘッダに変換したもので、
+AVR用フルピッチの IDC/6Pフラットケーブルを流用できるようにしたものだ。
+流用するのはケーブルだけなので、端子配列は全く違う。
+`ESP32 "Prog"`プログラマーなどで使われている。
+
+### ESP32 "JTAG" MIL/10P
+
+- ESP32用 JTAGインタフェース
+
+![ESP32-PRO MIL/10P](https://askn37.github.io/svg/ESP32PRO-M10P.drawio.svg)
+
+`ESP32`にも`JTAG`機能があるので既存の`JTAG`インタフェースが使えるのだが、
+`ESP32 "Prog"`プログラマーなどでは何故か独自の端子配列が使われている。
+これは MIL/10Pボックスヘッダになっているもので、
+ターゲットとはフルピッチのIDC/10Pフラットケーブルで接続する。
+`ESP32 "Downloader" MIL/6P`と併用して使用する。
