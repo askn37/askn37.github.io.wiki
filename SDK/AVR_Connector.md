@@ -210,6 +210,10 @@ __AVR_DD__ のデータシートに掲載されている公式の推奨`UPDI(ver
 おそらくミリ秒未満の瞬発パルスであるなら可能なのだろうが、
 その場合`/RST`端子は当然6番端子への接続だろう。
 
+> __tinyAVR-0/1/2__ への`HV`書込は端子配列を見れば判るが、できない。
+実は公式書込器でこれらの系統に`HV`書込できる製品は遂に発売された形跡がない。
+__AVR_DD__ で`HV`印加先が`/RST`に戻されたのも、旧来との互換性を保つためだろう。
+
 ## AVR-ICSP MIL/6P Type-microUPDI
 
 ![MIL/6P-microUPDI](https://askn37.github.io/svg/AVR-ICSP-M6P-microUPDI.drawio.svg)
@@ -217,7 +221,7 @@ __AVR_DD__ のデータシートに掲載されている公式の推奨`UPDI(ver
 この配列は`UPDI(ver.1)`から派生した
 [`microUPDI`](https://github.com/MCUdude/microUPDI)
 形式の配列で、
-megaAVR-0、tinyAVR-0/1 対応書込器の多くが採用している。
+__megaAVR-0__、__tinyAVR-0/1/2__ 対応書込器の多くが採用している。
 "Atmel"の`mEDBG`オンボードデバッガが持つ「UARTパススルー」能力を活かすべく
 `TxD`と`RxD`を追加したのが特徴だ。
 デバッガとシリアル通信と`UPDI`書込が共存できて便利という優れものである。
@@ -248,8 +252,8 @@ __[Zinnia Duino](https://github.com/askn37/askn37.github.io/tree/main/product/Du
 が採用している端子配列で、
 `UPDI(ver.1)`と
 `UPDI(ver.2)`の両方の機能を兼ね備えている。
-ローカル規格に過ぎないが現行既発売`UPDI`方式 AVR全種類に対応しており、
-`HV`書換も2電源2方式に切替対応する。
+ローカル規格に過ぎないが現行既発売済`UPDI`方式 AVR全種に対応しており、
+`HV`書換も2電源2方式にジャンパー切替で対応する。
 
 端子名の`HTCR`は`"Host TxD to Client RxD"`、\
 `HRCT`は`"Host RxD from Client TxD"`の意味で「UARTパススルー」に対応する。
