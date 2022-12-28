@@ -515,11 +515,11 @@ MIL/14Pコネクタ＋IDC/14Pフラットケーブルの SWD/JTAG方式デュア
 
 ### ESP32 "Downloader" SIL/6P
 
-- ESP32用 SWDインタフェース
+- ESP32用 UARTインタフェース
 
 ![ESP32-DL SIL/6P](https://askn37.github.io/svg/ESP32DL-S6P.drawio.svg)
 
-`ESP32`もプログラミングは SWD方式インタフェースなのだが、
+`ESP32`もプログラミングはUARTインタフェースなのだが、
 `EN`端子と`G0`端子を USB-UARTの`DTR`と`RTS`で制御して
 PCからブートローダー動作を切り替えたりする形態が一般的だ。
 
@@ -531,7 +531,7 @@ PCからブートローダー動作を切り替えたりする形態が一般的
 
 ### ESP32 "Downloader" MIL/6P
 
-- ESP32用 SWDインタフェース
+- ESP32用 UARTインタフェース
 
 ![ESP32-DL MIL/6P](https://askn37.github.io/svg/ESP32DL-M6P.drawio.svg)
 
@@ -548,7 +548,7 @@ AVR用フルピッチの IDC/6Pフラットケーブルを流用できるよう�
 
 `ESP32`にも`JTAG`機能があるので既存の`JTAG`インタフェースが使えるのだが、
 `ESP32 "Prog"`プログラマーなどでは独自の端子配列が使われている。
-信号配列は`STDC14`の中央部と概ね互換だが、`SWD`機能は持たない。
+信号配列は`STDC14`の中央部と概ね互換だが`SWD`機能は持たない。
 これは MIL/10Pボックスヘッダになっており、
 ターゲットとはフルピッチのIDC/10Pフラットケーブルで接続する。
-`SWD`については`ESP32 "Downloader" MIL/6P`と併用して使用する。
+`UART`については`ESP32 "Downloader" MIL/6P`と併用して使用する。
