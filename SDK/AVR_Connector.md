@@ -10,14 +10,15 @@
 ## AVR-ICSP MIL/6P Type-ISP
 
 - Arduino UNO とその互換機
-- SPI方式の AVR全般
+- ISP方式の AVR全般
 
 ![MIL/6P-ISP](https://askn37.github.io/svg/AVR-ICSP-M6P-ISP.drawio.svg)
 
 一番良く見かける`ISP`方式用の（標準）MIL/6Pヘッダ。
 大抵は 100mil 2x3 ピンヘッダだが、
 ボックスヘッダの場合は3番横が開口になる。
-横向きの場合は偶数側が基板面だ。
+偶数列のほうが縦型ヘッダでは基板端、
+横型ヘッダでは基板面側だ。
 
 `ISP`の電気的実体は`SS/CS`信号がないだけの
 `SPI`3線式シリアルなので実装側はその従装置である。
@@ -134,19 +135,19 @@ AVRの刻印から"Atmel"ロゴが省かれ、
 - `GND`が接続されるのは`UPDI`端子で、これは内蔵プルアップ抵抗を介して`VCC`に接続されている。
 - 結果的に電流は、2個の直列プルアップ抵抗を通るだけで`GND`と地絡しない。
 
-## AVR-ICSP SIP/4P Type-UPDI(ver.2)
+## AVR-ICSP SIL/4P Type-UPDI(ver.2)
 
 - UPDI方式の AVR系列第二世代
 - AVR_DD
 
-![SIP/4P-UPDIv2](https://askn37.github.io/svg/AVR-ICSP-S4P-UPDIv2.drawio.svg)
+![SIL/4P-UPDIv2](https://askn37.github.io/svg/AVR-ICSP-S4P-UPDIv2.drawio.svg)
 
 __AVR_DD__ のデータシートに掲載されている公式の推奨`UPDI(ver.2)`コネクタは、
 100mil/単列4Pの単純なものだ。
 だが一応公式ではあるものの、採用を躊躇わせる弱点が3つもある。
 
 - 公式デバッガ／書込器にこの端子配列のものは存在しない。
-- 殆どの AVR製品の端子配列と1対1で対応しておらず、SIPである利点が薄い。（`/RST`線が他の3本を跨ぐ）
+- 殆どの AVR製品の端子配列と1対1で対応しておらず、SILである利点が薄い。（`/RST`線が他の3本を跨ぐ）
 - 誤って逆刺しした場合、MOSFET素子のクランプダイオードを通して直ちに短絡する。
 
 物理的に短絡させやすいという欠点は、結構致命的だ。
@@ -179,14 +180,14 @@ __AVR_DD__ のデータシートに掲載されている公式の推奨`UPDI(ver
 公式デバッガの類には量産書込機能がないので面倒が先に立つ。
 量産書込器も自作する算段となると、フルピッチのほうが実用性も汎用性も勝るのだ。
 
-## Microchip PICkit4 ICD SIP/8P
+## Microchip PICkit4 ICD SIL/8P
 
 - Microchip公式デバッガ／プログラマー
 
 ![PICkit4](https://askn37.github.io/svg/Microchip-PICKit4-ICD-S8P.drawio.svg)
 
 `PICkit4`は"Microchip"公式の書込器で"Atmel"買収後に発売された現行最新機種だ。
-それ以前の`PICkit3`から2ピン増えて、100mil SIP/8Pになっている。
+それ以前の`PICkit3`から2ピン増えて、100mil SIL/8Pになっている。
 書込器側がメスソケットなので部品や筐体に干渉しなければ実装基板直刺しができる。
 単列だが逆刺しでの短絡は起こしにくい配列ではあるものの、
 配線用には専用ケーブルがなく、
@@ -264,3 +265,106 @@ __[Zinnia Duino](https://github.com/askn37/askn37.github.io/tree/main/product/Du
 > `HTCR`が3番なのは旧来の書込機だとそれが`SCK`なので、動作設定を間違えても
 ターゲット側は`RxD`で受けることになって影響がないからだ。
 `HRCT`は消去法で4番に納まっている。
+
+## AVR-ICSP SIL/6P Type-ISP layout "523146"
+
+- ISP方式の AVR全般
+
+![SIL/6P-ISP-523146](https://askn37.github.io/svg/AVR-ICSP-S6P-ISP-523146.drawio.svg)
+
+この単列6端子配列は、`ISP`方式用の（標準）MIL/6Pヘッダの信号を
+100mil SIL/6Pヘッダ用に並べ替えたものだ。
+固有名称は特にないが、
+元の書込器6端子の信号が"523146"の順番で現れるため、
+ここでは`523146`配列と呼ぶ。
+
+この端子配列の明快な長所は、中央の4端子が`ISP`方式を採用した
+AVRほぼ全製品の端子配列と、同じになっていることである。
+両端の`/RST`と`GND`も他の信号と交錯することがほとんどない。
+まして8P外囲器の __ATtiny13__ や __ATtiny85__ とは
+最短配線長で直結できる。
+
+この利点は回路をブレッドボードや、ユニバーサル蛇ノ目基板で
+バラックを組んだ時に、はっきりと実感できる。
+配線を考えるのがとても楽なのだ。
+なので MIL/6P との変換アダプタをひとつ用意すれば
+ほぼ全ての場面で使いまわしが効く。
+実装基板に対しても廉価な 100milピンヘッダを用意すれば良いだけなので
+コストパフォーマンスにも優れる。
+`ISP`方式AVRでの自作用途では、これが鉄板である。
+
+> AVRの向きに対して端子配列の向きも一意に定まるため
+単列のわりには方向が分かりやすく、逆刺し予防になっているのも長所だ。
+逆刺ししても`/RST`が地絡しているので焼損事故をおこしにくい。
+
+## AVR-ICSP SIL/6P Type-UPDI layout "512643"
+
+- UPDI方式の AVR系列すべて
+- megaAVR-0、tinyAVR-0/1/2、AVR_DA/DB/DD
+
+![SIL/6P-UPDI-512643](https://askn37.github.io/svg/AVR-ICSP-S6P-UPDI-512643.drawio.svg)
+
+この単列6端子配列は、`UPDI`方式用の（標準）MIL/6Pヘッダの信号を
+100mil SIL/6Pヘッダ用に並べ替えたものだ。
+固有名称は特にないが、
+元の書込器6端子の信号が"512643"の順番で現れるため、
+ここでは`512643`配列と呼ぶ。
+
+その発想は`SIL/6P Type-ISP layout "523146"`と全く同様で、
+__megaAVR-0__ と __AVR_DA/DB/DD__ 系統の
+28ピン以上の外囲器全種の端子配列と共通になっていることだ。
+従って基板上の配線コストも最小である。
+
+しかし`523146`配列に比べると、逆刺しに極端に弱いという致命的な短所がある。
+他の配列とは`1-6`の並びが逆になって上下反転していることもあり、
+実装は楽だが運用には迷いが生じるという立ち位置にある。
+
+## AVR-ICSP SIL/6P Type-UPDI layout "523146"
+
+- UPDI方式の AVR系列すべて
+- megaAVR-0、tinyAVR-0/1/2、AVR_DA/DB/DD
+
+![SIL/6P-UPDI-523146](https://askn37.github.io/svg/AVR-ICSP-S6P-UPDI-523146.drawio.svg)
+
+現在の
+__[UPDI4AVR](https://github.com/askn37/askn37.github.io/tree/main/product/UPDI4AVR)__
+と
+__[Zinnia Duino](https://github.com/askn37/askn37.github.io/tree/main/product/Duino)__
+に使われている端子配列で、
+`UPDI`方式用の（標準）MIL/6Pヘッダの信号を
+SIL/6P用に並べ替えたものだ。
+配列の順番は`SIL/6P Type-ISP layout "523146"`と同じで、
+単列-複列変換ケーブルは旧世代と共通利用ができる。
+
+当然のことながら`SIL/6P Type-UPDI layout "512643"`とは互換性がない。
+実装基板上も全部の配線が交錯するので、回路パターンを引きにくい短所がある。
+しかし逆刺し事故には比較的強く、運用はしやすい。
+
+実運用では、100milピンヘッダではなく
+50milスルーホールとして、MAC-8の
+ハーフピッチコンスルーを使ってコンタクトすることがほとんどになっている。
+なので変換ケーブルは実質専用となるので、
+`523146`配列である理由が薄れてしまっている。
+
+> 作った本人からして「過渡的なもの」という印象がある。
+
+## AVR-ICSP SIL/6P Type-UPDI layout "342156"
+
+- UPDI方式の AVR系列すべて
+- megaAVR-0、tinyAVR-0/1/2、AVR_DA/DB/DD
+
+![SIL/6P-UPDI-342156](https://askn37.github.io/svg/AVR-ICSP-S6P-UPDI-342156.drawio.svg)
+
+この単列6端子配列は、`UPDI`方式用の（標準）MIL/6Pヘッダの信号を
+SIL/6Pヘッダ用に並べ替えたものだ。
+固有名称は特にないが、
+元の書込器6端子の信号が"342156"の順番で現れるため、
+ここでは`342156`配列と呼ぶ。
+
+`SIL/6P Type-UPDI layout "523146"`の
+逆刺しへの弱さを回避するよう`GND`端子位置を妥協しつつ配線コストを維持して
+`SIL/6P Type-UPDI layout "512643"`の使い勝手に近づけたもの。
+`UPDI4AVR`の改設計に向けての別案の一種で、
+標準MIL/6Pヘッダとの配線交錯は2ないし3本だ。
+とりあえず可もなく不可もなさそうというものである。
+
