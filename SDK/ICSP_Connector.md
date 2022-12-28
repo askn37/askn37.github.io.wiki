@@ -520,7 +520,7 @@ MIL/14Pコネクタ＋IDC/14Pフラットケーブルの SWD/JTAG方式デュア
 ![ESP32-DL SIL/6P](https://askn37.github.io/svg/ESP32DL-S6P.drawio.svg)
 
 `ESP32`もプログラミングはUARTインタフェースなのだが、
-`EN`端子と`G0`端子を USB-UARTの`DTR`と`RTS`で制御して
+`EN`端子と`G0`（GPIO0）端子を USB-UARTの`DTR`と`RTS`で制御して
 PCからブートローダー動作を切り替えたりする形態が一般的だ。
 
 この`ESP32 "Downloader" SIL/6P`は
