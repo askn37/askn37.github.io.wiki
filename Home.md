@@ -85,6 +85,7 @@ __警告: Arduino互換APIは提供されない。__
   - [Mini GPS/BDS（U032）緯度経度表示実演](https://github.com/askn37/M5_Modules_lib/tree/main/examples/M5_GPS_LatLon)
 - __Appendix__
   - [modernAVR 周辺機能比較一覧](https://github.com/askn37/askn37.github.io/wiki/Peripheral)
+  - [ICSPコネクタ端子配列](https://github.com/askn37/askn37.github.io/wiki/ICSP_Connector)
   - [Bootloaders for modernAVR](https://github.com/askn37/multix-zinnia-sdk-modernAVR/tree/main/bootloaders)
   - [Bootloaders for megaAVR / tinyAVR](https://github.com/askn37/multix-zinnia-sdk-megaAVR/tree/main/bootloaders)
   - [UPDI4AVR Firmware](https://github.com/askn37/UPDI4AVR)
