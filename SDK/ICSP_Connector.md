@@ -475,13 +475,13 @@ IDC/10Pフラットケーブルよりもっぱらバラ線で使われること�
 
 > [CH32/STM32[WCH-LINK]](https://www.aitendo.com/product/20767)
 
-## ST-LINK V3 MIL/14P
+## ST-LINK V3 STDC14 MIL/14P
 
 - STMicro SWDインタフェース（現行）
 
-![ST-LINK V3 MIL/10P](https://askn37.github.io/svg/STLINKV3-M14P.drawio.svg)
+![ST-LINK V3 STDC14 MIL/10P](https://askn37.github.io/svg/STLINKV3-M14P.drawio.svg)
 
-`ST-LINK V3 MIL/14P`は
+`ST-LINK V3 STDC14 MIL/14P`は
 MIL/14Pコネクタ＋IDC/14Pフラットケーブルの SWD/JTAG方式デュアルインタフェースだ。
 フルピッチ100mil と ハーフピッチ50mil の2種類があるが、
 `V3 Mini`と呼ばれるハーフピッチの方がもっぱらの主流である。
@@ -491,5 +491,5 @@ MIL/14Pコネクタ＋IDC/14Pフラットケーブルの SWD/JTAG方式デュア
 `SWD MIL/10P`に対する上位互換である。
 コネクタ左右に2端子ずつ増やし、2本は将来用の予備、
 2本は常時VCPモニター用シリアル通信端子になっている。
-そして実装対象認識時に11番端子が`GND`に接地しているなら`SWDモード`
+そして実装対象認識時に11番端子が`GND`に接地しているなら（3-12端子が）`SWDモード`、
 そうでなければ`JTAGモード`に切り替えられるように設計されている。
