@@ -350,7 +350,7 @@ __megaAVR-0__ と __AVR_DA/DB/DD__ 系統の
 __[UPDI4AVR](https://github.com/askn37/askn37.github.io/tree/main/product/UPDI4AVR)__
 と
 __[Zinnia Duino](https://github.com/askn37/askn37.github.io/tree/main/product/Duino)__
-に使われている端子配列で、
+に使われている（サブの）端子配列で、
 `UPDI`方式用の（標準）MIL/6Pヘッダの信号を
 SIL/6P用に並べ替えたものだ。
 配列の順番は`SIL/6P Type-ISP layout "523146"`と同じで、
@@ -363,9 +363,9 @@ SIL/6P用に並べ替えたものだ。
 > 逆刺しでは`/RST`と`GND`が繋がるのでプルアップ抵抗を介し、
 `VCC`は`HRCT:TxD`に入るが既定は Hi-Z なので浮きになる。
 
-実運用では、100milピンヘッダではなく
-50milスルーホールとして、MAC-8の
-ハーフピッチコンスルーを使ってコンタクトすることがほとんどになっている。
+実運用では（MIL/6Pが別にあるので）100milピンヘッダではなく
+50milスルーホールとして、MAC-8のハーフピッチコンスルー
+を使ってワンタッチコンタクトすることがほとんどになっている。
 なので変換ケーブルは実質専用となるので、
 `523146`配列である理由が薄れてしまっている。
 
