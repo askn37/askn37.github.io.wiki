@@ -43,7 +43,7 @@ extern const uint8_t moderndos_8x16 [] PROGMEM;
 |E||||||||
 |F||||||||
 
-[<img src="https://askn37.github.io/svg/modernDOS_8x16.svg">](https://askn37.github.io/svg/modernDOS_8x16.svg)
+[<img src="https://askn37.github.io/svg/ModernDOS_8x16.svg">](https://askn37.github.io/svg/ModernDOS_8x16.svg)
 
 > Latin-1に準じる。\
 > 0x5Cは`backslash`記号。\
