@@ -439,6 +439,33 @@ MIL/10Pコネクタ＋IDC/10Pフラットケーブルの SWD方式インタフ�
 実装基板上に載っているのは昨今だとほぼハーフピッチの方だ。
 書込器側の`VTref`は受電用で、給電はしないのが一般的。
 
+### AVR-SAM MIL/10P
+
+- AVR-SAM系列 と Corted-M 系列用の汎用 JTAG/SWDインタフェース
+
+![AVR-SAM MIL/10P](https://askn37.github.io/svg/AVR-SAM-M10P.drawio.svg)
+
+`ATMEL-ICE`やその系列デバッガに搭載されている
+ハーフピッチMIL/10Pコネクタ＋ハーフピッチIDC/10Pフラットケーブルの
+JTAG/SWD方式インタフェース。
+このコネクタとケーブルの組み合わせは
+"Cortex-M"系列用の業界標準で、他社のものでも基本的には変わらない。
+
+> `AVR-JTAG MIL/10P`とは端子配列が異なる。
+`ATMEL-ICE`は両方のハーフピッチボックスヘッダを持っているため、
+`AVR-ISP`使用時とはケーブルを差し替えて使い分ける。
+
+"Microchip"は"Atmel"買収によって
+"Cortex-M"系列の`ATSAM`シリーズを新たに
+`PIC32CZ`シリーズとして展開するようになったため、
+`ATMEL-ICE`も商標を変えて引き続き販売継続されている。
+
+> `PICkit`がこのコネクタをサポートしないので、棲み分けることにしたようだ。
+
+`AVR-SAM MIL/10P`は元々の経緯から`JTAG`、`SWD`、`SPI`、`DGI`モードを
+切り替えられる多機能性を持っている。
+`DGI`は汎用USARTインタフェースで、全二重非同期/同期方式に対応できる。
+
 ### ST-Link/V2 MIL/10P
 
 - STMicro SWDインタフェース（旧式）
