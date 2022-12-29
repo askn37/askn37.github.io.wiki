@@ -243,9 +243,9 @@ __AVR_DD__ の登場で事情が変わってしまった。
 
 ![MIL/6P-UPDI4AVR](https://askn37.github.io/svg/AVR-ICSP-M6P-UPDI4AVR.drawio.svg)
 
-__[UPDI4AVR](https://github.com/askn37/askn37.github.io/tree/main/product/UPDI4AVR)__
+__[UPDI4AVR](https://askn37.github.io/product/UPDI4AVR/)__
 と
-__[Zinnia Duino](https://github.com/askn37/askn37.github.io/tree/main/product/Duino)__
+__[Zinnia Duino](https://askn37.github.io/product/Duino/)__
 が採用している端子配列で、
 `UPDI(ver.1)`と
 `UPDI(ver.2)`の両方の機能を兼ね備えている。
