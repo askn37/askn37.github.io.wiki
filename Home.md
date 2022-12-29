@@ -83,6 +83,14 @@ __警告: Arduino互換APIは提供されない。__
   - [NCIR非接触温度センサー＋OLEDディスプレイ表示（U028+U119）実演](https://github.com/askn37/M5_Modules_lib/tree/main/examples/M5_NCIR_OLED)
   - [Mini GPS/BDS（U032）NMEA表示実演](https://github.com/askn37/M5_Modules_lib/tree/main/examples/M5_GPS_NMEA)
   - [Mini GPS/BDS（U032）緯度経度表示実演](https://github.com/askn37/M5_Modules_lib/tree/main/examples/M5_GPS_LatLon)
+- __[[reduceAVR] Core Libraries](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples) サンプルスケッチ__
+  - 多彩な方法で「Lチカ」応用記述
+    - [[reduceAVR] 遅延ループ時間待機による"Blink"実演](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples/Blink%20variations/Blink_01_Basic)
+    - [[reduceAVR] タイマー出力による"Blink"実演](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples/Blink%20variations/Blink_02_TIM0_PWM)
+    - [[reduceAVR] WDT周期割込による"Blink"実演](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples/Blink%20variations/Blink_03_WDT)
+    - [[reduceAVR] 2種の周期割込による"Blink"実演（ホタル明滅）](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples/Blink%20variations/Blink_04_Interrupt_PFM)
+  - その他の応用記述
+    - [[reduceAVR] “UPDI Reset Plus” Firmware](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples/Miscellaneous/UPDI_Reset_Plus)
 - __Appendix__
   - [modernAVR 周辺機能比較一覧](https://github.com/askn37/askn37.github.io/wiki/Peripheral)
   - [ICSPコネクタ端子配列](https://github.com/askn37/askn37.github.io/wiki/ICSP_Connector)
@@ -91,4 +99,5 @@ __警告: Arduino互換APIは提供されない。__
   - [UPDI4AVR Firmware](https://github.com/askn37/UPDI4AVR)
   - [TPI4AVR Firmware](https://github.com/askn37/TPI4AVR)
 
-> __reduceAVR__ はここに上げたほとんどの機能とライブラリを使用できないことに注意。
+> __reduceAVR__ は上述のほとんどの機能とライブラリを使用できないことに注意。
+
