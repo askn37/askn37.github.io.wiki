@@ -190,7 +190,7 @@ uint16_t year   = _BCDD(X)->col.year;   // 0x2022 == _BCDD(X)->words[1]
 ### uint8_t dtob (const uint8_t)
 
 整数を2桁のパックドBCDにして返す。
-`btod()`の逆変換。
+`btod`の逆変換。
 
 ```c
 //      0x23 <- 23
@@ -200,7 +200,7 @@ uint8_t Y = dtob(X);
 ### uint8_t btod (const uint8_t)
 
 2桁のパックドBCDを整数にして返す。
-`dtob()`の逆変換。
+`dtob`の逆変換。
 
 ```c
 //      23 <- 0x23
@@ -210,7 +210,7 @@ uint8_t Y = btob(X);
 ### uint16_t wdtob (const uint16_t dint)
 
 整数を4桁のパックドBCDにして返す。
-`wbtod()`の逆変換。
+`wbtod`の逆変換。
 
 ```c
 //    0x1234 <- 1234
@@ -220,7 +220,7 @@ uint16_t Y = wdtob(X);
 ### uint16_t wbtod (const uint16_t bcd)
 
 4桁のパックドBCDを整数にして返す。
-`wdtob()`の逆変換。
+`wdtob`の逆変換。
 
 ```c
 //    1234 <- 0x1234
@@ -233,11 +233,11 @@ uint16_t Y = wbtod(X);
 
 BCD日付型 と BCD時刻型 から Epoch を求める。
 逆変換には
-`epochToBcdDateTime()`
+`epochToBcdDateTime`
 あるいは
-`epochToBcdDate()`
+`epochToBcdDate`
 と
-`epochToBcdTime()`
+`epochToBcdTime`
 を用いる。
 
 ```c
@@ -250,7 +250,7 @@ time_t EPOCH = bcdToEpoch(DATE, TIME);
 ### time_t bcdDateTimeToEpoch (const bcddatetime_t bcddatetime)
 
 BCD日時構造体から Epoch を求める。
-`epochToBcdDateTime()`の逆変換。
+`epochToBcdDateTime`の逆変換。
 
 ```c
 // 951782400 <- 2000-02-29 00:00:00
@@ -261,7 +261,7 @@ time_t EPOCH = bcdDateTimeToEpoch(BCDDATETIME);
 ### bcddatetime_t bcdDateTime24to12 (const bcddatetime_t bcd_datetime)
 
 BCD日時構造体を、24時間表現 から 12時間表現 形式に変換する。
-`bcdDateTime12to24()`の逆変換。
+`bcdDateTime12to24`の逆変換。
 
 ```c
 // 2022-12-31  31:59:59 (11:59:59 p.m.) <- 2022-12-31 23:59:59
@@ -272,7 +272,7 @@ bcddatetime_t AMPMDATETIME = bcdDateTime24to12(BCDDATETIME);
 ### bcddatetime_t bcdDateTime12to24 (const bcddatetime_t bcd_datetime)
 
 12時間表現の BCD日時構造体を、24時間表現 に変換する。
-`bcdDateTime24to12()`の逆変換。
+`bcdDateTime24to12`の逆変換。
 
 ```c
 // 2022-12-31 23:59:59 <- 2022-12-31 31:59:59 (11:59:59 p.m.)
@@ -285,7 +285,7 @@ bcddatetime_t BCDDATETIME = bcdDateTime12to24(AMPMDATETIME);
 ### date_t bcdDateToMjd (const bcddate_t bcd_date)
 
 BCD日付型 から 修正ユリウス通日（MJD）を求める。
-`mjdToBcdDate()`の逆変換。
+`mjdToBcdDate`の逆変換。
 
 ```c
 // MJD:51603 <- 2000-02-29
@@ -310,7 +310,7 @@ uint8_t WDAY = bcdDateToWeekday(BCDDATE);
 BCD時刻型 から Epoch を求める。
 BCD 00:23:59:59 からは 整数 86399 と求まる。
 `bcd_time`の最上位2桁は無視される。
-`epochToBcdDayTime()`の逆変換。
+`epochToBcdDayTime`の逆変換。
 
 ```c
 // EPOCH:86399 <- 23:59:59
@@ -324,7 +324,7 @@ BCD時刻型 から Epoch を求める。
 BCD 00:23:59:59 からは 整数 86399 と求まる。
 最上位2桁は BCD ではなく 1バイト幅整数と見なし、
 これを丸めないので 256日未満の通算秒数が得られる。
-`epochToBcdDayTime()`の逆変換。
+`epochToBcdDayTime`の逆変換。
 
 ```c
 // EPOCH:172799 <- 1:23:59:59
@@ -335,7 +335,7 @@ time_t EPOCH = bcdTimeToSeconds(BCDTIME);
 ### bcdtime_t bcdTime24to12 (const bcdtime_t bcd_time)
 
 BCD時刻型を、24時間表現 から 12時間表現 形式に変換する。
-`bcdTime12to24()`の逆変換。
+`bcdTime12to24`の逆変換。
 
 ```c
 // 31:59:59 (11:59:59 p.m.) <- 23:59:59
@@ -346,7 +346,7 @@ bcdtime_t AMPMTIME = bcdTime24to12(BCDTIME);
 ### bcdtime\_t bcdTime12to24 (const bcdtime_t bcd_time)
 
 12時間表現の BCD時刻型を、24時間表現に変換する。
-`bcdTime24to12()`の逆変換。
+`bcdTime24to12`の逆変換。
 
 ```c
 // 23:59:59 <- 31:59:59 (11:59:59 p.m.)
@@ -359,7 +359,7 @@ bcdtime_t BCDTIME = bcdTime12to24(AMPMTIME);
 ### bcddate_t mjdToBcdDate (const date_t mjd)
 
 修正ユリウス通日（MJD）から BCD日付型 を求める。
-`bcdDateToMjd()`の逆変換。
+`bcdDateToMjd`の逆変換。
 
 ```c
 // 2000-02-29 <- MJD:51603
@@ -382,7 +382,7 @@ uint8_t WDAY = mjdToWeekday(MJD);
 修正ユリウス通日（MJD）から Epoch を求める。
 時分秒は含まないので結果は 86400 の倍整数になる。
 表現範囲は 1970-01-01 から 2106-02-07 未満まで。
-`epochToMjd()`の逆変換。
+`epochToMjd`の逆変換。
 
 ```c
 // EPOCH:951782400 <- 2000-02-29 00:00:00 <- MJD:51603
@@ -395,7 +395,7 @@ time_t EPOCH = mjdToEpoch(MJD);
 ### date_t epochToMjd (const time_t t_epoch)
 
 Epoch から 修正ユリウス通日（MJD）を求める。
-`mjdToEpoch()`の逆変換。
+`mjdToEpoch`の逆変換。
 
 ```c
 // MJD:51603 <- 2000-02-29 00:00:00 <- EPOCH:951782400
@@ -406,7 +406,7 @@ date_t MJD = epochToMjd(EPOCH);
 ### bcddatetime_t epochToBcdDateTime (const time_t t_epoch)
 
 Epoch から BCD日時構造体 を求める。
-`bcdDateTimeToEpoch()`の逆変換。
+`bcdDateTimeToEpoch`の逆変換。
 
 ```c
 // 2000-02-29 00:00:00 <- EPOCH:951782400
@@ -417,7 +417,7 @@ bcddatetime_t BCDDATETIME = epochToBcdDateTime(EPOCH);
 ### bcddate_t epochToBcdDate (const time_t t_epoch)
 
 Epoch から BCD日付型 を求める。
-逆変換には`bcdToEpoch()`を用いる。
+逆変換には`bcdToEpoch`を用いる。
 
 ```c
 // 2000-02-29 <- 2000-02-29 00:00:00 <- EPOCH:951782400
@@ -428,7 +428,7 @@ bcddate_t BCDDATE = epochToBcdDate(EPOCH);
 ### bcdtime_t epochToBcdTime (const time_t t_epoch)
 
 Epoch から BCD時刻型 を求める。
-逆変換には`bcdToEpoch()`を用いる。
+逆変換には`bcdToEpoch`を用いる。
 
 ```c
 // 00:00:00 <- 2000-02-29 00:00:00 <- EPOCH:951782400
@@ -439,7 +439,7 @@ bcdtime_t BCDTIME = epochToBcdTime(EPOCH);
 ### bcdtime_t epochToBcdDayTime (const time_t t_epoch)
 
 Epoch から BCD時刻型 を求めるが、通算日も含める。
-`bcdTimeToSeconds()`の逆変換。\
+`bcdTimeToSeconds`の逆変換。\
 最上位2桁は BCD ではなく1バイト幅の整数。（0-255）
 
 ```c

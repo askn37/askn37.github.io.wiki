@@ -4,7 +4,7 @@
 この I2CデバイスIC は "Duino" 系列製品のオンボードに搭載されており
 内臓周辺機能での計時なしに長周期割込、アラーム割込、カレンダー日時保持を提供する。
 
-> 以下の解説では暗に "Duino" ボード固有機能を前提にした内容も含まれることに注意されたい。
+> 以下の解説では暗に __"Duino"__ ボード固有機能を前提にした内容も含まれることに注意されたい。
 
 ## 用例
 
@@ -57,8 +57,8 @@ CPU休止状態に入る動作を繰り返す。
 [`<bcddatetime.h>`](https://github.com/askn37/askn37.github.io/wiki/bcddatetime)
 を利用している。
 
-時刻設定を使わずに単に周期割込を発生させたいだけなら`startPeriodTimer()`を、
-単発割込を発生させたいだけなら`startCountdownTimer()`を使えば良い。
+時刻設定を使わずに単に周期割込を発生させたいだけなら`startPeriodTimer`を、
+単発割込を発生させたいだけなら`startCountdownTimer`を使えば良い。
 割込出力はオープンドレインなので、外部入力端子にプルアップ設定は必要。
 
 ```c
@@ -96,7 +96,7 @@ XRTC.stop();
 このため`00`年には常に2月29日があり、`2000`年以外と一致しない。
 つまり時刻管理の有効範囲は`1900-03-01`から`2100-02-28`である。
 しかし曜日はそれと無関係に正しく更新されるので、
-`getCenturyDateTimeNow()`メソッドは以下の補正を加えることで
+`getCenturyDateTimeNow`メソッドは以下の補正を加えることで
 `1900-01-01`から`2299-12-31`の400年間を正しく返却できる。
 
 1. 現在年月日を`2000-01-01`から`2099-12-31`と見做して MJD（修正ユリウス通日）を取得。
@@ -125,7 +125,7 @@ XRTC.stop();
 この性質から100年毎の同月同日の曜日はただ4通りしかなく、
 それを超える範囲は曜日補正法では求めることが出来ない。
 
-> もしそれが必要なら西暦上位桁を`setRamByte()`で保持しておいて補うと良い。
+> もしそれが必要なら西暦上位桁を`setRamByte`で保持しておいて補うと良い。
 
 ## \<XRTC_PCF85063A.h\>
 
@@ -165,7 +165,7 @@ XRTC.update();
 
 ### bool load (void)
 
-これは`update()`メソッドの別名として機能する。
+これは`update`メソッドの別名として機能する。
 
 ### bool saveSettings (void)
 
@@ -174,11 +174,11 @@ XRTC.update();
 
 ### bool reset (void)
 
-デバイスを再起動する。実行は即時。`update()`も続けて実行され、成功すれば真。
+デバイスを再起動する。実行は即時。`update`も続けて実行され、成功すれば真。
 現在時刻は破棄されて`2000-01-01 00:00:00`から計時を始め、
 アラームとタイマーは停止され、
 周波数出力（COT）端子制御は初期設定となり、
-`isPowerDown()`は真となる。
+`isPowerDown`は真となる。
 
 ### bool isPowerDown (void)
 
@@ -287,11 +287,11 @@ XRTC.update();
 
 ### bool isRunning (void)
 
-デバイスが計時中なら真を返す。`stop()`メソッドを実行するまで真に留まる。
+デバイスが計時中なら真を返す。`stop`メソッドを実行するまで真に留まる。
 
 ### bool isStopped (void)
 
-デバイスが計時停止中なら真を返す。`start()`メソッドを実行するまで真に留まる。
+デバイスが計時停止中なら真を返す。`start`メソッドを実行するまで真に留まる。
 
 ### bool is12hourMode (void)
 
@@ -301,7 +301,7 @@ XRTC.update();
 ### XRTC_PCF85063A& setRunning (const bool t_enable)
 
 計時機能の`計時`/`停止`を`真`/`偽`で設定する。実行は遅延。メソッドチェーンが後続できる。
-`start()` `stop()`と機能は同じだが即時実行ではない。
+`start` `stop`と機能は同じだが即時実行ではない。
 
 ### XRTC_PCF85063A& set12hourMode (const bool t_enable)
 
@@ -320,7 +320,7 @@ UTC（世界協定時）か否かは使用者定義による。
 
 ### time_t now (void)
 
-`getEpochNow()`の別名。
+`getEpochNow`の別名。
 
 ### bcddatetime_t getBcdDateTimeNow (void)
 
@@ -391,11 +391,11 @@ UTC（世界協定時）か否かは使用者定義による。
 
 ### bool adjust (const bcddatetime_t t_bcd)
 
-`adjustBcdDateTime()`の別名。`bcddatetime_t`型を渡す。
+`adjustBcdDateTime`の別名。`bcddatetime_t`型を渡す。
 
 ### bool adjust (const time_t t_time)
 
-`adjustEpoch()`の別名。`time_t`型を渡す。
+`adjustEpoch`の別名。`time_t`型を渡す。
 
 ## アラーム制御
 
@@ -510,7 +510,7 @@ UTC（世界協定時）か否かは使用者定義による。
 `activeTimer(false, true)`は設定可能だが意味をなさない。
 
 `activeTimer(true, false)`はタイマー発動フラグ更新のみ許可され、割込端子は駆動しない。
-タイマーが発動したか否かは`isTimer()`で調べることができる。
+タイマーが発動したか否かは`isTimer`で調べることができる。
 
 ### bool clearTimerFlag (void)
 
@@ -560,7 +560,7 @@ UTC（世界協定時）か否かは使用者定義による。
 ## 単発動作タイマー設定
 
 単発動作タイマー割込は、その発動中は割込端子を`LOW`に引く。
-それは`clearTimerFlag()`でクリアするまで取り下げられない。
+それは`clearTimerFlag`でクリアするまで取り下げられない。
 
 ### struct XRTC_TIMER_SETTINGS
 

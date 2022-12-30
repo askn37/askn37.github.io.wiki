@@ -19,7 +19,7 @@
 ### \_\_attribute\_\_((weak,OS_main)) int main (void)
 
 これらはユーザー関数で再定義可能な標準C関数の`weak`スタブ。
-再定義されなければ `main()` は以下の関数で代替され、
+再定義されなければ `main` は以下の関数で代替され、
 他は空の関数で代替される。
 
 > つまり使用しなくても（typoで関数名を間違えていても）警告にもエラーにもならない。\
@@ -34,8 +34,8 @@ int main (void) {
 }
 ```
 
-`yield()`は API内では使われていない。
-これは`delay()`を代替する実装での遅延ループ内で
+`yield`は API内では使われていない。
+これは`delay`を代替する実装での遅延ループ内で
 空き時間に任意のコードを間欠駆動させたり、
 タイマーイベントを駆動させたり、
 タイムスライスを切り替えるような場合に使われる。
@@ -136,7 +136,7 @@ stob(&h_str[2]); // return to 0x23
 数値範囲射影変換。ADC取得値などを他の単位系に射影する際に使う。
 変換は直線的。
 範囲外オーバーフローは（そのほうが便利なので）考慮されない。
-範囲外を丸めたい場合は `constrain()` マクロを併用する。
+範囲外を丸めたい場合は `constrain` マクロを併用する。
 上位下位の順序は逆であっても良く、正負が反転する。
 
 この関数は演算精度が`short`型に制限されている。乗除算が使用される。
@@ -146,14 +146,14 @@ stob(&h_str[2]); // return to 0x23
 数値範囲射影変換。ADC取得値などを他の単位系に射影する際に使う。
 変換は直線的。
 範囲外オーバーフローは（そのほうが便利なので）考慮されない。
-範囲外を丸めたい場合は `constrain()` マクロを併用する。
+範囲外を丸めたい場合は `constrain` マクロを併用する。
 上位下位の順序は逆であっても良く、正負が反転する。
 
 乗除算が使用される。
 
-`map_long()`は Arduino互換API の`map()`に同等。
+`map_long`は Arduino互換API の`map`に同等。
 
-> Macro_API が有効ならば別名`map()`が宣言されている。
+> Macro_API が有効ならば別名`map`が宣言されている。
 
 ### uint8\_t csm8 (const void\* \_data, size_t \_len)
 
@@ -170,28 +170,28 @@ SOH/STX/ETXペイロードの BCC などに使われる。
 ### uint8\_t crc8 (const void\* \_data, size\_t \_len)
 
 8bit CRC を検証する。SMBus の PEC で使われる。
-`<util/crc16.h>`の`_crc8_ccitt_update()`を使用する。
+`<util/crc16.h>`の`_crc8_ccitt_update`を使用する。
 
 > x8 + x2 + x + 1 (0xE0 rev) init 0
 
 ### uint8\_t crc8\_ccitt (const void\* \_data, size\_t \_len)
 
 8bit CRC（CCITT型）を検証する。
-`<util/crc16.h>`の`_crc8_ccitt_update()`を使用する。
+`<util/crc16.h>`の`_crc8_ccitt_update`を使用する。
 
 > x8 + x2 + x + 1 (0xE0 rev) init -1
 
 ### uint8\_t crc8\_ibutton (const void\* \_data, size\_t \_len)
 
 8bit CRC（iButton型）を検証する。1-Wireで使われる。
-`<util/crc16.h>`の`_crc_ibutton_update()`を使用する。
+`<util/crc16.h>`の`_crc_ibutton_update`を使用する。
 
 > x8 + x5 + x4 + 1 (0x8C rev) init 0
 
 ### uint8_t crc8_dallas (void* \_data, size_t \_len)
 
 8bit CRC（Dallas型）を検証する。1-Wireで使われる。
-`_crc_dallas_update()`を使用する。
+`_crc_dallas_update`を使用する。
 
 > x8 + x5 + x4 + 1 (0x31) init -1
 
@@ -204,28 +204,28 @@ SOH/STX/ETXペイロードの BCC などに使われる。
 ### uint16\_t crc16 (const void\* \_data, size_t \_len)
 
 16bit CRC を検証する。
-`<util/crc16.h>`の`_crc16_update()`を使用する。
+`<util/crc16.h>`の`_crc16_update`を使用する。
 
 > x16 + x15 + x2 + 1 (0xA001 rev) init -1
 
 ### uint16\_t crc16\_ccitt (const void\* \_data, size_t \_len)
 
 16bit CRC（CCITT型）を検証する。
-`<util/crc16.h>`の`_crc_ccitt_update()`を使用する。
+`<util/crc16.h>`の`_crc_ccitt_update`を使用する。
 
 > x16 + x12 + x5 + 1 (0x8408 rev) init -1
 
 ### uint16\_t crc16\_xmodem (const void\* \_data, size\_t \_len)
 
 16bit CRC（XMODEM型）を検証する。
-`<util/crc16.h>`の`_crc_xmodem_update()`を使用する。
+`<util/crc16.h>`の`_crc_xmodem_update`を使用する。
 
 > x16 + x12 + x5 + 1 (0x1021) init 0
 
 ### uint32\_t crc32 (const void\* \_data, size\_t \_len)
 
 32bit CRC を検証する。（省フットプリントだが低速）
-`_crc32_update()`を使用する。
+`_crc32_update`を使用する。
 
 > x32 + x26 + x23 + x22 + x16 + x12 + x11 + x10 + x8 + x7 + x5 + x4 + x2 + x + 1 (0xEDB88320 rev) init -1
 
@@ -297,7 +297,7 @@ Serial.println(count1, DEC);
 - [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
 
 `***`は`modernAVR` `megaAVR` `reduceAVR`の何れか。
-`initVariant()`から呼ばれるCPU主クロック設定の実体が定義されている。
+`initVariant`から呼ばれるCPU主クロック設定の実体が定義されている。
 `{build.core}`に応じて対応するファイルは異なり、どれが使われるかは
 `<variant.h>`で指定される。
 
@@ -504,7 +504,7 @@ Wire.start(OLED_ADDR).write(P(display_init), sizeof(display_init));
 `<api/HarfUART.h>`等が使う基底クラス。
 これを継承することで制御が異なる仕様
 （単線半二重やRS485等）
-の`begin()`/`end()`を実装するのに使う。
+の`begin`/`end`を実装するのに使う。
 
 > 半二重通信用。割込バッファは使用しない。
 
@@ -537,7 +537,7 @@ __modernAVR__ / __megaAVR__ での採番は；
 
 ### inline void initVariant (void)
 
-既定の `main()` から呼ばれる、ボード固有ペリフェラル初期化関数。
+既定の `main` から呼ばれる、ボード固有ペリフェラル初期化関数。
 指定の`F_CPU`に合致するよう主クロック制御器を調律する。
 
 またすべての外部ピンのデジタル入力緩衝部を無効（`ISC_INPUT_DISABLE`）にする。

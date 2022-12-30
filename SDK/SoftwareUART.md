@@ -5,7 +5,7 @@ Arduino互換APIの`<SoftwareSerial.h>`を代替するが上位互換ではな�
 プロトコルは 8N1 専用。
 割込も計時器周辺機能もFIFOバッファも使用しない。
 従って全体割り込み禁止中でも、割込ハンドラの中からでも使用できる。
-実装サイズは（`print()`拡張を使わなければ）必要最小限しかない。
+実装サイズは（`print`拡張を使わなければ）必要最小限しかない。
 
 > reduceAVR は未対応
 
@@ -28,8 +28,8 @@ void loop (void) {
 ```
 
 このクラスは半二重通信専用なので、送信と受信は同時には行えない。
-また受信に際しては`readBytes()`メソッドだけが実装されている。
-この`readBytes()`実行中のみ外部端子を監視し、変化があれば受信キャラクタとして認識しようとする。
+また受信に際しては`readBytes`メソッドだけが実装されている。
+この`readBytes`実行中のみ外部端子を監視し、変化があれば受信キャラクタとして認識しようとする。
 
 ## 制約
 
@@ -40,11 +40,11 @@ void loop (void) {
 
 2\. 通常の UART通信クラスと異なり、以下はのメソッドは存在せず、使用できない。
 
-- `read()` `available()` `availableForWrite()` `peek()`
+- `read` `available` `availableForWrite` `peek`
 
 3\. 以下のメソッドは存在するが、何もしない。
 
-- `flush()`
+- `flush`
 
 ## \<SoftwareUART.h\>
 
@@ -71,11 +71,11 @@ SoftSerial.begin(CONSOLE_BAUD);
 
 ### SoftwareUART_Class\& beginRxDriveOnly (uint32_t baudrate)
 
-`begin()`の別版。
+`begin`の別版。
 受信専用UARTの使用を、任意のボーレート値で開始する。
 自身のオブジェクトを返すので、メソッドチェーンを後続できる。
 指定するボーレート値は変数ではなく、静定数であるべきだ。
-受信専用であるから`write()` `print()`等の送信メソッドを使用してはならない。
+受信専用であるから`write` `print`等の送信メソッドを使用してはならない。
 
 ```c
 SoftwareUART_Class SoftSerial = {NOT_A_PIN, PIN_PA3}; /* クラスインスタンス */
@@ -84,11 +84,11 @@ SoftSerial.beginRxDriveOnly(CONSOLE_BAUD);
 
 ### SoftwareUART_Class\& beginTxDriveOnly (uint32_t baudrate)
 
-`begin()`の別版。
+`begin`の別版。
 送信専用UARTの使用を、任意のボーレート値で開始する。
 自身のオブジェクトを返すので、メソッドチェーンを後続できる。
 指定するボーレート値は変数ではなく、静定数であるべきだ。
-送信専用であるから`readBytes()`受信メソッドを使用してはならない。
+送信専用であるから`readBytes`受信メソッドを使用してはならない。
 
 ```c
 SoftwareUART_Class SoftSerial = {PIN_PA2, NOT_A_PIN}; /* クラスインスタンス */
@@ -98,11 +98,11 @@ SoftSerial.beginTxDriveOnly(CONSOLE_BAUD);
 ### void end (void)
 
 UART通信の使用を停止し、専有していた外部端子を未使用に戻す。
-通信を再開するには先立って再び`begin()`を実行する。
+通信を再開するには先立って再び`begin`を実行する。
 
 - 一般に、UART対向機器の電源が落ちている場合は TX線が Hi-Zか LOWになるだろう。
 これを調べるには TX端子をデジタル入力許可に変えなければならない。
-`end()`後はそれが可能な状態になる。
+`end`後はそれが可能な状態になる。
 
 ### size\_t write (const uint8\_t \_c)
 

@@ -193,7 +193,7 @@ delay_micros(1000);
 
 - F_CPU=32MHzでの指定上限は 134217727L（134.2秒）
 
-> `MacroAPI`有効化時は`delayMicroseconds()`の別名でも使える。
+> `MacroAPI`有効化時は`delayMicroseconds`の別名でも使える。
 
 ### void delay\_millis (uint32\_t \_ms)
 
@@ -207,7 +207,7 @@ delay_millis(1000);
 
 - F_CPU=32MHzでの指定上限は 134217L（134.2秒）
 
-> `MacroAPI`有効化時は`delay()`の別名でも使える。
+> `MacroAPI`有効化時は`delay`の別名でも使える。
 
 ### void _busy_loop_3_8 (uint8_t _count)
 
@@ -273,9 +273,9 @@ else {
 }
 ```
 
-`openDrainWriteMacro()`はオープンドレインでの外部端子操作を行う。
+`openDrainWriteMacro`はオープンドレインでの外部端子操作を行う。
 使用に際してはまず
-`pinModeMacro()`で`INPUT`または`INPUT_PULLUP`を設定する。
+`pinModeMacro`で`INPUT`または`INPUT_PULLUP`を設定する。
 
 ```c
 pinModeMacro(PIN_PA2, INPUT_PULLUP);  /* Enable pullup input */
@@ -286,9 +286,9 @@ openDrainWriteMacro(PIN_PA2, HIGH);   /* Direction Hi-Z */
 openDrainWriteMacro(PIN_PA2, TOGGLE); /* Sink or Hi-Z toggle */
 ```
 
-> __reduceAVR__ では`digitalWriteMacro()`で`TOGGLE`は機能しない。
+> __reduceAVR__ では`digitalWriteMacro`で`TOGGLE`は機能しない。
 
-```digitalWriteMacro()``` は対応するすべてのAVRで、1CPUサイクルで実行を完結する。
+```digitalWriteMacro``` は対応するすべてのAVRで、1CPUサイクルで実行を完結する。
 これでは動作が早すぎるために「書いてすぐ読んだ」場合は、正しい値を得られない可能性がある。
 それが必要な場合は次のように 1CPUサイクルの遅延を挿入すること。
 
@@ -299,12 +299,12 @@ __builtin_avr_nop();                    // 1 CPU cycle delay
 bool state = digitalRead(PIN_PA7);      // Read back GPIO
 ```
 
-> なおスタートアップコードの暗黙の`initVariant()`を用いて
+> なおスタートアップコードの暗黙の`initVariant`を用いて
 MCU初期化した場合の外部端子既定状態は
 アナログ入力許可であって、デジタル入力禁止である。
-`digitalRead()`を使う場合、外部割込入力を使う場合、
+`digitalRead`を使う場合、外部割込入力を使う場合、
 およびデジタル周辺機能入力に使う場合は
-その前に`pinMode()`あるいは`pinControlRegister()`
+その前に`pinMode`あるいは`pinControlRegister`
 でデジタル入力を許可しなければならない。
 
 ### #define pinControlRegister(PIN\_NAME)
@@ -352,7 +352,7 @@ ISR( portIntrruptVector(PIN_SPI0_SS) ) {
 \
 > 外部ポート群割込は最大8端子がひとつのベクタ/ハンドラを共有することに注意。\
 > 旧世代AVRと違って modernAVR 世代では割込完了フラグをクリアする必要があることに注意。\
-> 多重マクロ参照は`__DEPLOY()`の展開補助が必要な場合があるので適宜対応のこと。
+> 多重マクロ参照は`__DEPLOY`の展開補助が必要な場合があるので適宜対応のこと。
 
 ### #define portRegister(PIN\_NAME)
 

@@ -38,7 +38,7 @@ TIMEOUT_BLOCK(1000) {
 3\. `TIMEOUT_BLOCK`内で全体割込を禁止すると、その間のタイムアウト割込は抑制される。
 無限ループ内で割込禁止にすると抜け出せなくなるので注意。
 また割込禁止のままブロックを抜けると以後の動作も保証できない。
-従って`sei()` `cli()`を直接使うのではなく、
+従って`sei` `cli`を直接使うのではなく、
 割込禁止対象は`ATOMIC_BLOCK`で囲むようにすべきだ。
 
 4\. `TIMEOUT_BLOCK`を再入すると、内側ブロック開始時に外側ブロックの計時は一時停止する。
@@ -58,8 +58,8 @@ TIMEOUT_BLOCK(1000) {
 
 ### #define NOTUSED_INITIALIZE_TIMEOUTTIMER
 
-このマクロを事前に宣言すると暗黙の`Timeout::begin()`実行開始が抑止される。
-`setup()` 内で明示的に`Timeout::begin()`が呼ばれるまで
+このマクロを事前に宣言すると暗黙の`Timeout::begin`実行開始が抑止される。
+`setup` 内で明示的に`Timeout::begin`が呼ばれるまで
 計時動作は開始されず、他の機能も動作しない。
 
 ### #define __TIMEOUT_CLKFREQ
@@ -142,7 +142,7 @@ us = timeout_ticks_to_micros(tc); // TimeoutTimer::micros_left() 取得結果に
 
 計時器の継続計数をミリ秒換算で取得する。
 計時開始から 4194304000 カウント経過（約48.5日）でゼロに丸められる。
-いわゆる `millis()` 関数の代替。
+いわゆる `millis` 関数の代替。
 
 > 32bit幅いっぱいで溢れる前に丸めが発生することに注意。
 ある時間差を求めたい場合は ticks 計数値を直接加減算し、比較判定の換算は最後にすべきである。
@@ -151,13 +151,13 @@ us = timeout_ticks_to_micros(tc); // TimeoutTimer::micros_left() 取得結果に
 
 計時器の継続計数をマイクロ秒換算で取得する。
 これはおおむね 268秒相当で丸められる。
-いわゆる `maicros()` 関数の代替。
+いわゆる `maicros` 関数の代替。
 
 > 便宜上用意されているが時間粒度が荒くかつ計数溢れと丸めが早いため目安にしかならないことに注意。
 
 ### void TimeoutTimer::delay_ticks (uint16_t \_ticks)
 
-指定計数`_ticks`のあいだ処理進行を遅滞させる。いわゆる`delay()`関数の代替。
+指定計数`_ticks`のあいだ処理進行を遅滞させる。いわゆる`delay`関数の代替。
 ミリ秒から指定計数値を得るには`timeout_millis_to_ticks`マクロが使用できる。
 直接ミリ秒を指定可能な`delay_timer`マクロも用意されている。
 

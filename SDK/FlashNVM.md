@@ -196,7 +196,7 @@ const char nvm_store0[4] PGM_ALIGN NVMEM;
 const char nvm_store1[4] PGM_ALIGN NVMEM;
 ```
 
-- `PGM_ALIGN`または`PAGE_ALIGN()`をない領域に消去/書込を行うと
+- `PGM_ALIGN`または`PAGE_ALIGN`をない領域に消去/書込を行うと
 同一ページ内に属していた他の情報は破壊されうる。
 
 ### #define PAGE_ALIGN(sect)
@@ -218,7 +218,7 @@ const char nvm_store1[4] NVMEM;
 メモリ管理を完全に自前で行うのでなければ使用することはないだろう。
 普通は構造体（セクター）を定義して、ページ単位で領域割り付けと書き換えを行うべきだ。
 
-- `PGM_ALIGN`または`PAGE_ALIGN()`を伴わない領域に消去/書込を行うと
+- `PGM_ALIGN`または`PAGE_ALIGN`を伴わない領域に消去/書込を行うと
 同一ページ内に属していた他の情報は破壊されうる。
 
 ### bool FlashNVM::spm_support_check (void)

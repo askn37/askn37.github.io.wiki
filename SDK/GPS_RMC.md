@@ -8,7 +8,7 @@ UART接続 GPSの NMEAフォーマットの内`$**RMC`行だけを解析し、
 ただし`long`型乗除算を含む。
 浮動小数点演算は使われない。
 
-取得される緯度／経度は、1/6,000,000 度を最小単位とする`long`符号付整数値である。
+取得される緯度／経度は、`1/6,000,000`度を最小単位とする`long`符号付整数値である。
 この最小単位で割るとWeb地図で使用できる浮動小数点値を直接得られる。
 ただし AVR-GCC/AVR-LIBC では普通`float`単精度浮動小数点数しかサポートされないため、
 精度落ちがあることに注意されたい。
@@ -16,7 +16,7 @@ UART接続 GPSの NMEAフォーマットの内`$**RMC`行だけを解析し、
 
 取得される年月日／時分秒は、BCD表現の`UTC`世界協定時である。
 最小精度は秒。
-UNIX epochへの変換や、地域時への時差加減算には
+`UNIX epoch`への変換や、地域時への時差加減算には
 `<bcddatetime.h>`を使用すると良い。
 
 ## 用例
@@ -101,7 +101,7 @@ void loop (void) {
 ||.update|.coordinate|bool|位置情報更新|更新で真
 |||.stamp|bool|時刻情報更新|更新で真
 
-### bool GPS_RMC_Class::update (void\* \_buffer, size_t \_limit)
+### bool update (void\* \_buffer, size_t \_limit)
 
 `NMEA`テキストを含む`_buffer`を先頭から最大`_limit`量まで解析し、
 チェックサムを計算／照合し、
@@ -111,9 +111,9 @@ void loop (void) {
 bool result = GPS_RMC.update(&buff, length);
 ```
 
-### gpsdata_t GPS_RMC_Class::getData (void)
+### gpsdata_t getData (void)
 
-`update()`で取得された`$**RMC`行の解析結果を`gpsdata_t`構造体で返す。
+`update`で取得された`$**RMC`行の解析結果を`gpsdata_t`構造体で返す。
 
 ```c
 gpsdata_t gpsdata = GPS_RMC.getData();
@@ -126,7 +126,7 @@ bool coordinate = gpsdata.update.coordinate;
 bool stamp      = gpsdata.update.stamp;
 ```
 
-### uint8_t GPS_RMC_Class::calcCheckSum (void\* \_buffer, size_t \_limit)
+### uint8_t calcCheckSum (void\* \_buffer, size_t \_limit)
 
 `NMEA`行を`_buffer`とその長さ`_limit`で与え、計算されたチェックサムを返す。
 与える行は`$`で始まり`*`で終わる範囲である。
@@ -136,7 +136,7 @@ char nmea[] = "$PCAS03,0,0,0,0,1,0,0,0*";
 uint8_t chksum = GPS_RMC.calcCheckSum(&nmea, sizeof(nmea-1)); // Return the 0x03
 ```
 
-### bool GPS_RMC_Class::testCheckSum (void\* \_buffer, size_t \_limit)
+### bool testCheckSum (void\* \_buffer, size_t \_limit)
 
 `NMEA`行を`_buffer`とその長さ`_limit`で与え、末尾のチェックサムを照合した結果を真理値で返す。
 
