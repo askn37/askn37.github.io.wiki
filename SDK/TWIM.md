@@ -139,7 +139,7 @@ CPU主クロックは設定ボーレートの 4倍以上 512倍未満でなけ�
 
 - 定数ラベルでの設定値は内蔵プルアップ抵抗向けに理想値より幾分遅くなるよう補正されている。
 
-制御開始時にはダミークロックを送出し、NACKを検出するまで待機することで
+制御開始時にはダミークロックを送出し、`NACK`を検出するまで待機することで
 回路リセット後の I2Cバス調停異常を回避すべく善処する。
 （この機能は Arduino互換APIにはない。詳しくはI2Cバス仕様書を参照のこと）
 
@@ -165,7 +165,7 @@ CPU主クロックは設定ボーレートの 4倍以上 512倍未満でなけ�
 従装置アドレスを指定して、start condition を発行する。
 成功するとI2Cバスは送信制御方向になり`write`可能になる。
 
-アドレス送信が完了し、ACK/NACKが確定するまで制御は戻らない。
+アドレス送信が完了し、`ACK`/`NACK`が確定するまで制御は戻らない。
 従装置が応答したなら`is_ack`は真を返す。
 
 自身のオブジェクトを返すので、メソッドチェーンが後続できる。
@@ -231,7 +231,7 @@ stop condition を必要なら発行する。
 `request`で指定した要求量に達するとそこで打ち切られ
 `NACK`と stop condirion を発行する。
 
-### size_t WIM_Class::reverse_read (void* _buff, size_t _length)
+### size_t reverse_read (void* _buff, size_t _length)
 
 指定の作業バッファに指定量までを「逆順に」読み込む。
 読める状態になければ待機する。
@@ -250,7 +250,7 @@ stop condition を必要なら発行する。
 ### size\_t availableForWrite (void)
 
 `write`可能かを調べ、書けるなら1を返す。
-従装置が NACKを返したか、書けなければ 0を返す。
+従装置が`NACK`を返したか、書けなければ 0を返す。
 
 ### int peek (void)
 
@@ -327,7 +327,7 @@ Wire.end();    /* 制御終了 */
 I2Cバス制御を損ねた状態ならば真を返す。
 そうであるなら`end`を実行すべき。
 
-### uint8_t WIM_Class::last_read (void)
+### uint8_t last_read (void)
 
 一番最後に受信した、正当なバイトを保持している。
 
@@ -345,17 +345,17 @@ I2Cバス制御を損ねた状態ならば真を返す。
 
 `read(_buff, _length)`の代替で、メソッドチェーン可能。
 
-### TWIM_Class& WIM_Class::reverse_recv (void* \_buff, size_t \_length)
+### TWIM_Class& reverse_recv (void* \_buff, size_t \_length)
 
 `reverse_read(_buff, _length)`の代替で、メソッドチェーン可能。
 
-### size_t WIM_Class::write_size (void)
+### size_t write_size (void)
 
 連続する`send`系メソッドが`write`した総量を返す。
 メソッドチェーンの最後で呼ぶと便利。
 `start`メソッドでリセットされる。
 
-### size_t WIM_Class::read_size (void)
+### size_t read_size (void)
 
 連続する`recv`系メソッドが`read`した総量を返す。
 メソッドチェーンの最後で呼ぶと便利。
