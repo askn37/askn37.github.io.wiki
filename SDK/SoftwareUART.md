@@ -31,6 +31,8 @@ void loop (void) {
 また受信に際しては`readBytes`メソッドだけが実装されている。
 この`readBytes`実行中のみ外部端子を監視し、変化があれば受信キャラクタとして認識しようとする。
 
+> その性質から「固定長ヘッダ＋可変長ペイロード」形式の受信用途には適していない。
+
 ## 制約
 
 1\. 計時基準は遅延ループで生成されるため、受信送信とも動作中は全体割込が禁止される。
@@ -104,7 +106,7 @@ UART通信の使用を停止し、専有していた外部端子を未使用に�
 これを調べるには TX端子をデジタル入力許可に変えなければならない。
 `end`後はそれが可能な状態になる。
 
-### size\_t write (const uint8\_t \_c)
+### size_t write (const uint8_t \_c)
 
 1キャラクタを出力する。
 出力中は全体割込が禁止される。
@@ -116,7 +118,7 @@ UART通信の使用を停止し、専有していた外部端子を未使用に�
 指定のバッファから指定の量を書き出す。書けた量を返す。
 全体割込が禁止されていても動作する。
 
-### size\_t readBytes (void* \_buffer, size_t \_limit, char \_terminate = 0, uint8_t \_swevent = 0)
+### size_t readBytes (void* \_buffer, size_t \_limit, char \_terminate = 0, uint8_t \_swevent = 0)
 
 指定の`_buffer`に、最大`_limit`文字数、
 あるいは`_terminate`指定キャラクタ出現までを取得する。取得されたキャラクタ数を返す。

@@ -93,7 +93,7 @@ Serial.begin(CONSOLE_BAUD);
 [[modernAVR 周辺機能比較一覧]](https://github.com/askn37/askn37.github.io/wiki/Peripheral)
 を参照のこと。
 
-### HarfUART_Class& begin (const uint32\_t \_baudrate)
+### HarfUART_Class& begin (const uint32_t \_baudrate)
 
 UARTの使用を、任意のボーレート値で開始する。
 自身のオブジェクトを返すので、メソッドチェーンを後続できる。
@@ -108,7 +108,7 @@ Serial.begin(CONSOLE_BAUD);
 CPU主クロックは設定ボーレートの 8倍以上 8192倍未満でなければならない。
 ただし限界付近ではマージンが不足するため安定しない。
 
-### HarfUART_Class& initiate (const uint16\_t \_baudrate)
+### HarfUART_Class& initiate (const uint16_t \_baudrate)
 
 UARTの使用を、指定の定数ラベルで開始する。
 自身のオブジェクトを返すので、メソッドチェーンを後続できる。
@@ -136,14 +136,14 @@ RX線の内蔵プルアップも無効になる。
 これを調べるには TX端子をデジタル入力許可に変えなければならない。
 `end`後はそれが可能な状態になる。
 
-### size\_t write (const uint8\_t \_c)
+### size_t write (const uint8_t \_c)
 
 1キャラクタを出力する。
 送信緩衝バッファが空いていなければ空くまで待つ。
 常に1を返す。
 全体割込が禁止されていても動作する。
 
-### size\_t write (const uint8\_t* \_buffer, size\_t \_length)
+### size_t write (const uint8_t* \_buffer, size_t \_length)
 
 指定のバッファから指定の量を書き出す。書けた量を返す。
 全体割込が禁止されていても動作する。
@@ -155,7 +155,7 @@ RX線の内蔵プルアップも無効になる。
 全体割込が禁止されていても動作するが、
 他の割込動作が2キャラクタ時間（20bit相当）以上継続すると、その間の入力は失われる。
 
-### size\_t readBytes (void* \_buffer, size_t \_limit, char \_terminate = 0, uint8_t \_swevent = 0)
+### size_t readBytes (void* \_buffer, size_t \_limit, char \_terminate = 0, uint8_t \_swevent = 0)
 
 指定の`_buffer`に、最大`_limit`文字数、
 あるいは`_terminate`指定キャラクタ出現までを取得する。取得されたキャラクタ数を返す。
@@ -170,7 +170,7 @@ IDLE 状態が続いたなら何も取得せずに終了し`0`を返す。
 
 > つまりNOBLOCK動作であるから、必要に応じて繰り返し呼び出さなければならない。
 
-逆に`_buffer`に格納される最初の文字はその前に 約10bit長以上の IDLE 状態が検出されなければならない。
+逆に`_buffer`に格納される最初の文字はその前に 約20bit長以上の IDLE 状態が検出されなければならない。
 
 > 従って例えば シリアルGPSの NMEA出力は、概ね新たな行頭から採取されるだろう。
 
@@ -187,14 +187,17 @@ IDLE 状態が続いたなら何も取得せずに終了し`0`を返す。
 だが全体割込禁止中でもこのメソッドが機能することは留意されたい。\
 > この機能は例えば 1PPS割込のない シリアルGPSで、秒タイミングを測るのに使える。
 
-### size\_t available (void)
+### size_t available (void)
 
 受信緩衝バッファに1キャラクタが揃っていれば（read可能なら）1を返す。
 そうでなければ0を返す。
 全体割込が禁止されていても動作するが、
 他の割込動作が2キャラクタ時間（20bit相当）以上継続すると、その前の入力は失われる。
 
-### size\_t availableForWrite (void)
+> 受信緩衝バッファが 1Byteしかないので、ある程度のバッファ量を溜めてから動作を進める実装は簡単に書けない。
+自ずからそれは自前のバッファを用意して蓄積するコードを書く必要がある。
+
+### size_t availableForWrite (void)
 
 送信緩衝バッファが空いていれば（待たずにwrite可能なら）1を返す。
 空いていなければ（前の送信実行中であれば）0を返す。
