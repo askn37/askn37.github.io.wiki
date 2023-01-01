@@ -132,6 +132,18 @@ BCD時刻型 と BCD日付型 の構造体宣言。（リトルエンディア�
 
 ```c
 bcddatetime_t X = {0x03012345, 0x20221220};
+bcddate_t _date = X.date;
+bcdtime_t _time = X.time;
+```
+
+### struct datetime_t
+
+`size_t`時刻型 と `date_t`日付型 の構造体宣言。（リトルエンディアン）
+
+```c
+datetime_t X = {0x012345, 51890};
+time_t _time = X.time; // 0x012345
+date_t _date = X.date; // 51890
 ```
 
 ### #define _WB(p) ((wbyte_t*)(&p))
@@ -280,6 +292,15 @@ bcddatetime_t AMPMDATETIME = {0x315959, 0x20221231};
 bcddatetime_t BCDDATETIME = bcdDateTime12to24(AMPMDATETIME);
 ```
 
+### datetime_t bcdDateTimeToDateTime (const bcddatetime_t bcd_datetime)
+
+`bcddatetime_t`型から`datetime_t`型を求める。
+`dateTimeToBcdDateTime`の逆変換。
+
+```c
+datetime_t t_dt = bcdDateTimeToDateTime(t_bcd);
+```
+
 ## BCD日付型から
 
 ### date_t bcdDateToMjd (const bcddate_t bcd_date)
@@ -343,7 +364,7 @@ bcdtime_t BCDTIME = 0x235959;
 bcdtime_t AMPMTIME = bcdTime24to12(BCDTIME);
 ```
 
-### bcdtime\_t bcdTime12to24 (const bcdtime_t bcd_time)
+### bcdtime_t bcdTime12to24 (const bcdtime_t bcd_time)
 
 12時間表現の BCD時刻型を、24時間表現に変換する。
 `bcdTime24to12`の逆変換。
@@ -388,6 +409,28 @@ uint8_t WDAY = mjdToWeekday(MJD);
 // EPOCH:951782400 <- 2000-02-29 00:00:00 <- MJD:51603
 date_t MJD = 51603
 time_t EPOCH = mjdToEpoch(MJD);
+```
+
+## datetime_t型から
+
+### define time_t dateTimeToEpoch (const datetime_t t_dt)
+
+`datetime_t`型つまり`MJD`と`Epoch`の組から`time_t`を求める。
+`epochToDateTime`の逆変換。
+`Epoch`は`86400`進数と見做してその過不足を`MJD`項に加減算する。
+
+```c
+time_t t_time dateTimeToEpoch((const datetime_t){86400 * -7, 51890});
+// t_time = 51883 * 86400;
+```
+
+### bcddatetime_t dateTimeToBcdDateTime (const datetime_t t_dt)
+
+`datetime_t`型から`bcddatetime_t`型を求める。
+`bcdDateTimeToDateTime`の逆変換。
+
+```c
+bcddatetime_t t_bcd = dateTimeToBcdDateTime(t_dt);
 ```
 
 ## Epoch通算秒から
@@ -446,6 +489,16 @@ Epoch から BCD時刻型 を求めるが、通算日も含める。
 // 1:23:59:59 <- EPOCH:172799
 time_t EPOCH = 172799;
 bcdtime_t BCDTIME = epochToBcdDayTime(EPOCH);
+```
+
+### datetime_t epochToDateTime (const time_t t_epoch)
+
+`time_t`型から`datetime_t`型つまり`MJD`と`Epoch`の組を求める。
+`dateTimeToEpoch`の逆変換。
+
+```c
+datetime_t t_dt = epochToDateTime(7 * 86400 + 1234);
+// t_dt = {1234, 7};
 ```
 
 ### uint8_t epochToWeekday (const time_t t_epoch)
