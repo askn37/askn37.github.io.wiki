@@ -25,7 +25,7 @@ __警告: Arduino互換APIは提供されない。__
   - [`https://askn37.github.io/package_multix_zinnia_index_preview.json`](https://askn37.github.io/package_multix_zinnia_index_preview.json)
 
 > `main`リポジトリがそのまま主開発ブランチで、ある程度の区切り毎に`vX.Y.Z`ブランチが記録されるスタイル。\
-> 現在活性化中なのは `v0.0.nn` : 主に文書拡充修正
+> 現在活性化中なのは `v0.1.n`
 
 - `avrdude`と`AVR-GCC/LIBC`は複数のSDK（アーキテクチャ別）
 で共有するため更新競合状態になることがある。
