@@ -86,7 +86,7 @@ extern const uint8_t moderndos_8x16_vh [] PROGMEM;
 |5||||||||
 |6||||||||
 |7||||||||
-|bits\Byte|8|A|B|C|D|E|F|
+|bits\Byte|8|9|A|B|C|D|E|F|
 
 [<img src="https://askn37.github.io/svg/ModernDOS_8x16.svg">](https://askn37.github.io/svg/ModernDOS_8x16.svg)
 
