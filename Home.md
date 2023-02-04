@@ -64,7 +64,7 @@ __警告: Arduino互換APIは提供されない。__
   - I2C制御応用記述
     - [TWI/I2Cバス捜索の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/TWI_BUS_Scan)
     - [OLEDディスプレイ（SSD1306 128x64 pixel）キャラクタコンソール実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/OLED_SSD1306_128x64)
-    - [OLEDディスプレイ（SH1106 128x64 pixel）キャラクタコンソール実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/OLED_SSD1106_128x64)
+    - [OLEDディスプレイ（SH1106 128x64 pixel）キャラクタコンソール実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/OLED_SH1106_128x64)
     - 外部カレンダーRTC `PCF85063A`の応用記述
       - [アラーム割込によるCPU休止解除の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/External_RTC/XRTC_Interrupt)
       - [シリアルモニターからのUARTによる時刻設定の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/External_RTC/XRTC_ConsoleAdjust)
