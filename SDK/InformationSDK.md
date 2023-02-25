@@ -71,7 +71,7 @@ __警告: Arduino互換APIは提供されない。__
 ||24|         |ATtiny417|ATtiny817|ATtiny1617|ATtiny3217
 |tinyAVR-2
 ||14|         |ATtiny424|__ATtiny824__|ATtiny1624|ATtiny3224
-||20|         |ATtiny426|ATtiny826|ATtiny1626|ATtiny3226
+||20|         |ATtiny426|ATtiny826|__ATtiny1626__|ATtiny3226
 ||24|         |ATtiny427|ATtiny827|ATtiny1627|ATtiny3227
 
 > __太字__ は実物確認済
@@ -123,6 +123,14 @@ __警告: Arduino互換APIは提供されない。__
 
 > __太字__ は実物確認済\
 > *斜体* は現在未対応（Variant選択なし）
+
+## 更新履歴
+
+- v0.1.2 (23/02/25)
+  - `TaskChanger`の暗黙的`yield`グローバルフック書換を廃止。
+  - `nop`と`wdt_reset`マクロを追加。
+  - 動作確認済品種に`ATtiny1626`を追加。
+  - `megaAVR`ボードマネージャの一部の不確実な`Serial`マクロを修正。
 
 ## 関連リンク
 

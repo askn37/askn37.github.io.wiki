@@ -11,6 +11,8 @@
 ```c
 #include <TaskChanger.h>
 
+void yield (void) { TaskChanger::yield(); }
+
 volatile char task1_stack[64];
 volatile char task2_stack[64];
 volatile char task3_stack[64];
@@ -46,6 +48,8 @@ void task3 (void) { while(true) yield(); }
 従って次例のように、異なるLEDを個別の周期でLチカさせるようなコードが容易く書ける。
 
 ```c
+void yield (void) { TaskChanger::yield(); }
+
 void loop  (void) {             digitalWrite(LED0, TOGGLE); delay(1000); }
 void task1 (void) { while(true) digitalWrite(LED1, TOGGLE); delay(1100); }
 void task2 (void) { while(true) digitalWrite(LED2, TOGGLE); delay(1200); }
@@ -85,16 +89,6 @@ __プリエンプティブ・マルチタスク__ にすることができる。
 - [place of folder](https://github.com/askn37/MacroMicroAPI_lib/tree/main/src)
 
 依存性：`<TimeoutTimer.h>`
-
-### #define NOTUSED_OVERWRITE_YIELD
-
-このマクロを事前に定義すると`yield`関数のグローバル空間への割付を抑止する。
-`yield`関数は名前空間付きでのみ呼ぶことができるようになる。
-
-```diff
-- yield();
-+ TaskChanger::yield();
-```
 
 ### void TaskChanger::attach_task_1st (volatile char \__local_stack[], size_t \__local_stack_size, void (*\__start_task)())
 
@@ -183,15 +177,21 @@ size_t remaining_stack_free_size = TaskChanger::remaining_stack_1st(task1_stack)
 
 ### void TaskChanger::yield (void)
 
-### void yield (void)
-
 現在のタスクを中断し、全レジスタを保存し、次のタスクに実行権を移す。
 
-名前空間のないほうはグローバルな`yield`仮関数（weak属性登録）の書換であり
-`delay`関数等の内部から呼ばれる想定である。
-他のAPI との併用で`yield`関数の実体が不明瞭な場合は
+名前空間のないほうはグローバルな `yield`仮関数（weak属性登録）の書換であり
+`delay` 関数等の内部から呼ばれる想定である。
+他のAPI との併用で `yield` 関数の実体が不明瞭な場合は
 名前空間付きで使用するのがよい。
 
 ```c
+/* week宣言されているグローバルな yield フックを置き換える */
+void yield (void) { TaskChanger::yield(); }
+
 TaskChanger::yield(); /* タスク実行権委譲 */
 ```
+
+### #define NOTUSED_OVERWRITE_YIELD (obsolete)
+
+以前はグローバルの`yield`を強制的に置き換えていたが、これは廃止された。
+v0.1.2以降では、明示的に記述しなければ`yield`を置き換えない。

@@ -43,8 +43,10 @@ AVR-LIBCのうち多用する一部も一括して組み込む。
 |interrupts()|__builtin_avr_sei()
 |map(_X,_IMIN,_IMAX,_OMIN,_OMAX)|map_long(_X,_IMIN,_IMAX,_OMIN,_OMAX)
 |noInterrupts()|__builtin_avr_cli()
+|nop()|__builtin_avr_nop()
 |openDrainWrite(PIN,OUT)|openDrainWriteMacro(PIN,OUT)
 |pinMode(PIN,DIR)|pinModeMacro(PIN,DIR)
+|wdt_reset()|__builtin_avr_wdr()
 
 > マクロなので他の同名関数は`namespace` `class`メンバーにも関係なく、こちらで上書きされることに注意。\
 > この場合別名マクロを無効化しないと、意図しないコードが出力あるいはエラーになることだろう。
