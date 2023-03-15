@@ -126,6 +126,14 @@ __警告: Arduino互換APIは提供されない。__
 
 ## 更新履歴
 
+- v0.1.3 (23/03/15)
+  - `avrdude.conf.updi` を改正。
+    - `modernAVR`/`megaAVR`を共通化。
+    - 書込器使用時の`EEPROM`書込異常対応。（`page-size`を8に統一）
+    - `fuses`/`lock`のファイル指定書込異常対応。（`page-size`を1に統一）
+  - `programmers.txt`を改正。
+    - `SerialUPDI`の非公式な選択肢を削除。
+
 - v0.1.2 (23/02/25)
   - `TaskChanger`の暗黙的`yield`グローバルフック書換を廃止。
   - `nop`と`wdt_reset`マクロを追加。
