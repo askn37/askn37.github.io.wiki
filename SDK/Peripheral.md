@@ -278,10 +278,10 @@ SIGNATURE_2は $51か $52が 48KiBである。
 |16|16384|64|256|ATmega1608/1609
 |32|32768|128|256|ATmega3208/3209
 |48|49152|128|384|ATmega4808/4809
-|8|8192|64|128|*AVR8EAnn*
-|16|16384|64|256|*AVR16EAnn*
-|16|16384|64|512|*AVR32EAnn*
-|64|65536|64|1024|AVR64EAnn
+|8|8192|128|64|*AVR8EAnn?*
+|16|16384|128|128|*AVR16EAnn?*
+|16|16384|128|256|*AVR32EAnn?*
+|64|65536|128|512|AVR64EAnn
 |16|16384|512|32|AVR16DDnn
 |32|32768|512|64|AVR32DAnn AVR32DBnn AVR32DDnn
 |64|65536|512|128|AVR64DAnn AVR64DBnn AVR64DDnn
@@ -292,7 +292,7 @@ SIGNATURE_2は $51か $52が 48KiBである。
 |宣言名|説明|備考|
 |------|---|--|
 |\_\_AVR_ARCH\_\_|AVRアーキテクチャ識別値|フラッシュメモリ量は 103:64KiB未満 102:64KiB 104:128KiB|
-|MAPPED_PROGMEM_START|データ空間内フラッシュメモリ領域先頭番地|0x4000または0x8000（AVR Dx以降）|
+|MAPPED_PROGMEM_START|データ空間内フラッシュメモリ領域先頭番地|0x8000または0x4000（megaAVRのみ）|
 |PROGMEM_START|フラッシュメモリ開始番地|常にゼロ|
 |FLASHSTART|同||
 |PROGMEM_SIZE|フラッシュメモリ領域総バイト量|
@@ -300,7 +300,7 @@ SIGNATURE_2は $51か $52が 48KiBである。
 |PROGMEM_END|フラッシュメモリ終了番地|総バイト量-1|
 |FLASHEND|同||
 
-> tinyAVR-0/1/2 と megaAVR-0 と AVR16/32Dx では、フラッシュメモリ全領域はデータアドレス空間内で見える。\
+> tinyAVR-0/1/2 と megaAVR-0 と AVR16/32Dx では、フラッシュメモリ全領域はデータアドレス空間内で見える。ただし megaAVR-0 は先頭番地が異なる。\
 > AVR64/128Dx では切替選択されている 32KiB領域のみがデータアドレス空間内で見える。
 
 ### ブート/コード/データ領域分割
@@ -412,7 +412,7 @@ EEPROM領域はバイト単位で書込/消去ができる。
 
 ## USERROW量目
 
-```USERROW```あるいは```USER_SIGNATURES```と呼ばれる領域は、
+`USERROW`あるいは`USER_SIGNATURES`と呼ばれる領域は、
 追加のEEPROM領域として使用できる。
 この領域はチップ消去に影響されない。
 応用コード内からはバイト単位で読み書き可能。
@@ -439,6 +439,9 @@ EEPROM領域はバイト単位で書込/消去ができる。
 |USER_SIGNATURES_START|USERROW開始番地|0x1300または0x1080（AVR Dx以降）
 |USER_SIGNATURES_SIZE|USERROW総量
 |USER_SIGNATURES_PAGE_SIZE|USERROWページ粒度
+
+> `USERROW`は`megaAVR/tinyAVR`では`EEPROM`として、`AVR_Dx`以降では`Flash`メモリとして実装されている。従って（施錠中のUPDI書き換えを例外として）書き換えと消去方法は全く異なる。\
+> また施錠中のUPDI特殊書き換えは読み戻しができず、またSRAM先頭番地を知らなければ書き込めないため、これを実装した書換器実装は稀である。少なくとも*avrdude*は対応していない。
 
 ## CLKCTRL
 
