@@ -126,8 +126,14 @@ __警告: Arduino互換APIは提供されない。__
 
 ## 更新履歴
 
+- v0.1.4 (23/04/01)
+  - `7.3.0-avr8-gnu-toolchain-230322`に更新。
+  - `avrdude.conf.updi`を改正。
+    - `UPDI4AVR`の既定速度を`9216000`bpsに変更。（多くのUSB-USART変換で扱える最大の安全速度）
+    - `AVR_DA/DB_DD`の`EEPROM page-size`を16に訂正。
+
 - v0.1.3 (23/03/15)
-  - `avrdude.conf.updi` を改正。
+  - `avrdude.conf.updi`を改正。
     - `modernAVR`/`megaAVR`を共通化。
     - 書込器使用時の`EEPROM`書込異常対応。（`page-size`を8に統一）
     - `fuses`/`lock`のファイル指定書込異常対応。（`page-size`を1に統一）
