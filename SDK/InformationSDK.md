@@ -25,7 +25,7 @@ __警告: Arduino互換APIは提供されない。__
   - [`https://askn37.github.io/package_multix_zinnia_index_preview.json`](https://askn37.github.io/package_multix_zinnia_index_preview.json)
 
 > `main`リポジトリがそのまま主開発ブランチで、ある程度の区切り毎に`vX.Y.Z`ブランチが記録されるスタイル。\
-> 現在活性化中なのは `v0.1.n`
+> 現在活性化中なのは `v0.2.n`（AVR EA系統対応）
 
 - `avrdude`と`AVR-GCC/LIBC`は複数のSDK（アーキテクチャ別）
 で共有するため更新競合状態になることがある。
@@ -46,7 +46,7 @@ __警告: Arduino互換APIは提供されない。__
 - __Multix Zinnia Product SDK [megaAVR]__ [->HERE](https://github.com/askn37/multix-zinnia-sdk-megaAVR)
   - megaAVR-0 と tinyAVR-0/1/2 系統。（Atmelブランド世代）
 - __Multix Zinnia Product SDK [modernAVR]__ [->HERE](https://github.com/askn37/multix-zinnia-sdk-modernAVR)
-  - AVR DA/DB/DD 系統。（Microchipブランド世代）
+  - AVR DA/DB/DD/EA 系統。（Microchipブランド世代）
 - __Multix Zinnia Product SDK [reduceAVR]__ [->HERE](https://github.com/askn37/multix-zinnia-sdk-reduceAVR)
   - 旧世代AVRのうち TPI方式に対応した系統。（Atmelブランド世代）
 
@@ -108,9 +108,9 @@ __警告: Arduino互換APIは提供されない。__
 ||28|        |AVR16DD28|AVR32DD28|AVR64DD28
 ||32|        |AVR16DD32|AVR32DD32|__AVR64DD32__
 |AVR_EA
-||28|*AVR8EA28*|*AVR16EA28*|*AVR32EA28*|*AVR64EA28*
-||32|*AVR8EA32*|*AVR16EA32*|*AVR32EA32*|*AVR64EA32*
-||48|*AVR8EA48*|*AVR16EA48*|*AVR32EA48*|*AVR64EA48*
+||28|*AVR8EA28*|*AVR16EA28*|*AVR32EA28*|AVR64EA28
+||32|*AVR8EA32*|*AVR16EA32*|*AVR32EA32*|__AVR64EA32__
+||48|*AVR8EA48*|*AVR16EA48*|*AVR32EA48*|AVR64EA48
 
 > __太字__ は実物確認済\
 > *斜体* は今後対応予定（未定）
@@ -125,6 +125,14 @@ __警告: Arduino互換APIは提供されない。__
 > *斜体* は現在未対応（Variant選択なし）
 
 ## 更新履歴
+
+- v0.2.0 (23/04/08)
+  - `modernAVR`で`AVR_EA`対応。
+    - 現時点の`AVR-LIBC`でビルド可能な __AVR64EA28/32/48__ をバリアント選択に追加。
+    - __AVR64EA32__ を動作検証済表に追加。
+    - 専用ブートローダー`optiboot_ex1`を追加。
+    - `<api/FlashNVM.h>`に`AVR_EA`対応を追加。
+    - __注意__ : 現時点の`AVR-LIBC`では`<avr/eeprom.h>`が`AVR_EA`で正常動作しない。
 
 - v0.1.4 (23/04/01)
   - `7.3.0-avr8-gnu-toolchain-230322`に更新。
