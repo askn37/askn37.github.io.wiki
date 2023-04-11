@@ -1,6 +1,6 @@
-# Multix Zinnia Product
+# MultiX Zinnia Product
 
-## Multix Zinnia Product SDK [*AVR] for Arduino IDE
+## MultiX Zinnia Product SDK [*AVR] for Arduino IDE
 
 このソフトウェア開発キットは、主に新世代のAVRファミリ
 （Microchipブランド統合以降で発表されたもの）
@@ -11,11 +11,11 @@ avrdude を用いて対象MCUにアップロードするまでの作業フロー
 __警告: Arduino互換APIは提供されない。__
 
 - [__SDK紹介__](https://github.com/askn37/askn37.github.io/wiki/InformationSDK) -- 概要
-  - [__Multix Zinnia Product SDK [megaAVR]__](https://github.com/askn37/multix-zinnia-sdk-megaAVR)
+  - [__MultiX Zinnia Product SDK [megaAVR]__](https://github.com/askn37/multix-zinnia-sdk-megaAVR)
     - megaAVR-0 と tinyAVR-0/1/2 系統。（Atmelブランド世代）
-  - [__Multix Zinnia Product SDK [modernAVR]__](https://github.com/askn37/multix-zinnia-sdk-modernAVR)
+  - [__MultiX Zinnia Product SDK [modernAVR]__](https://github.com/askn37/multix-zinnia-sdk-modernAVR)
     - AVR DA/DB/DD 系統。（Microchipブランド世代）
-  - [__Multix Zinnia Product SDK [reduceAVR]__](https://github.com/askn37/multix-zinnia-sdk-reduceAVR)
+  - [__MultiX Zinnia Product SDK [reduceAVR]__](https://github.com/askn37/multix-zinnia-sdk-reduceAVR)
     - 旧世代AVRのうち TPI方式に対応した系統。（Atmelブランド世代）
 - [__BuildOptions__](https://github.com/askn37/askn37.github.io/wiki/SDK_BuildOptions) -- IDEサブメニューで変更できるビルド設定
 - __[Core Modules](https://github.com/askn37/MacroMicroAPI_core) リファレンス__
