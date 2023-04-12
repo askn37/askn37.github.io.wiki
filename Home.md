@@ -17,6 +17,8 @@ __警告: Arduino互換APIは提供されない。__
     - AVR DA/DB/DD 系統。（Microchipブランド世代）
   - [__MultiX Zinnia Product SDK [reduceAVR]__](https://github.com/askn37/multix-zinnia-sdk-reduceAVR)
     - 旧世代AVRのうち TPI方式に対応した系統。（Atmelブランド世代）
+  - [__MultiX Zinnia UPDI4AVR Firmware Builder__](https://github.com/askn37/multix-zinnia-updi4avr-firmware-builder/)
+    - __SDK [megaAVR]__ から派生した __MultiX Zinnia UPDI4AVR__ ハードウェア用のファームウェア作成用SDK。
 - [__BuildOptions__](https://github.com/askn37/askn37.github.io/wiki/SDK_BuildOptions) -- IDEサブメニューで変更できるビルド設定
 - __[Core Modules](https://github.com/askn37/MacroMicroAPI_core) リファレンス__
   - [Macro_API](https://github.com/askn37/askn37.github.io/wiki/Macro_API)
@@ -99,8 +101,8 @@ __警告: Arduino互換APIは提供されない。__
   - [ICSPコネクタ端子配列](https://github.com/askn37/askn37.github.io/wiki/ICSP_Connector)
   - [Bootloaders for modernAVR](https://github.com/askn37/multix-zinnia-sdk-modernAVR/tree/main/bootloaders)
   - [Bootloaders for megaAVR / tinyAVR](https://github.com/askn37/multix-zinnia-sdk-megaAVR/tree/main/bootloaders)
-  - [UPDI4AVR Firmware](https://github.com/askn37/UPDI4AVR)
-  - [TPI4AVR Firmware](https://github.com/askn37/TPI4AVR)
+  - [UPDI4AVR Software](https://github.com/askn37/UPDI4AVR-Software/)
+  - [TPI4AVR Software](https://github.com/askn37/TPI4AVR/)
 
 > __reduceAVR__ は上述のほとんどの機能とライブラリを使用できないことに注意。
 
