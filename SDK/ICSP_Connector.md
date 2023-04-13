@@ -106,8 +106,8 @@ MCUを書込器に使用すると簡単にインタフェースが実装でき�
 
 ### AVR-ICSP MIL/6P Type-UPDI(ver.2)
 
-- UPDI方式の AVR系列第二世代
-- AVR_DA/DB/DD
+- UPDI方式の AVR系列第二世代/第三世代
+- AVR_DA/DB/DD/EA
 
 ![MIL/6P-UPDIv2](https://askn37.github.io/svg/AVR-ICSP-M6P-UPDIv2.drawio.svg)
 
@@ -128,12 +128,12 @@ AVRの刻印から"Atmel"ロゴが省かれ、
 対応できる品種もあまり多くはないようだ。
 
 端子面での`UPDI(ver.1)`との違いは、削除されていた`/RST`端子が復活したことだ。
-そして`HV`書込（これは __AVR_DD__ 系統のみが要求する）の印加電圧が
-9Vに低下したうえ、これも`/RST`端子印加に戻された。
-しかし __AVR_DD__ の絶対定格では`/RST`への 12V印加は定格外なので
+そして`HV`書込（これは __AVR_DD__/__AVR_EA__ 系統のみが要求する）の印加電圧が
+8.2Vに低下したうえ、これも`/RST`端子印加に戻された。
+しかし __AVR_DD__/__AVR_EA__ の絶対定格では`/RST`への 12V印加は定格外なので
 旧来からの回路流用はやはりできない。
 
-> もっとも`ISP`以前の回路を9Vに変更するだけとも言えるので実装は相当楽である。
+> もっとも`ISP`以前の回路を8.2Vに変更するだけとも言えるので実装は相当楽である。
 > この点で`UPDI(ver.1)`にあった実装困難性は大幅に改善された。
 
 なおこの配列は、コネクタを逆接しても次の経路で電流が逃されるため
@@ -199,13 +199,13 @@ AVRの刻印から"Atmel"ロゴが省かれ、
 > `UPDI`用途に限れば3端子ないし4端子だけ生やせば良いのでまだ悩まないが。
 
 6番端子が`HV`対応ではあるが公称12V出力なので、
-9V仕様である __AVR_DD__ への対応はよくわからない。
+8.2V仕様である __AVR_DD__/__AVR_EA__ への対応はよくわからない。
 おそらくミリ秒未満の瞬発パルスであるなら可能なのだろうが、
 その場合`/RST`端子は当然6番端子への接続だろう。
 
 > __tinyAVR-0/1/2__ への`HV`書込は端子配列を見れば判るが、できない。
 実は公式書込器でこれらの系統に`HV`書込できる製品は遂に発売された形跡がない。
-__AVR_DD__ で`HV`印加先が`/RST`に戻されたのも、旧来との互換性を保つためだろう。
+__AVR_DD__/__AVR_EA__ で`HV`印加先が`/RST`に戻されたのも、旧来との互換性を保つためだろう。
 
 ## AVR-ICSP MIL/6P コンパチブル
 
@@ -242,7 +242,7 @@ __AVR_DD__ の登場で事情が変わってしまった。
 ### AVR-ICSP MIL/6P Type-UPDI4AVR
 
 - UPDI方式の AVR系列すべて
-- megaAVR-0、tinyAVR-0/1/2、AVR_DA/DB/DD
+- megaAVR-0、tinyAVR-0/1/2、AVR_DA/DB/DD/EA
 
 ![MIL/6P-UPDI4AVR](https://askn37.github.io/svg/AVR-ICSP-M6P-UPDI4AVR.drawio.svg)
 
@@ -269,12 +269,12 @@ __[Zinnia Duino](https://askn37.github.io/product/Duino/)__
 
 ### AVR-ICSP SIL/4P Type-UPDI(ver.2)
 
-- UPDI方式の AVR系列第二世代
-- AVR_DD
+- UPDI方式の AVR系列第二世代/第三世代
+- AVR_DD/AVR_EA
 
 ![SIL/4P-UPDIv2](https://askn37.github.io/svg/AVR-ICSP-S4P-UPDIv2.drawio.svg)
 
-__AVR_DD__ のデータシートに掲載されている公式の推奨`UPDI(ver.2)`コネクタは、
+__AVR_DD__/__AVR_EA__ のデータシートに掲載されている公式の推奨`UPDI(ver.2)`コネクタは、
 100mil/単列4Pの単純なものだ。
 だが一応公式ではあるものの、採用を躊躇わせる弱点が3つもある。
 
@@ -320,7 +320,7 @@ AVRほぼ全製品の端子配列と、同じになっていることである�
 ### AVR-ICSP SIL/6P Type-UPDI layout "512643"
 
 - UPDI方式の AVR系列すべて
-- megaAVR-0、tinyAVR-0/1/2、AVR_DA/DB/DD
+- megaAVR-0、tinyAVR-0/1/2、AVR_DA/DB/DD/EA
 
 ![SIL/6P-UPDI-512643](https://askn37.github.io/svg/AVR-ICSP-S6P-UPDI-512643.drawio.svg)
 
@@ -331,7 +331,7 @@ AVRほぼ全製品の端子配列と、同じになっていることである�
 ここでは`512643`配列と呼ぶ。
 
 その発想は`SIL/6P Type-ISP layout "523146"`と全く同様で、
-__megaAVR-0__ と __AVR_DA/DB/DD__ 系統の
+__megaAVR-0__ と __AVR_DA/DB/DD/EA__ 系統の
 28ピン以上の外囲器全種の端子配列と共通になっていることだ。
 従って基板上の配線コストも最小である。
 
@@ -346,7 +346,7 @@ __megaAVR-0__ と __AVR_DA/DB/DD__ 系統の
 ### AVR-ICSP SIL/6P Type-UPDI layout "523146"
 
 - UPDI方式の AVR系列すべて
-- megaAVR-0、tinyAVR-0/1/2、AVR_DA/DB/DD
+- megaAVR-0、tinyAVR-0/1/2、AVR_DA/DB/DD/EA
 
 ![SIL/6P-UPDI-523146](https://askn37.github.io/svg/AVR-ICSP-S6P-UPDI-523146.drawio.svg)
 
@@ -378,7 +378,7 @@ SIL/6P用に並べ替えたものだ。
 ### AVR-ICSP SIL/6P Type-UPDI layout "342156"
 
 - UPDI方式の AVR系列すべて
-- megaAVR-0、tinyAVR-0/1/2、AVR_DA/DB/DD
+- megaAVR-0、tinyAVR-0/1/2、AVR_DA/DB/DD/EA
 
 ![SIL/6P-UPDI-342156](https://askn37.github.io/svg/AVR-ICSP-S6P-UPDI-342156.drawio.svg)
 

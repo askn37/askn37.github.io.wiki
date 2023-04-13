@@ -88,7 +88,7 @@ __警告: Arduino互換APIは提供されない。__
 
 > __太字__ は実物確認済
 
-### [modernAVR] AVR DA/DB/DD
+### [modernAVR] AVR DA/DB/DD/EA
 
 |系統|pin|8KiB|16KiB|32KiB|64KiB|128KiB
 |-|-|-|-|-|-|-|
