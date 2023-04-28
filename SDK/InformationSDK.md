@@ -93,7 +93,7 @@ __警告: Arduino互換APIは提供されない。__
 |系統|pin|8KiB|16KiB|32KiB|64KiB|128KiB
 |-|-|-|-|-|-|-|
 |AVR_DA
-||28|        |         |AVR32DA28|AVR64DA28|AVR128DA28
+||28|        |         |AVR32DA28|AVR64DA28|__AVR128DA28__
 ||32|        |         |__AVR32DA32__|AVR64DA32|AVR128DA32
 ||48|        |         |AVR32DA48|AVR64DA48|AVR128DA48
 ||64|        |         |         |AVR64DA64|AVR128DA64
