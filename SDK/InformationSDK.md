@@ -108,9 +108,9 @@ __警告: Arduino互換APIは提供されない。__
 ||28|        |AVR16DD28|AVR32DD28|AVR64DD28
 ||32|        |AVR16DD32|AVR32DD32|__AVR64DD32__
 |AVR_EA
-||28|*AVR8EA28*|*AVR16EA28*|*AVR32EA28*|AVR64EA28
-||32|*AVR8EA32*|*AVR16EA32*|*AVR32EA32*|__AVR64EA32__
-||48|*AVR8EA48*|*AVR16EA48*|*AVR32EA48*|AVR64EA48
+||28||AVR16EA28|*AVR32EA28|AVR64EA28
+||32||AVR16EA32|*AVR32EA32|__AVR64EA32__
+||48||AVR16EA48|*AVR32EA48|AVR64EA48
 
 > __太字__ は実物確認済\
 > *斜体* は今後対応予定（未定）
@@ -125,6 +125,11 @@ __警告: Arduino互換APIは提供されない。__
 > *斜体* は現在未対応（Variant選択なし）
 
 ## 更新履歴
+
+- v0.2.1 (23/05/08)
+  - `7.3.0-avr8-gnu-toolchain-230418`に更新。
+    - __注意__ : この版では未だ`<avr/eeprom.h>`が`AVR_EA`では正常動作しない。
+  - __AVR16EAxx__、__AVR32EAxx__ をバリアント選択に追加。
 
 - v0.2.0 (23/04/08)
   - `modernAVR`で`AVR_EA`対応。
