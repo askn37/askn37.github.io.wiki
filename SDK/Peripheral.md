@@ -20,11 +20,19 @@ AVR各品種は型番からフラッシュメモリ搭載量、系統種別、�
   - AVR_DDはPF6に対してHV制御可能。
 - AVR_EA系統
   - AVR_DA 相当のメモリマップ／周辺機能と tinyAVR-2 相当の 最大20MHz 主クロック制御器の組み合わせ。
+  - 28/32/48pin外囲器。
   - 主クロック用に外部高速水晶発振子を使用可能。
   - PF6に対してHV制御可能。（8.2V？）
   - NVMCTRL も tinyAVR-2 との折衷仕様になりページバッファが復活。
   - 全種で TCA2組、TCB4組、USART3組。（TCDは削除）
   - EVSYS の PORT および RTC_PIT イベントが仕様変更。
+- AVR_EB系統（2023/07時点では詳細不明）
+  - tinyAVR 相当の新品種で、内蔵主クロックは最大20Mhz？
+  - 14/20/28/32pin外囲器。(AVR_DDに似る)
+  - TCA/TCDが削除され、新たにTCE/TCFが搭載された。PLLが使用できる。
+  - USART1組。
+  - 新たにWEX機能（波形制御器？）が搭載された。
+  - 新たにBOOTROW領域が用意され、__PRODSIG、USERSIG番地が移動している。__
 
 > これら以前のAtmel世代製品（非UPDI品種）については論じない。
 
@@ -136,6 +144,8 @@ UPDI機能の USERROW外部書込方法は互換。
 ### AVR系統識別子
 
 書込器使用時に照会すべき識別子。
+`PRODSIG`と通称されるIOレジスタ領域にあり、
+個々はヘッダファイルで`SIGNATURE_0/1/2`と命名されている。
 
 |宣言名|値|説明|
 |----|--|----|
@@ -212,7 +222,11 @@ SIGNATURE_2は $51か $52が 48KiBである。
 |$3B|      |      |      |      |32DD14
 |$3C|      |      |      |      |32EA48
 |$3D|      |      |      |      |32EA32
-|$3E|      |      |      |      |32EA28
+|$3E|      |      |      |16EB32|32EA28
+|$3F|      |      |      |16EB28|      |
+|$40|      |      |      |16EB20|      |
+||
+|$49|      |      |      |16EB14|      |
 ||
 |$51|      |      |      |      |      |4808
 |$52|      |      |      |      |      |4809
@@ -270,6 +284,11 @@ SIGNATURE_2は $51か $52が 48KiBである。
 ||28|        |AVR16EA28|AVR32EA28|AVR64EA28
 ||32|        |AVR16EA32|AVR32EA32|AVR64EA32
 ||48|        |AVR16EA48|AVR32EA48|AVR64EA48
+|AVR_EB
+||14|        |AVR16EB14
+||20|        |AVR16EB20
+||28|        |AVR16EB28
+||32|        |AVR16EB32
 
 > AVR_EA の ioヘッダファイルは 2023/03時点では 64KiB品種だけしか公開されていない。
 
@@ -292,7 +311,7 @@ SIGNATURE_2は $51か $52が 48KiBである。
 |16|16384|64|256|ATtiny1604/1606/1607 ATtiny1614/1616/1617 ATtiny1624/1626/1627
 |32|32768|128|256|ATtiny3216/3217 ATtiny3224/3226/3227
 |8|8192|64|128|ATmega808/809
-|16|16384|64|256|ATmega1608/1609 AVR16EAnn
+|16|16384|64|256|ATmega1608/1609 AVR16EAnn AVR16EBnn
 |32|32768|128|256|ATmega3208/3209
 |48|49152|128|384|ATmega4808/4809
 |32|32768|64|512|AVR32EAnn
@@ -362,7 +381,7 @@ FUSE項目に書くブート領域／応用領域分割制御値は
 |1/2|512|0x3E00|ATtiny804/806/807 ATtiny814/816/817 ATtiny424/426/427
 |1|1024|0x3C00|ATtiny1604/1606/1607 ATtiny824/826/827 ATmega808/809
 |2|2048|0x3800|ATtiny1614/1616/1617/3216/3217 ATtiny1624/1626/1627 ATmega1608/1609
-|2|2048|0x7800|AVR16DDnn AVR16EAnn
+|2|2048|0x7800|AVR16DDnn AVR16EAnn AVR16EBnn
 |3|3072|0x3400|ATtiny3224/3226/3227
 |4|4096|0x3000|ATmega3208/3209
 |4|4096|0x7000|AVR32DAnn AVR32DBnn AVR32DDnn AVR32EAnn
@@ -410,7 +429,7 @@ EEPROM領域はバイト単位で書込/消去ができる。
 |256|64|4|ATtiny3216/3217 ATtiny3224/3226/3227 ATmega1608/1609/3208/3209/4808/4809
 |256|1(16)|256(16)|AVR_DDnn
 |512|1(16)|512(32)|AVR_DAnn AVR_DBnn
-|512|8|64|AVR_EAnn
+|512|8|64|AVR_EAnn AVR_EBnn
 
 > `AVR_DA/DB/DD/EA`の粒度は公称1byteだが、Busyなしでの連続書込は16byteまでしかできない。
 
@@ -446,18 +465,32 @@ EEPROM領域はバイト単位で書込/消去ができる。
 |総量|粒度|総数|型番|
 |---|--|--|---|
 |32|32|1|以下を除く
-|64|64|1|ATmega3208/3209/4808/4809 AVR8/16/32/64EAnn
+|64|64|1|ATmega3208/3209/4808/4809 AVR_EAnn AVR_EBnn
 
 以下はioヘッダファイルで関係する宣言。
 
 |宣言名|説明|備考|
 |-------|---|-|
-|USER_SIGNATURES_START|USERROW開始番地|0x1300または0x1080（AVR Dx以降）
+|USER_SIGNATURES_START|USERROW開始番地|0x1300、0x1080（AVR_Dx/EA）、0x1200（AVR_EB）
 |USER_SIGNATURES_SIZE|USERROW総量
 |USER_SIGNATURES_PAGE_SIZE|USERROWページ粒度
 
 > `USERROW`は`megaAVR/tinyAVR`では`EEPROM`として、`AVR_Dx`以降では`Flash`メモリとして実装されている。従って（施錠中のUPDI書き換えを例外として）書き換えと消去方法は全く異なる。\
 > また施錠中のUPDI特殊書き換えは読み戻しができず、またSRAM先頭番地を知らなければ書き込めないため、これを実装した書換器実装は稀である。少なくとも*avrdude*は対応していない。
+
+## BOOTROW量目
+
+AVR_EB 系統で新たに設定された不揮発メモリ。総量は`USERROW`に同じであるが、
+__番地は従来の`SIGNATURE_x`位置 0x1100 にあり、__ AVR_EB系統非対応書込器ではここが `PRODSIG`（`SIGNATURES_START`）として読まれることに注意を要する。
+代わりに本来の`SIGNATURE_x`は 0x1080（従来の`USERSIG`）に、`USERROW`は 0x1200 に、それぞれ番地が移動している。
+
+- このため仮にEA系統のブートローダーを書き込むと、BOOTROWに真の情報が隠蔽されて騙されることになる。EB系統には他に拡張されたFUSE保護機能があるため、専用のブートローダーや書込器対応が必要になければ真に意図したNVM制御は獲得できないだろう。
+
+|Symbol|tinyAVR / megaAVR|DA/DB/DD/EA|EB|
+|-|-|-|-|
+|SIGNATURES_START / SIGNATURE_0|0x1100|0x1100|0x1080|
+|USER_SIGNATURES_START (USERROW)|0x1300|0x1080|0x1200|
+|BOOTROW_START (BOOTROW)|-|-|0x1100|
 
 ## CLKCTRL
 
