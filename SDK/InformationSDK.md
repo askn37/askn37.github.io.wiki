@@ -131,8 +131,16 @@ __警告: Arduino互換APIは提供されない。__
 
 ## 更新履歴
 
+- v0.2.4 (23/09/09)
+  - `7.3.0-avr8-gnu-toolchain-230831`に更新。
+    - `Atmel.ATmega_DFP.2.1.506 (2023-08-14)`対応。
+    - `Atmel.AVR-Ex_DFP.2.6.181 (2023-08-24)`対応。
+  - `programmers.txt`を改正。
+    - `SerialUPDI`の`-xrtsdtr=High`オプションを有効化。
+
 - v0.2.3 (23/07/09)
   - `7.3.0-avr8-gnu-toolchain-230628`に更新。
+    - `Atmel.AVR-Ex_DFP.2.5.176 (2023-06-26)`対応。
     - `<avr/eeprom.h>`が`AVR_EA`でも正常動作するよう改善。
   - __AVR16EBxx__ 対応ヘッダが追加されたが、バリアントはまだサポートされていない。
 
@@ -141,6 +149,7 @@ __警告: Arduino互換APIは提供されない。__
 
 - v0.2.1 (23/05/08)
   - `7.3.0-avr8-gnu-toolchain-230418`に更新。
+    - `Atmel.AVR-Ex_DFP.2.4.168 (2023-04-18)`対応。
     - __注意__ : この版では未だ`<avr/eeprom.h>`が`AVR_EA`では正常動作しない。
   - __AVR16EAxx__、__AVR32EAxx__ をバリアント選択に追加。
 
@@ -154,6 +163,7 @@ __警告: Arduino互換APIは提供されない。__
 
 - v0.1.4 (23/04/01)
   - `7.3.0-avr8-gnu-toolchain-230322`に更新。
+    - `Atmel.AVR-Ex_DFP.2.3.163 (2023-03-22)`対応。
   - `avrdude.conf.updi`を改正。
     - `UPDI4AVR`の既定速度を`9216000`bpsに変更。（多くのUSB-USART変換で扱える最大の安全速度）
     - `AVR_DA/DB_DD`の`EEPROM page-size`を16に訂正。
