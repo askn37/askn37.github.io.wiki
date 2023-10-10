@@ -131,6 +131,10 @@ __警告: Arduino互換APIは提供されない。__
 
 ## 更新履歴
 
+- v0.2.5 (23/10/09)
+  - AVR_EB系統の対応準備
+  - *avrdude.conf.updi* 記述を avrdude 7.1 準拠に改正
+
 - v0.2.4 (23/09/09)
   - `7.3.0-avr8-gnu-toolchain-230831`に更新。
     - `Atmel.ATmega_DFP.2.1.506 (2023-08-14)`対応。
