@@ -131,6 +131,12 @@ __警告: Arduino互換APIは提供されない。__
 
 ## 更新履歴
 
+- v0.2.6 (23/10/16)
+  - `7.2-arduino.1`に更新。
+  - `7.3.0-avr8-gnu-toolchain-231004`に更新。
+    - `Atmel.ATautomotive_DFP.2.0.214.atpack (2022-03-03)`追加。`ATtiny416auto`対応。
+    - `Atmel.AVR-Ex_DFP.2.7.184 (2023-10-02)`対応。
+
 - v0.2.5 (23/10/09)
   - AVR_EB系統の対応準備
   - *avrdude.conf.updi* 記述を avrdude 7.1 準拠に改正
