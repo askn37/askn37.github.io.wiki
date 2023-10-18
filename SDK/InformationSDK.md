@@ -118,7 +118,7 @@ __警告: Arduino互換APIは提供されない。__
 ||32||*AVR16EB32*|
 
 > __太字__ は実物確認済\
-> *斜体* は今後対応予定（未定）
+> *斜体* は今後対応予定 ~~（未定）~~
 
 ### [reduceAVR]
 
@@ -132,6 +132,7 @@ __警告: Arduino互換APIは提供されない。__
 ## 更新履歴
 
 - v0.2.7 (23/10/18)
+  - AVR16EBnn（w/o bootloader）のビルドに対応
   - `dryrun`を書込器選択に追加。
   - `avrdude.conf`参照ルールの変更。
     - `arduino`/`UPDI4VAR`/`TPI4AVR`/`dryrun`を書込器に指定した場合のみ、ローカルの特別な設定ファイルを参照する。それ以外は規定の（tools/avrdude/etc内の）`avrdude.conf`を参照する。
