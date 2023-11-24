@@ -108,6 +108,8 @@ AVR各品種は型番からフラッシュメモリ搭載量、系統種別、�
 > EVSYS は非同期/同期チャネル数。（tinyAVR-0/1）\
 > EVSYS は総チャネル数。
 
+なお。AVR_EB系統にTCA/TCBはなく、代わりにTCE/TCFが存在する。
+
 ## UPDI
 
 |tinyAVR-0/1/2 megaAVR-0|AVR_DA/DB/DD
@@ -136,7 +138,7 @@ UPDI機能の USERROW外部書込方法は互換。
 |-|-|
 |$10|ATtiny1614 ATtiny1616/3216 ATtiny1617/3217 AVR128DB
 |$20|ATtiny202/402 ATtiny204/404/804/1604 ATtiny406 806/1606 ATtiny807/1607 ATtiny212/412 ATtiny214/414/814 ATtiny416/816 ATtiny417/817
-|$30|ATmega808/1608/3208/4808 ATtiny809/1609/3209/4809 AVR_DA AVR32DB AVR64DB AVR_DD AVR_EA
+|$30|ATmega808/1608/3208/4808 ATmega809/1609/3209/4809 AVR_DA AVR32DB AVR64DB AVR_DD AVR_EA
 |$40|ATtiny424/824/1624/3224 ATtiny426/826/1626/3226 ATtiny427/827/1627/3227
 
 > UPDI_STATUSA が返す UPDI実装の改訂番号。（用途不明）
@@ -161,11 +163,11 @@ UPDI機能の USERROW外部書込方法は互換。
 ||$90|フラッシュメモリ量1KiB（本書記述対象には存在しない）|
 |SIGNATURE_2|-|後述|
 
-> SIGNATURE_1=$96の場合、\
-コード中では ```__AVR_ARCH__```が
+> SIGNATURE_1=$96の場合、コード中では ```__AVR_ARCH__```が
 102=64KiB か 103=48KiB かで容量を判定できる。\
 UPDI層では SIB先頭が 'mega'か'AVR' かで判定できる。\
-SIGNATURE_2は $51か $52が 48KiBである。
+SIGNATURE_2は $51か $52が 48KiBである。\
+SIGNATURE_0のアドレスは一般に 0x1100だが、AVR_EB系統のみは 0x1080である。
 
 ### SIGNATURE_1/2-型番対照表
 
@@ -427,11 +429,12 @@ EEPROM領域はバイト単位で書込/消去ができる。
 |128|32|4|ATtiny402/404/406/804/806/807 ATtiny412/414/416/417/814/816/817 ATtiny424/426/427/824/826/827
 |256|32|8|ATtiny1604/1606/1607 ATtiny1614/1616/1617 ATtiny1624/1626/1627 ATmega808/809/1608/1609
 |256|64|4|ATtiny3216/3217 ATtiny3224/3226/3227 ATmega1608/1609/3208/3209/4808/4809
-|256|1(16)|256(16)|AVR_DDnn
-|512|1(16)|512(32)|AVR_DAnn AVR_DBnn
+|256|1|256|AVR_DDnn
+|512|1|512|AVR_DAnn AVR_DBnn
 |512|8|64|AVR_EAnn AVR_EBnn
 
-> `AVR_DA/DB/DD/EA`の粒度は公称1byteだが、Busyなしでの連続書込は16byteまでしかできない。
+> ページバッファが存在するため tinyAVR-0/1/2 と megaAVR-0 のEEPROMは、バルク転送により Flashメモリ並みの高速で書くことができる。AVR_EAも同様にバルク転送可能だが、粒度が小さいため高速ではない。
+> `AVR_DA/DB/DD`の EEPROM粒度は公称1byteだが、実際は2byteペア単位で書くことができる。それ以上は NVMCTRL_STATUS を確認しながらでないと書けないため、盲目的なバルク転送はできない。ページバッファもないため非常に書き込みが遅い。
 
 以下は ioヘッダファイルで関係する宣言。
 
