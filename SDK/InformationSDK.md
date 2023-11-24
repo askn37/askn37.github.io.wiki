@@ -131,6 +131,12 @@ __警告: Arduino互換APIは提供されない。__
 
 ## 更新履歴
 
+- v0.2.8 (23/11/24)
+  - `7.3.0-avr8-gnu-toolchain-231113`に更新。
+  - UPDI4AVR Firmware を`UPDI4AVR_FW634B`に変更。
+    - `AVRDUDE 7.3`仕様に準拠。
+    - HV制御は添付の`avrdude.conf.UPDI4AVR`を使用した場合に有効。
+
 - v0.2.7 (23/10/18)
   - __AVR16EBxx__ に実験的対応
     - bootloader の正常動作は未確認
