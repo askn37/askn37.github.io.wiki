@@ -49,6 +49,8 @@ __警告: Arduino互換APIは提供されない。__
   - AVR DA/DB/DD/EA 系統。（Microchipブランド世代）
 - __MultiX Zinnia Product SDK [reduceAVR]__ [->HERE](https://github.com/askn37/multix-zinnia-sdk-reduceAVR)
   - 旧世代AVRのうち TPI方式に対応した系統。（Atmelブランド世代）
+- __MultiX Zinnia UPDI4AVR Firmware Builder__ [->HERE](https://github.com/askn37/multix-zinnia-updi4avr-firmware-builder)
+  - __UPDI4AVR__ Firmware をサポートする [megaAVR] のサブセット。
 
 > 共通基盤の AVR-GCC/AVR-LIBC toolchain は既知の AVR 8bit 系全種に対応している。\
 > makeコマンドを別途用意すれば大抵の事はできるはず。（Windowsでも）
