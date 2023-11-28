@@ -114,10 +114,10 @@ __警告: Arduino互換APIは提供されない。__
 ||32||AVR16EA32|AVR32EA32|__AVR64EA32__
 ||48||AVR16EA48|AVR32EA48|AVR64EA48
 |AVR_EB
-||14||*AVR16EB14*|
-||20||*AVR16EB20*|
-||28||*AVR16EB28*|
-||32||*AVR16EB32*|
+||14||*AVR16EB14*|*AVR32EB14*
+||20||*AVR16EB20*|*AVR32EB20*
+||28||*AVR16EB28*|*AVR32EB28*
+||32||*AVR16EB32*|*AVR32EB32*
 
 > __太字__ は実物確認済\
 > *斜体* は今後対応予定 ~~（未定）~~
@@ -138,6 +138,8 @@ __警告: Arduino互換APIは提供されない。__
   - UPDI4AVR Firmware を`UPDI4AVR_FW634B`に変更。
     - `AVRDUDE 7.3`仕様に準拠。
     - HV制御は添付の`avrdude.conf.UPDI4AVR`を使用した場合に有効。
+  - UPDI4AVR Software を`UPDI4AVR_FW606A`に変更。
+    - `FW634B`からのバックポートにより、HV制御以外の機能性は概ね互換。
 
 - v0.2.7 (23/10/18)
   - __AVR16EBxx__ に実験的対応
