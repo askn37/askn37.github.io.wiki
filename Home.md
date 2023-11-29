@@ -103,6 +103,7 @@ __警告: Arduino互換APIは提供されない。__
   - [Bootloaders for megaAVR / tinyAVR](https://github.com/askn37/multix-zinnia-sdk-megaAVR/tree/main/bootloaders)
   - [UPDI4AVR Software](https://github.com/askn37/UPDI4AVR-Software/)
   - [TPI4AVR Software](https://github.com/askn37/TPI4AVR/)
+  - [JTAG2UPDI (Clone) Firmware](https://github.com/askn37/jtag2updi/)
 
 > __reduceAVR__ は上述のほとんどの機能とライブラリを使用できないことに注意。
 
