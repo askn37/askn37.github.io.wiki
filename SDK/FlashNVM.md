@@ -65,6 +65,17 @@ if ( FlashNVM::page_update_PF( pgm_get_far_address(nvm_store), &nvm_buffer, size
 
 ## 概念
 
+## SPMスニペット
+
+ブートローダー冒頭の以下の PGMEMアドレス（先頭の2バイトを飛ばした位置）に、この機能が有効なら以下の固定値が書かれている。
+
+|Series|Address|マジックナンバー : uint32_t (LE)|
+|-|-|-|
+|megaAVR-0 tinyAVR-0/1/2|MAPPED_PROGMEM_START + 2 Byte|0xE99DC009|
+|AVR_DA/DB/DD/EA/EB|PROGMEM_START + 2 Byte|0x950895F8|
+
+これらは BOOT領域保護特権で CODE領域 / APPEND領域の FLASH消去/書換を行うのに使うことが出来る。
+
 ### ページ粒度
 
 支援ツールが出来ることは、フラッシュメモリ領域の指定ページを消去することと、
