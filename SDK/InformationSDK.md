@@ -133,6 +133,9 @@ __警告: Arduino互換APIは提供されない。__
 
 ## 更新履歴
 
+- v0.2.9 (23/12/03)
+  - megaVAR/modernAVRについて、同梱ブートローダー全体を独自のArduino上位互換動作コードに変更。（`Optiboot`由来ソースコードを除去）
+
 - v0.2.8 (23/11/24)
   - `7.3.0-avr8-gnu-toolchain-231113`に更新。
   - UPDI4AVR Firmware を`UPDI4AVR_FW634B`に変更。
@@ -225,6 +228,5 @@ __警告: Arduino互換APIは提供されない。__
 - GNU General Public License v2.0
   - avr-gcc
   - avrdude
-  - optiboot (clone)
 - MIT License
   - other original document and code
