@@ -71,7 +71,7 @@ if ( FlashNVM::page_update_PF( pgm_get_far_address(nvm_store), &nvm_buffer, size
 
 |Series|Address|マジックナンバー : uint32_t (LE)|
 |-|-|-|
-|megaAVR-0 tinyAVR-0/1/2|MAPPED_PROGMEM_START + 2 Byte|0xE99DC009|
+|megaAVR-0 tinyAVR-0/1/2|MAPPED_PROGMEM_START + 2 Byte|0x95089201|
 |AVR_DA/DB/DD/EA/EB|PROGMEM_START + 2 Byte|0x950895F8|
 
 これらは BOOT領域保護特権で CODE領域 / APPEND領域の FLASH消去/書換を行うのに使うことが出来る。
@@ -259,7 +259,7 @@ FlashNVM::page_erase_P( &nvm_store, sizeof(nvm_buffer) )
 ```
 
 > `_page_addr`で指定するのは 64KiB境界を超えない範囲でなくてはならない。\
-> __megaAVR / tinyAVR__ 版では`PROGMEM_PAGE_SIZE`に同量の追加SRAMを一時使用する。
+> 現在の実装では`PROGMEM_PAGE_SIZE`に同量の追加SRAMを一時使用するため STACK用 SRAM残量には注意が必要。特に AVR_Dx系統は 512byteを一時的に消費する。このため`<TaskChanger.h>`との併用は要注意だ。
 
 ### bool FlashNVM::page_erase_PF (const nvmptr_t \_page_addr, size_t \_page_size = 1)
 
