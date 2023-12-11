@@ -208,12 +208,19 @@ SOH/STX/ETXペイロードの BCC などに使われる。
 
 > x16 + x15 + x2 + 1 (0xA001 rev) init -1
 
+この関数は`CRC-16/MODBUS`と呼ばれる形式と同一で`DATA + crc(Littlendian)`の検証結果が`0`になる。
+
 ### uint16\_t crc16\_ccitt (const void\* \_data, size_t \_len)
 
 16bit CRC（CCITT型）を検証する。
 `<util/crc16.h>`の`_crc_ccitt_update`を使用する。
 
 > x16 + x12 + x5 + 1 (0x8408 rev) init -1
+
+この関数は`CRC-16/MCRF4XX`と呼ばれる形式と同一で`CRC-16/CCITT(FALSE)`（または`broken`）ではない。
+`DATA + crc(Littlendian)`の検証結果が`0`になる。
+
+> AVRの`CRCSCAN`で使用するCRC16は`CRC-16/CCITT(FALSE)`形式であることに注意。
 
 ### uint16\_t crc16\_xmodem (const void\* \_data, size\_t \_len)
 
@@ -222,6 +229,21 @@ SOH/STX/ETXペイロードの BCC などに使われる。
 
 > x16 + x12 + x5 + 1 (0x1021) init 0
 
+この関数で得られる検証値は Bigendian であり`DATA + crc(Bigendian)`の検証結果が`0`になる。
+従って`DATA`末尾に検証値を追加するには`bswap16()`関数を併用しなければならない。
+
+### uint16\_t crc16\_ccitt_false (const void\* \_data, size_t \_len)
+
+16bit CRC（CCITT型）を検証する。
+`<util/crc16.h>`の`_crc_xmodem_update`を使用する。
+
+> x16 + x12 + x5 + 1 (0x1021) init -1
+
+この関数は`CRC-16/CCITT(FALSE)`と呼ばれる形式と同一で、得られる検証値は Bigendian であり`DATA + crc(Bigendian)`の検証結果が`0`になる。
+従って`DATA`末尾に検証値を追加するには`bswap16()`関数を併用しなければならない。
+
+> AVRの`CRCSCAN`周辺機能で使用する CRC16を求めるのに使用する。
+
 ### uint32\_t crc32 (const void\* \_data, size\_t \_len)
 
 32bit CRC を検証する。（省フットプリントだが低速）
@@ -229,21 +251,27 @@ SOH/STX/ETXペイロードの BCC などに使われる。
 
 > x32 + x26 + x23 + x22 + x16 + x12 + x11 + x10 + x8 + x7 + x5 + x4 + x2 + x + 1 (0xEDB88320 rev) init -1
 
+この関数は結果をXOR反転しない`CRC-32/JAMCRC`と呼ばれる形式と同一で`DATA + crc(Littlendian)`の検証結果が`0`になる。
+`CRC-32/IEEE802.3`としての結果を求めるには XOR反転`crc ^ ~(uint32_t)0`を行えば良い。
+
+> AVRの`CRCSCAN`周辺機能で使用する CRC32は`CRC-32/IEEE802.3)`形式であることに注意。
+
 ### uint32_t \_crc32_update (uint32_t \_crc, uint8_t \_data)
 
 32bit CRC を計算する。（省フットプリントだが低速）
 
 > x32 + x26 + x23 + x22 + x16 + x12 + x11 + x10 + x8 + x7 + x5 + x4 + x2 + x + 1 (0xEDB88320 rev)
 
-....
+----
 
-一連の SUM/CRC検証では、ペイロード全長を _len に渡して __0が返れば__ 検証成功となる。
+一連の SUM/CRC検証では（検証値のXOR反転をしていなければ）ペイロード全長を _len に渡して __0が返れば__ 検証成功となる。
 
 一連の SUM/CRC生成では、ペイロードから末尾の SUM/CRC部を除いた _len を渡して得られた結果が
 求める SUM/CRC値となるので、それを末尾の SUM/CRC部に書けば良い。
 
-バッファメモリを使わずストリームで逐次的にSUM/CRCを
-検証・生成するには`<util/crc16.h>`を利用するとよい。
+バッファメモリを使わずストリームで逐次的にSUM/CRCを検証・生成するには`<util/crc16.h>`を利用するとよい。
+またいずれの _len も `size_t`型であるから、最大 32767byteまでしか検証できない。
+それ以上の大きさの PGMEN領域を直接検証する場合なども同様に、下位関数を直接使用しなければならない。
 
 > `_crc_dallas_update`と`_crc32_update`は`<util/crc16.h>`ではない。
 
