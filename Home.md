@@ -102,8 +102,9 @@ __警告: Arduino互換APIは提供されない。__
   - [Bootloaders for modernAVR](https://github.com/askn37/multix-zinnia-sdk-modernAVR/tree/main/bootloaders)
   - [Bootloaders for megaAVR / tinyAVR](https://github.com/askn37/multix-zinnia-sdk-megaAVR/tree/main/bootloaders)
   - [UPDI4AVR Software](https://github.com/askn37/UPDI4AVR-Software/)
+  - [UPDI4AVR Firmware (FW634B)](https://github.com/askn37/multix-zinnia-updi4avr-firmware-builder/tree/main/libraries/UPDI4AVR/examples/UPDI4AVR_FW634B)
   - [TPI4AVR Software](https://github.com/askn37/TPI4AVR/)
-  - [JTAG2UPDI (Clone) Firmware](https://github.com/askn37/jtag2updi/)
+  - [JTAG2UPDI Firmware (Clone)](https://github.com/askn37/jtag2updi/)
 
 > __reduceAVR__ は上述のほとんどの機能とライブラリを使用できないことに注意。
 
