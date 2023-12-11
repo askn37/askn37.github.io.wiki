@@ -92,7 +92,8 @@ constrain(X, 0, 255); // return to 255
 
 ### uint8\_t bitrev (const uint8\_t \_bits)
 
-バイト幅ビットマップのMSB-LSBを、LSB-MSBに反転する。フォントデータの鏡像操作用途。
+バイト幅ビットマップのMSB-LSBを、LSB-MSBに反転する。
+CRCの右送り／左送りビット反転やフォントデータの鏡像操作用途。
 
 ### uint16\_t bswap16 (uint16\_t \_word)
 
