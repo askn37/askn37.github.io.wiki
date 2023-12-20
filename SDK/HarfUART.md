@@ -212,6 +212,10 @@ IDLE 状態が続いたなら何も取得せずに終了し`0`を返す。
 
 機能しない。常に -1 を返す。
 
+### uint8_t status (void)
+
+最後に更新された`USARTn_DATAH`の値を返す。
+
 ### Print& print (...)
 
 print文とその派生メソッドは[`<api/Print.h>`](https://github.com/askn37/askn37.github.io/wiki/Micro_API#apiprinth)を参照のこと。

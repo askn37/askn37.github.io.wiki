@@ -109,6 +109,9 @@ __警告: Arduino互換APIは提供されない。__
 ||20|        |AVR16DD20|AVR32DD20|AVR64DD20
 ||28|        |AVR16DD28|AVR32DD28|AVR64DD28
 ||32|        |AVR16DD32|AVR32DD32|__AVR64DD32__
+|AVR_DU
+||28||||*AVR64DU28*
+||32||||*AVR64DU32*
 |AVR_EA
 ||28||AVR16EA28|AVR32EA28|AVR64EA28
 ||32||AVR16EA32|AVR32EA32|__AVR64EA32__
@@ -120,7 +123,7 @@ __警告: Arduino互換APIは提供されない。__
 ||32||*AVR16EB32*|*AVR32EB32*
 
 > __太字__ は実物確認済\
-> *斜体* は今後対応予定 ~~（未定）~~
+> *斜体* は今後対応予定
 
 ### [reduceAVR]
 
@@ -132,6 +135,12 @@ __警告: Arduino互換APIは提供されない。__
 > *斜体* は現在未対応（Variant選択なし）
 
 ## 更新履歴
+
+- v0.2.10 (23/12/20)
+  - `7.3.0-avr8-gnu-toolchain-231214`に更新。
+    - AVR-LIBCの`AVR64DU28`と`AVR64DU32`の支援が追加。
+  - __Core Libraries__ に `<ReadUART.h>`を追加。
+  - __Core Modules__ の `<api/UarfUART.h>`を微修正。
 
 - v0.2.9 (23/12/11)
   - megaVAR/modernAVRについて、同梱ブートローダー全体を独自のArduino上位互換動作コードに変更。（`Optiboot`由来ソースコードを除去）
