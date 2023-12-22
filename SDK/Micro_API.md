@@ -545,6 +545,27 @@ Wire.start(OLED_ADDR).write(P(display_init), sizeof(display_init));
 
 依存性： `<variant_io.h>`
 
+### #define AVR_NVMCTRL
+
+NVMCTRL version を表明する。以下の値が定義されている。
+
+- 0 tinyAVR-0/1/2 系統と megaAVR-0 系統
+- 1 （未使用）
+- 2 AVR_DA/DB/DD 系統
+- 3 AVR_EA 系統
+- 4 AVR_DU 系統
+- 5 AVR_EB 系統
+
+### #define AVR_EVSYS
+
+EVSYS 実装世代を表明する。以下の値が定義されている。
+
+- 100 tinyAVR-0 系統
+- 101 tinyAVR-1 系統
+- 200 megaAVR-0 系統
+- 201 tinyAVR-2 系統と AVR_DA/DB/DD 系統
+- 202 AVR_DU/EA/EB 系統
+
 ### #define PIN_Pxn [number]
 
 特定の外部ピンを指す定数マクロ。
@@ -586,7 +607,7 @@ __modernAVR__ / __megaAVR__ での採番は；
 
 ### #define USART\_RS485\_INT\_gc
 
-AVR_Dx 系統に対してのみ、__megaAVR-0__ __tinyAVR-0/1/2__ 系統互換の RS485 設定フラグを定義する。
+AVR_Dx 系統以降に対してのみ、__megaAVR-0__ __tinyAVR-0/1/2__ 系統互換の RS485 設定フラグを定義する。
 
 データシートに`USART_RS485_INT_gc`相当は記載のない予約ビットだが
 実際のMCUでは正しく読み書きできて意図したとおりに機能する。
@@ -627,9 +648,17 @@ USART0_CTRLB = USART_TXEN_bm
 単線半二重同期RS485は TPI通信ホスト（XDIR+XCK付）を、
 それぞれ簡単にハードウェアUSARTで実装できる。
 
+### #define EVSYS_CHANNEL_***_gc (etc...)
+
+`EVSYS_CHANNEL0_***_gc` に対するチャネル指定なしの別名定義。
+`AVR_EVSYS == 200 || 201` に対し `AVR_EVSYS == 202` の糖衣文を与える。
+対応する機能がない場合は定義されていない。
+
+> イベントジェネレーターを使用する RTC/PITと、PORTn群は従前の記法が必要。
+
 ### typedef enum EVSYS\_CHANNEL0\_enum (etc...)
 
-__megaAVR-0__ 系統の`EVSYS`事象システムに対して __AVR_Dx__ 系統互換の糖衣文を与える。
+__megaAVR-0__ 系統の`EVSYS`事象システムに対して __AVR_Dx__ 系統（`AVR_EVSYS==200`）互換の糖衣文を与える。
 この系統は機能的には以後の系統に対する下位互換だが、
 当代に限って命名規則に後世代との一貫性が欠けるのを隠蔽できる。
 

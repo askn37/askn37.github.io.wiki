@@ -616,7 +616,7 @@ EVSYSは tinyAVR-0系統で最初に採用されたが、
 
 > 版番号は本書で便宜的に付したもので、データシート原書に記述されたものではない。\
 
-|tinyAVR-0|tinyAVR-1|megaAVR-0|tinyAVR-2 AVR_DA/DB/DD|EA/EB|
+|tinyAVR-0|tinyAVR-1|megaAVR-0|tinyAVR-2 AVR_DA/DB/DD|DU/EA/EB|
 |-|-|-|-|-|
 |v1|v1.1|v2|v2.1|v2.2|
 
@@ -625,6 +625,7 @@ EVSYSは tinyAVR-0系統で最初に採用されたが、
 - v2.1でTCBn計数器に事象計数が追加された。
 - v2とv2.1ではシンボル定義が異なるが糖衣構文（別名）を用意すれば前方互換にできる。
 - v2.2はv2.1とほぼ同じだがPORTとRTC_PITにEventGeneretorが導入された。
+- AVR_DUと AVR_EA/EBは同機能だが若干列挙体宣言名が異なる。
 
 使用可能な事象チャネル数は型番により差異がある。
 
@@ -637,7 +638,7 @@ EVSYSは tinyAVR-0系統で最初に採用されたが、
 |6|v2.1|ATtiny824/826/827/1624/1626/1627/3224/3226/3227 AVR_DDnn|
 |8|v2.1|AVR_DA28/32 AVR_DB28/32|
 |10|v2.1|AVR_DA48/64 AVR_DB48/64|
-|6|v2.2|AVR64EA28/32/48|
+|6|v2.2|AVR64EA28/32/48 AVR64DU28/32|
 
 > tinyAVR-2が、tinyAVR-0/1とは EVSYS非互換であることに注意。
 
@@ -751,7 +752,7 @@ v1でこれを緩和するには（TCA駆動サイクルのあいだ事象信号
 
 ### EVSYS v2.0/2.1
 
-v2とv2.1には追加された事象以外に機能的な差はないが、
+v2.0と v2.1には追加された事象以外に機能的な差はないが、
 megaAVR-0 とそれ以外とでレジスタ名称が異なる。
 以下では後発世代の記述を範として次のように読み替える。
 
@@ -901,14 +902,15 @@ megaAVR-0 とそれ以外とでレジスタ名称が異なる。
 TCAnCNTA と TCBnCAPT は同期・非同期事象のいずれでも緩衝なしに
 （1CPUサイクル内で）事象検出する。ただし計数の確実さは計時器駆動サイクルに依存。
 
-### EVSYS v2.2(AVR_EA)
+### EVSYS v2.2(AVR_EA/EB およびAVR_DU)
 
 ほとんどv2.1を継承しているが、事象チャネル生成部から`RTC_PIT*`と`PORT_PIN*`__が全て削除され、EventGeneretorが導入された。__
 削除された事象に代わり以下が追加され、これに伴って全てのチャネルで機能が統一され、参照番号も全て振り直されている。
 
-|置き換えられた事象||
-|-|-|
-|RTC_PITEV0|RTC_PITEV1|
+|置き換えられた事象|||
+|-|-|-|
+|RTC_PITEV0|RTC_PITEV1|\*AVR_EA/EB
+|RTC_EVGEN0|RTC_EVGEN1|\*AVR_DU
 |PORTA_EV0|PORTA_EV1|
 |PORTB_EV0|PORTB_EV1|
 |PORTC_EV0|PORTC_EV1|
@@ -920,6 +922,8 @@ TCAnCNTA と TCBnCAPT は同期・非同期事象のいずれでも緩衝なし�
 
 - 全ての事象チャネルは同等となり、機能によって番号を使い分ける必要はなくなった。
 - 各々は最大でも`EV0`と`EV1`のふたつしか指定できなくなった。旧来に比べてRTC_PIT同時使用数は半減、PORT_PINは同時使用数が1/4に制限されたことになる。
+- チャネル間の差異がなくなったことに伴い、`EVSYS_CHANNEL[n]_***_gc`は全て`EVSYS_CHANNEL_***_gc`に改名・統一された。
+- AVR_EA/EBの`RTC_PITEVn`は、AVR_DUでは`RTC_EVGENn`に改名された。
 
 ## CCL/LUT
 
