@@ -24,8 +24,8 @@ __警告: Arduino互換APIは提供されない。__
 なる早で Arduino IDE に更新を取り込みたい場合は、下記リンクを使用されたい。
   - [`https://askn37.github.io/package_multix_zinnia_index_preview.json`](https://askn37.github.io/package_multix_zinnia_index_preview.json)
 
-> `main`リポジトリがそのまま主開発ブランチで、ある程度の区切り毎に`vX.Y.Z`ブランチが記録されるスタイル。\
-> 現在活性化中なのは `v0.2.n`（AVR EA系統対応）
+> `main`リポジトリがそのまま主開発ブランチで、ある程度の区切り毎に`X.Y.Z`ブランチが記録されるスタイル。\
+> 現在活性化中なのは `0.2.n`（AVR EA系統対応）
 
 - `avrdude`と`AVR-GCC/LIBC`は複数のSDK（アーキテクチャ別）
 で共有するため更新競合状態になることがある。
@@ -134,20 +134,72 @@ __警告: Arduino互換APIは提供されない。__
 > __太字__ は実物確認済\
 > *斜体* は現在未対応（Variant選択なし）
 
+## toolchain の配布元について
+
+`package_multix_zinnia_index.json`を使用して SDK をセットアップすると、以下のツールチェインも自動的に取得・インストールされる。
+
+インストールされる版はその時点での最新版であるが、Arduino IDE ボードマネージャーでのバージョン更新は以後行われず、その時点の版で固定される。
+意識的に最新版へ更新するには、これらを使用する該当 SDK を一旦全てアンインストールしなければならない。
+
+### AVR-GCC + AVR-LIBC
+
+AVR-GCC 本体と AVR-LIBC ライブラリは、Microchip社の一次配布元から提供されたものを使用する。
+これに Microchip社提供のデバイスサポートファイル（AT Pack）の一部を統合して、二次配布元から提供される。
+配布ライセンスは GPL 2.0 である。
+
+- 一次配布元 : https://www.microchip.com/en-us/tools-resources/develop/microchip-studio/gcc-compilers/
+  - C/C++ cross compiler
+  - Assembler and linker
+  - C-libraries for developing C/C++ programs
+- 追加パッケージ配布元 : https://packs.download.microchip.com/
+  - Microchip ATautomotive Series Device Support
+  - Microchip ATmega Series Device Support
+  - Microchip ATtiny Series Device Support
+  - Microchip AVR-Dx Series Device Support
+  - Microchip AVR-Ex Series Device Support
+- 二次配布元 : https://github.com/askn37/askn37.github.io/tree/main/archives
+
+0.2.10以降
+
+- https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-231214-darwin_x86_64.tar.gz
+- https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-231214-windows_x86_64.tar.gz
+- https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-231214-linux_x86_64.tar.gz
+
+0.2.8以降
+
+- https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-231113-darwin_x86_64.tar.gz
+- https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-231113-windows_x86_64.tar.gz
+- https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-231113-linux_x86_64.tar.gz
+
+### AVRDUDE
+
+AVRDUDEは、Arduino社を一次配布元として提供される。
+一部 Arduino IDE用の独自修正がされており、GitHub で公開されている版とは一致しない。
+配布ライセンスは GPL 2.0 である。
+
+0.2.6以降
+
+- https://downloads.arduino.cc/tools/avrdude_7.2-arduino.1_Windows_32bit.tar.gz
+- https://downloads.arduino.cc/tools/avrdude_7.2-arduino.1_macOS_64bit.tar.gz
+- https://downloads.arduino.cc/tools/avrdude_7.2-arduino.1_Linux_ARM64.tar.gz
+- https://downloads.arduino.cc/tools/avrdude_7.2-arduino.1_Linux_ARMv6.tar.gz
+- https://downloads.arduino.cc/tools/avrdude_7.2-arduino.1_Linux_64bit.tar.gz
+- https://downloads.arduino.cc/tools/avrdude_7.2-arduino.1_Linux_32bit.tar.gz
+
 ## 更新履歴
 
-- v0.2.10 (23/12/20)
+- 0.2.10 (23/12/20)
   - `7.3.0-avr8-gnu-toolchain-231214`に更新。
     - __AVR64DU28/32__ に暫定対応。
   - __Core Modules__ の `<api/UarfUART.h>`を微修正。`AVR_EVSYS=201`修正。
   - __Core Libraries__ に `<ReadUART.h>`を追加。`AVR_EVSYS=201`修正。
 
-- v0.2.9 (23/12/11)
+- 0.2.9 (23/12/11)
   - megaVAR/modernAVRについて、同梱ブートローダー全体を独自のArduino上位互換動作コードに変更。（`Optiboot`由来ソースコードを除去）
   - 同、CRCSCAN機能用CRC16/32検査値付与。
   - `<api/btools.h>`に`crc16_ccitt_false`関数を追加。
 
-- v0.2.8 (23/11/24)
+- 0.2.8 (23/11/24)
   - `7.3.0-avr8-gnu-toolchain-231113`に更新。
   - UPDI4AVR Firmware を`UPDI4AVR_FW634B`に変更。
     - `AVRDUDE 7.3`仕様に準拠。
@@ -155,7 +207,7 @@ __警告: Arduino互換APIは提供されない。__
   - UPDI4AVR Software を`UPDI4AVR_FW606A`に変更。
     - `FW634B`からのバックポートにより、HV制御以外の機能性は概ね互換。
 
-- v0.2.7 (23/10/18)
+- 0.2.7 (23/10/18)
   - __AVR16EBxx__ に実験的対応
     - bootloader の正常動作は未確認
   - `dryrun`を書込器選択に追加。
@@ -163,39 +215,39 @@ __警告: Arduino互換APIは提供されない。__
     - `arduino`/`UPDI4VAR`/`TPI4AVR`/`dryrun`を書込器に指定した場合のみ、ローカルの特別な設定ファイルを参照する。それ以外は規定の（tools/avrdude/etc内の）`avrdude.conf`を参照する。
     - この変更により、AVR_EA系統のようにまだ他の書込器で未対応／未検証のパーツ設定が分離された。
 
-- v0.2.6 (23/10/16)
+- 0.2.6 (23/10/16)
   - `7.2-arduino.1`に更新。
   - `7.3.0-avr8-gnu-toolchain-231004`に更新。
     - `Atmel.ATautomotive_DFP.2.0.214.atpack (2022-03-03)`追加。`ATtiny416auto`対応。
     - `Atmel.AVR-Ex_DFP.2.7.184 (2023-10-02)`対応。
 
-- v0.2.5 (23/10/09)
+- 0.2.5 (23/10/09)
   - AVR_EB系統の対応準備
   - `avrdude.conf.updi` 記述を avrdude 7.1 準拠に改正
 
-- v0.2.4 (23/09/09)
+- 0.2.4 (23/09/09)
   - `7.3.0-avr8-gnu-toolchain-230831`に更新。
     - `Atmel.ATmega_DFP.2.1.506 (2023-08-14)`対応。
     - `Atmel.AVR-Ex_DFP.2.6.181 (2023-08-24)`対応。
   - `programmers.txt`を改正。
     - `SerialUPDI`の`-xrtsdtr=High`オプションを有効化。
 
-- v0.2.3 (23/07/09)
+- 0.2.3 (23/07/09)
   - `7.3.0-avr8-gnu-toolchain-230628`に更新。
     - `Atmel.AVR-Ex_DFP.2.5.176 (2023-06-26)`対応。
     - `<avr/eeprom.h>`が`AVR_EA`でも正常動作するよう改善。
   - __AVR16EBxx__ 対応ヘッダが追加されたが、バリアントはまだサポートされていない。
 
-- v0.2.2 (23/05/23)
+- 0.2.2 (23/05/23)
   - `7.1-arduino.1`に更新。
 
-- v0.2.1 (23/05/08)
+- 0.2.1 (23/05/08)
   - `7.3.0-avr8-gnu-toolchain-230418`に更新。
     - `Atmel.AVR-Ex_DFP.2.4.168 (2023-04-18)`対応。
     - __注意__ : この版では未だ`<avr/eeprom.h>`が`AVR_EA`では正常動作しない。
   - __AVR16EAxx__、__AVR32EAxx__ をバリアント選択に追加。
 
-- v0.2.0 (23/04/08)
+- 0.2.0 (23/04/08)
   - `modernAVR`で`AVR_EA`対応。
     - 現時点の`AVR-LIBC`でビルド可能な __AVR64EA28/32/48__ をバリアント選択に追加。
     - __AVR64EA32__ を動作検証済表に追加。
@@ -203,14 +255,14 @@ __警告: Arduino互換APIは提供されない。__
     - `<api/FlashNVM.h>`に`AVR_EA`対応を追加。
     - __注意__ : 現時点の`AVR-LIBC`では`<avr/eeprom.h>`が`AVR_EA`で正常動作しない。
 
-- v0.1.4 (23/04/01)
+- 0.1.4 (23/04/01)
   - `7.3.0-avr8-gnu-toolchain-230322`に更新。
     - `Atmel.AVR-Ex_DFP.2.3.163 (2023-03-22)`対応。
   - `avrdude.conf.updi`を改正。
     - `UPDI4AVR`の既定速度を`9216000`bpsに変更。（多くのUSB-USART変換で扱える最大の安全速度）
     - `AVR_DA/DB_DD`の`EEPROM page-size`を16に訂正。
 
-- v0.1.3 (23/03/15)
+- 0.1.3 (23/03/15)
   - `avrdude.conf.updi`を改正。
     - `modernAVR`/`megaAVR`を共通化。
     - 書込器使用時の`EEPROM`書込異常対応。（`page-size`を8に統一）
@@ -218,7 +270,7 @@ __警告: Arduino互換APIは提供されない。__
   - `programmers.txt`を改正。
     - `SerialUPDI`の非公式な選択肢を削除。
 
-- v0.1.2 (23/02/25)
+- 0.1.2 (23/02/25)
   - `TaskChanger`の暗黙的`yield`グローバルフック書換を廃止。
   - `nop`と`wdt_reset`マクロを追加。
   - 動作確認済品種に`ATtiny1626`を追加。
