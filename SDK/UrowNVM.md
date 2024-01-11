@@ -46,7 +46,7 @@ __USERROW__ 領域を消去する。NVM操作に成功すれば真を返す。
 
 __USERROW__ 領域を _data_addr が示すデータメモリに複写する。先頭からのバイト数は _save_size で与える。省略時は USER_SIGNATURES_SIZE 定数の値に従う。NVM操作に成功すれば真を返す。
 
-読み込み開始位置は __BOOTROW__ 領域先頭（USER_SIGNATURES_START）に固定である。
+読み込み開始位置は __USERROW__ 領域先頭（USER_SIGNATURES_START）に固定である。
 
 単に USERROW 領域を読むだけなら、通常のデータ空間メモリ配列と同様に `USERROW[n]` が利用できる。
 この関数は`userrow_save`を使う事前準備としての、構造体に複写したりするショートカットを提供する。

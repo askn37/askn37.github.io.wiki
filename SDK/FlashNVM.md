@@ -356,7 +356,8 @@ ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
 }
 ```
 
-> [!NOTICE] `bootrow_clear / bootrow_save` は正常終了しても `NVMCTRL_STATUS` は `0x20` を返却する。（WRITEPROTECT 領域への書き込み検出）
+> [!NOTE]
+> `bootrow_clear / bootrow_save` は正常終了しても `NVMCTRL_STATUS` は `0x20` を返却する。（WRITEPROTECT 領域への書き込み検出）
 
 ### bool FlashNVM::bootrow_verify (const void* \_data_addr, size_t \_save_size = BOOTROW_SIZE)
 
