@@ -171,16 +171,15 @@ NVM領域消去と書換には十分な電力供給が必要で、不足する�
 > 操作中少なくとも 2.85V 以上は維持されるべきだ。サーボモーターや無線デバイスを操作している最中にこれらを実行するのは危険である。\
 > 一部の製品は低電圧下での NVM消去と書き換え結果が保証されていない。eratta情報を確認すること。
 
-## \<FlashNVM.h\>
+## \<api/memspace.h\>
 
 - [place of folder](https://github.com/askn37/MacroMicroAPI_lib/tree/main/src)
 
-依存性：`<avr/io.h>` `<avr/pgmspace.h>` `<api/memspace.h>`
+依存性：`<avr/io.h>` `<avr/pgmspace.h>`
 
 ### #define NVMEM
 
 セクション`".nvmem"`に指定要素を配置する属性。
-`<api/memspace.h>`で定義される。
 
 これを指定した要素は、初期値を与えても無視される。
 ゼロ初期化もされない。
@@ -197,7 +196,6 @@ const char nvm_store[PROGMEM_PAGE_SIZE] PGM_ALIGN NVMEM;
 ### #define ROMEM
 
 セクション`".progmem.nvm"`に指定要素を配置する属性。
-`<api/memspace.h>`で定義される。
 
 これを指定した要素は、初期値を与えることが出来る。
 しなければゼロ初期化される。
@@ -212,10 +210,63 @@ const char nvm_store[] PGM_ALIGN ROMEM = "Hello World!";
 > `PROGMEM`属性との違いは配置される領域が異なるだけで、その他の機能は同じである。
 > なのでこの領域宣言は（64KiB境界を超えていなければ）`<String.h>`の`P()`マクロでポインタ参照ができるから`print`コマンドでも直接扱える。
 
+### #define NIMEM
+
+セクション`".noinit"`に指定要素を配置する属性。
+
+これを指定したデータ要素は、初期値を与えても無視される。
+初期化されることはなく、単に SRAM領域が予約されるだけである。
+必然的に`const`修飾子を付すべきではない。
+
+```c
+char random_seed[128] NIMEM;  /* 1024 bit seed */
+```
+
+> この属性の使い方は [SRAMによる疑似不揮発メモリ実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/EEPROM%20and%20NVM/SRAM_persistent) に詳しい。
+
+### #define CODEMEM
+
+セクション`".text"`に指定要素を配置する属性。
+一般的な実行可能コード（関数他）の規定属性。
+
+これを指定した要素はコード領域に配置され、読み出し可能、実行可能、書き込み不可の属性が付与される。
+
+### #define DATAMEM
+
+セクション`".data"`に指定要素を配置する属性。
+一般的な初期化済みデータ要素の規定属性。
+
+これを指定した要素は SRAM領域に配置され、読み出し可能、書き込み可能、実行不可の属性が付与される。
+
+### #define PRODSIG
+
+セクション`".signature"`に指定要素を配置する属性。
+
+これを指定した要素はどこにも配置されず、読み出し可能、書き込み不可、実行不可の属性が付与される。
+`PRODSIG`領域に配置されたデータ構造のテンプレートを定義する際に利用できる。
+
+### #define USERSIG
+
+セクション`".user_signatures"`に指定要素を配置する属性。
+
+これを指定した要素は通常はどこにも配置されず、読み出し可能、書き込み可能、実行不可の属性が付与される。
+`USERROW`領域に配置されたデータ構造のテンプレートを定義する際に利用できる。
+
+> 定義した初期値は ELFファイルには書き出されるので、*avr-objdump* コマンドで書き出せば、USERROW 領域に書き込めるファイルとして使用できる。
+
+### #define BOOTSIG
+
+セクション`".boot_signatures"`に指定要素を配置する属性。
+
+これを指定した要素は通常はどこにも配置されず、読み出し可能、書き込み可能、実行不可の属性が付与される。
+`BOOTROW`領域に配置されたデータ構造のテンプレートを定義する際に利用できる。
+
+> 定義した初期値は ELFファイルには書き出されるので、*avr-objdump* コマンドでエクスポートすれば、BOOTROW 領域に書き込めるファイルとして使用できる。\
+> BOOTROW 領域は、2024/01時点では AVR_DU、AVR_EB 系統にのみ搭載されている。他の系統では使用できない。AVR_DUの場合、BOOTROW 領域は USBデスクリプターテーブルを（コード／データ空間を圧迫せずに）保存しておくのに活用できる。
+
 ### #define PGM_ALIGN
 
 指定要素を`PROGMEM_PAGE_SIZE`境界に配置する属性。
-`<api/memspace.h>`で定義される。
 
 これを付加した要素は、ページ内で完結する。
 つまり`PROGMEM_PAGE_SIZE`に満たない大きさの要素は
@@ -234,7 +285,6 @@ const char nvm_store1[4] PGM_ALIGN NVMEM;
 
 後続要素を指定セクション`"sect"`の`PROGMEM_PAGE_SIZE`境界に配置する属性。
 セクション名は `".text"` `".progmem"` `".nvmem"` が有効。
-`<api/memspace.h>`で定義される。
 
 `PGM_ALIGN`属性と違って効果を発揮するのは直後の同じセクションに属する要素だけである。
 
@@ -245,12 +295,18 @@ const char nvm_store0[4] NVMEM;
 const char nvm_store1[4] NVMEM;
 ```
 
-ただしこれは複数の要素が一度に書き換えねばならないのと同義なので
+ただしこれは複数の要素を一度に書き換えねばならないのと同義なので
 メモリ管理を完全に自前で行うのでなければ使用することはないだろう。
 普通は構造体（セクター）を定義して、ページ単位で領域割り付けと書き換えを行うべきだ。
 
 - `PGM_ALIGN`または`PAGE_ALIGN`を伴わない領域に消去/書込を行うと
 同一ページ内に属していた他の情報は破壊されうる。
+
+## \<FlashNVM.h\>
+
+- [place of folder](https://github.com/askn37/MacroMicroAPI_lib/tree/main/src)
+
+依存性：`<avr/io.h>` `<avr/pgmspace.h>` `<api/memspace.h>`
 
 ### bool FlashNVM::spm_support_check (void)
 
