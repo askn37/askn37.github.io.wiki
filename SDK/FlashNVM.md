@@ -21,6 +21,7 @@
 破壊したり消したりも容易に出来ることに注意されたい。
 
 - この支援ツールの機能は *namespace* `FlashNVM`に属するメンバー関数として提供される。
+- AVR_DU と AVR_EB にある __BOOTROW__ 領域の書き換えも、このツールで対応する。
 
 ## 用例
 
@@ -65,16 +66,35 @@ if ( FlashNVM::page_update_PF( pgm_get_far_address(nvm_store), &nvm_buffer, size
 
 ## 概念
 
-## SPMスニペット
+### SPMスニペット
 
-ブートローダー冒頭の以下の PGMEMアドレス（先頭の2バイトを飛ばした位置）に、この機能が有効なら以下の固定値が書かれている。
+以下の PROGMEMアドレスに、以下の固定値が書かれている。
+
+> 対応 Bootloader FWV=3.71、HWV=48,50,51,52,53
 
 |Series|Address|マジックナンバー : uint32_t (LE)|
 |-|-|-|
-|megaAVR-0 tinyAVR-0/1/2|MAPPED_PROGMEM_START + 2 Byte|0x95089201|
-|AVR_DA/DB/DD/EA/EB|PROGMEM_START + 2 Byte|0x950895F8|
+|megaAVR-0 tinyAVR-0/1/2 (HWV=48)|MAPPED_PROGMEM_START + 2 Byte|0x95089361|
+|AVR_DA/DB/DD/DU/EA/EB|PROGMEM_START + 2 Byte|0x95089361|
 
-これらは BOOT領域保護特権で CODE領域 / APPEND領域の FLASH消去/書換を行うのに使うことが出来る。
+> `MAPPED_PROGMEM_START`は通常のデータ空間、`PROGMEM_START`は PROGMEM 空間にある。
+
+使用可能なスニペットは2種あるいは4種存在する。
+これらは実行コード権限のプログラムカウンタ（PC）検査を回避するために、ここに配置されている。
+
+|Offset|HWV=48|HWV=50以上|OP-Code|
+|-|-|-|-|
+|$02|nvm_stz|nvm_stz|ST Z+, R22
+|$06|nvm_cmd|nvm_ldz|LD R24, Z+
+|$0A|-      |nvm_spm|SPM Z+
+|$0E|-      |nvm_cmd|(function)
+
+これらは BOOT領域保護特権で CODE領域 / APPEND領域（そして一部品種の BOOTCODE領域）の FLASH消去/書換を行うのに使うことが出来る。
+
+- HWV=48は 16bitアドレス品種用のため`SPM+`が存在せず、`LPM/LD`の使い分けもない。
+- `LDZ/STZ`は BOOTROW 非採用デバイスでは不要だが、コード互換性のために存在する。
+- C/C++言語からスニペットを呼ぶにはラッパーアセンブリが必要。
+- `MCUdude`や`DxCore`での同種の機能とは仕様が異なり、相互に互換性はない。
 
 ### ページ粒度
 
@@ -120,7 +140,7 @@ if ( FlashNVM::page_update_PF( pgm_get_far_address(nvm_store), &nvm_buffer, size
 
 フラッシュメモリ領域を確実に書き換えるにはその前に、そのページ内容を消去しなくてはならない。
 これはページ全体を`0xFF`で埋め尽くすことに等しい。
-そしてフラッシュメモリ領域の書込とは、新たな値と現在そこにある値との論理和をとって、それを書き残すことである。
+そしてフラッシュメモリ領域の書込とは、新たな値と現在そこにある値との論理積をとって、それを書き残すことである。
 
 例えば：旧値`0xFF` AND 新値`0x5A` → 結果`0x5A`
 
@@ -145,11 +165,11 @@ if ( FlashNVM::page_update_PF( pgm_get_far_address(nvm_store), &nvm_buffer, size
 
 ### 動作電圧
 
-フラッシュ領域消去と書換には十分な電力供給が必要で、不足すると不正な結果になりうる。
+NVM領域消去と書換には十分な電力供給が必要で、不足すると不正な結果になりうる。
 書換後には`<avr/pgmspace.h>`に含まれる`strncmp_P`または`strncmp_PF`で比較確認するのが好ましい。
 
-> 操作中少なくとも 2.85V 以上は維持されるべきだ。\
-> サーボモーターや無線デバイスを操作している最中にこれらを実行するのは危険である。
+> 操作中少なくとも 2.85V 以上は維持されるべきだ。サーボモーターや無線デバイスを操作している最中にこれらを実行するのは危険である。\
+> 一部の製品は低電圧下での NVM消去と書き換え結果が保証されていない。eratta情報を確認すること。
 
 ## \<FlashNVM.h\>
 
@@ -296,3 +316,58 @@ FlashNVM::page_update_PF( pgm_get_far_address(nvm_store), &nvm_buffer, sizeof(nv
 ```
 
 > フラッシュ総量が 64KiB以下の環境で使っても問題はない。
+
+### bool FlashNVM::bootrow_clear (void)
+
+__BOOTROW__ 領域を消去する。NVM操作に成功すれば真を返す。
+
+- この関数は __AVR_DU__ または __AVR_EB__ 系統専用であり、他の品種では定義されていない。
+- BOOTROW 領域は全体で1ページのフラッシュメモリ領域である。データ保存専用で、コード実行はできない。
+
+### void FlashNVM::bootrow_load (void* \_data_addr, size_t \_save_size = BOOTROW_SIZE)
+
+__BOOTROW__ 領域を _data_addr が示すデータメモリに複写する。先頭からのバイト数は _save_size で与える。省略時は BOOTROW_SIZE 定数の値に従う。NVM操作に成功すれば真を返す。
+
+読み込み開始位置は __BOOTROW__ 領域先頭に固定である。
+
+この関数は`bootrow_save`を使う事前準備としての、構造体に複写したりするショートカットを提供する。
+
+- この関数は __AVR_DU__ または __AVR_EB__ 系統専用であり、他の品種では定義されていない。
+
+### bool FlashNVM::bootrow_save (const void* \_data_addr, size_t \_save_size = BOOTROW_SIZE)
+
+__BOOTROW__ 領域へ _data_addr が示すデータメモリ内容で書き換える。先頭からのバイト数は _save_size で与える。省略時は BOOTROW_SIZE 定数の値に従う。NVM操作に成功すれば真を返す。
+
+書き込み開始位置は __BOOTROW__ 領域先頭に固定である。
+この関数は`page_update_P*`関数同様に現在値との論理積を結果として残す。つまり事前に`bootrow_clear`関数で BOOTROW 領域全体を消去しておく前提だが、現在値を変更したくないバイト値には `0xFF` を書くことで追記操作が可能である。
+
+- この関数は __AVR_DU__ または __AVR_EB__ 系統専用であり、他の品種では定義されていない。
+
+```c
+uint8_t buf[BOOTROW_SIZE];
+FlashNVM::bootrow_load(&buf);
+Serial.printHex((const void *)&buf, sizeof(buf), ' ', 16).ln().ln();
+
+ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
+  if ( FlashNVM::bootrow_clear()
+    && FlashNVM::bootrow_save(&buf, sizeof(buf))
+  )    Serial.println(F("[success]"));
+  else Serial.print(F("*failed* 0x")).println(NVMCTRL_STATUS, ZHEX, 2);
+}
+```
+
+> [!NOTICE] `bootrow_clear / bootrow_save` は正常終了しても `NVMCTRL_STATUS` は `0x20` を返却する。（WRITEPROTECT 領域への書き込み検出）
+
+### bool FlashNVM::bootrow_verify (const void* \_data_addr, size_t \_save_size = BOOTROW_SIZE)
+
+__BOOTROW__ 領域と _data_addr が示すデータメモリ内容で比較一致を試みる。先頭からのバイト数は _save_size で与える。省略時は BOOTROW_SIZE 定数の値に従う。一致すれば真を返す。
+
+検査開始位置は __BOOTROW__ 領域先頭に固定である。
+
+- この関数は __AVR_DU__ または __AVR_EB__ 系統専用であり、他の品種では定義されていない。
+
+```c
+/* 比較ベリファイ */
+if (FlashNVM::bootrow_verify(&nvm_buffer, sizeof(nvm_buffer)))
+{ /* success */ }
+```

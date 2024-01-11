@@ -90,7 +90,7 @@ __警告: Arduino互換APIは提供されない。__
 
 > __太字__ は実物確認済
 
-### [modernAVR] AVR DA/DB/DD/EA
+### [modernAVR] AVR DA/DB/DD/DU/EA/EB
 
 |系統|pin|8KiB|16KiB|32KiB|64KiB|128KiB
 |-|-|-|-|-|-|-|
@@ -117,10 +117,10 @@ __警告: Arduino互換APIは提供されない。__
 ||32||AVR16EA32|AVR32EA32|__AVR64EA32__
 ||48||AVR16EA48|AVR32EA48|AVR64EA48
 |AVR_EB
-||14||*AVR16EB14*|*AVR32EB14*
-||20||*AVR16EB20*|*AVR32EB20*
-||28||*AVR16EB28*|*AVR32EB28*
-||32||*AVR16EB32*|*AVR32EB32*
+||14||AVR16EB14|*AVR32EB14*
+||20||AVR16EB20|*AVR32EB20*
+||28||AVR16EB28|*AVR32EB28*
+||32||__AVR16EB32__|*AVR32EB32*
 
 > __太字__ は実物確認済\
 > *斜体* は今後対応予定
@@ -188,11 +188,16 @@ AVRDUDEは、Arduino社を一次配布元として提供される。
 
 ## 更新履歴
 
-- 0.2.10 (23/12/20)
+- 0.2.10 (23/01/11)
   - `7.3.0-avr8-gnu-toolchain-231214`に更新。
     - __AVR64DU28/32__ に暫定対応。
+    - __AVR_EB__ の一部に対応。AVR16EB32 を動作確認済表に追加。
   - __Core Modules__ の `<api/UarfUART.h>`を微修正。`AVR_EVSYS=201`修正。
-  - __Core Libraries__ に `<ReadUART.h>`を追加。`AVR_EVSYS=201`修正。
+  - __Core Libraries__ の修正／追加と応用記述の追加。
+    - `<ReadUART.h>`
+    - `<UrowNVM.h>`
+    - `<FlashNVM.h>`（BOOTROW 対応を追加）
+  - Bootloader を FWV=3.71 に更新。
 
 - 0.2.9 (23/12/11)
   - megaVAR/modernAVRについて、同梱ブートローダー全体を独自のArduino上位互換動作コードに変更。（`Optiboot`由来ソースコードを除去）

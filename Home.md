@@ -26,7 +26,7 @@ __警告: Arduino互換APIは提供されない。__
   - [HarfUART](https://github.com/askn37/askn37.github.io/wiki/HarfUART) -- 割込を使わない半二重非同期UARTクラス
   - [TWIM](https://github.com/askn37/askn37.github.io/wiki/TWIM) -- 割込を使わない二線式I2C主装置クラス
 - __[Core Libraries](https://github.com/askn37/MacroMicroAPI_lib) リファレンス__ -- マイクロコントローラーデバイス応用開発支援
-  - [FlashNVM](https://github.com/askn37/askn37.github.io/wiki/FlashNVM) -- フラッシュメモリ自己書換支援ツール
+  - [FlashNVM](https://github.com/askn37/askn37.github.io/wiki/FlashNVM) -- フラッシュメモリ自己書換および BOOTROW領域読み書き支援ツール
   - [FontSets](https://github.com/askn37/askn37.github.io/wiki/FontSets) -- OLED/LCD用英数フォント
   - [GPS_RMC](https://github.com/askn37/askn37.github.io/wiki/GPS_RMC) -- 簡易的GPS位置/時刻情報取得支援クラス
   - [OLED_SSD1306](https://github.com/askn37/askn37.github.io/wiki/OLED_SSD1306) -- OLEDパネル(I2C)制御用疑似コンソールクラス
@@ -34,6 +34,7 @@ __警告: Arduino互換APIは提供されない。__
   - [SoftwareUART](https://github.com/askn37/askn37.github.io/wiki/SoftwareUART) -- 割込を使わない半二重非同期UARTクラス（ソフトウェア動作）
   - [TaskChanger](https://github.com/askn37/askn37.github.io/wiki/TaskChanger) -- 協調的マルチタスク支援ツール
   - [TimeoutTimer](https://github.com/askn37/askn37.github.io/wiki/TimeoutTimer) -- タイムアウトタイマー支援ツール
+  - [UrowNVM](https://github.com/askn37/askn37.github.io/wiki/UrowNVM) -- USERROW領域書き換え支援ツール
   - [XRTC_PCF85063A](https://github.com/askn37/askn37.github.io/wiki/XRTC_PCF85063A) -- I2CカレンダーICクラス
   - [bcddatetime](https://github.com/askn37/askn37.github.io/wiki/bcddatetime) -- BCD時間表現とMJD通日可換支援
 - __[Core Libraries](https://github.com/askn37/MacroMicroAPI_lib) サンプルスケッチ__
@@ -53,6 +54,8 @@ __警告: Arduino互換APIは提供されない。__
     - [フラッシュメモリ領域を読み書きする実演その1](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/EEPROM%20and%20NVM/FlashNVM_sample)
     - [フラッシュメモリ領域を読み書きする実演その2](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/EEPROM%20and%20NVM/FlashNVM_fillspace)
     - [自分自身を消去してブートローダーだけを残す実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/EEPROM%20and%20NVM/SelfErase)
+    - [USERROW領域を読み書きする実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/EEPROM%20and%20NVM/USERROW_sample)
+    - [BOOTROW領域を読み書きする実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/EEPROM%20and%20NVM/BOOTROW_sample)
   - 様々な計時器/計数器応用記述
     - [コード実行時間を計測するベンチマーク実演（TCB2組32bit計数器使用）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/Benchmark)
     - [フォトICで照度を計測表示するシリアルプロッタ実演（S9705用）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/PHIC_S9705)
