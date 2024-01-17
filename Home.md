@@ -47,6 +47,7 @@ __警告: Arduino互換APIは提供されない。__
     - [PFM信号を生成して"Blink"実演（ホタル明滅：CPU不使用）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_06_PFM)
     - [PITでPFM信号生成して"Blink"実演（ホタル明滅）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_07_PIT_PFM)
     - [RTC計時機で"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_08_delay_SLOW)
+    - [TaskChangerで"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_09_TaskChanger)
     - [CPUを512Hzの超低速駆動で"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_10_ULP)
   - 不揮発メモリ制御応用記述
     - [SRAMによる疑似不揮発メモリ実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/EEPROM%20and%20NVM/SRAM_persistent)
