@@ -74,7 +74,7 @@ __警告: Arduino互換APIは提供されない。__
 |tinyAVR-2
 ||14|         |ATtiny424|__ATtiny824__|ATtiny1624|ATtiny3224
 ||20|         |ATtiny426|ATtiny826|__ATtiny1626__|ATtiny3226
-||24|         |ATtiny427|ATtiny827|ATtiny1627|ATtiny3227
+||24|         |ATtiny427|ATtiny827|__ATtiny1627__|ATtiny3227
 
 > __太字__ は実物確認済
 
@@ -115,7 +115,7 @@ __警告: Arduino互換APIは提供されない。__
 |AVR_EA
 ||28||AVR16EA28|AVR32EA28|AVR64EA28
 ||32||AVR16EA32|AVR32EA32|__AVR64EA32__
-||48||AVR16EA48|AVR32EA48|AVR64EA48
+||48||AVR16EA48|AVR32EA48|__AVR64EA48__
 |AVR_EB
 ||14||AVR16EB14|*AVR32EB14*
 ||20||AVR16EB20|*AVR32EB20*
@@ -188,10 +188,11 @@ AVRDUDEは、Arduino社を一次配布元として提供される。
 
 ## 更新履歴
 
-- 0.2.10 (23/01/11)
+- 0.2.10 (23/01/16)
   - `7.3.0-avr8-gnu-toolchain-231214`に更新。
     - __AVR64DU28/32__ に暫定対応。
     - __AVR_EB__ の一部に対応。AVR16EB32 を動作確認済表に追加。
+    - 動作確認済に __AVR64EA32__、 __AVR64EA48__、 __AVR17EB32__、__ATtiny1627__ を追加。
   - __Core Modules__ の `<api/UarfUART.h>`を微修正。`AVR_EVSYS=201`修正。
   - __Core Libraries__ の修正／追加と応用記述の追加。
     - `<ReadUART.h>`
