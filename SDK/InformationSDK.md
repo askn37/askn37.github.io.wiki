@@ -69,12 +69,15 @@ __警告: Arduino互換APIは提供されない。__
 |tinyAVR-1
 ||8 |ATtiny212|__ATtiny412__
 ||14|ATtiny214|ATtiny414|__ATtiny814__|__ATtiny1614__
-||20|         |ATtiny416|ATtiny816|__ATtiny1616__|__ATtiny3216__
+||20|         |__ATtiny416__|ATtiny816|__ATtiny1616__|__ATtiny3216__
 ||24|         |ATtiny417|ATtiny817|ATtiny1617|ATtiny3217
 |tinyAVR-2
 ||14|         |ATtiny424|__ATtiny824__|ATtiny1624|ATtiny3224
 ||20|         |ATtiny426|ATtiny826|__ATtiny1626__|ATtiny3226
 ||24|         |ATtiny427|ATtiny827|__ATtiny1627__|ATtiny3227
+
+- __Xplained mini ATtiny416__ : w/o bootloader
+- __Curiosity Nano ATtiny1627__ : w/o bootloader
 
 > __太字__ は実物確認済
 
@@ -87,6 +90,9 @@ __警告: Arduino互換APIは提供されない。__
 ||32|ATmega808|ATmega1608|ATmega3208|__ATmega4808__
 ||40|         |          |          |__ATmega4809__
 ||48|ATmega809|ATmega1609|ATmega3209|__ATmega4809__
+
+- __Arduino UNO WiFi Rev.2__ : w/o bootloader
+- __Arduino Nano Every__ : w/o bootloader
 
 > __太字__ は実物確認済
 
@@ -121,6 +127,9 @@ __警告: Arduino互換APIは提供されない。__
 ||20||AVR16EB20|*AVR32EB20*
 ||28||AVR16EB28|*AVR32EB28*
 ||32||__AVR16EB32__|*AVR32EB32*
+
+- __Curiosity Nano AVR128DB48__ : w/o bootloader
+- __Curiosity Nano AVR64EA48__ : w/o bootloader
 
 > __太字__ は実物確認済\
 > *斜体* は今後対応予定
@@ -192,7 +201,7 @@ AVRDUDEは、Arduino社を一次配布元として提供される。
   - `7.3.0-avr8-gnu-toolchain-231214`に更新。
     - __AVR64DU28/32__ に暫定対応。
     - __AVR_EB__ の一部に対応。AVR16EB32 を動作確認済表に追加。
-    - 動作確認済に __AVR64EA32__、 __AVR64EA48__、 __AVR17EB32__、__ATtiny1627__ を追加。
+    - 動作確認済に __AVR64EA32__、 __AVR64EA48__、 __AVR17EB32__、__ATtiny1627__, __ATtiny416__ を追加。
   - __Core Modules__ の `<api/UarfUART.h>`を微修正。`AVR_EVSYS=201`修正。
   - __Core Libraries__ の修正／追加と応用記述の追加。
     - `<ReadUART.h>`
