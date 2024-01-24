@@ -25,7 +25,7 @@ __警告: Arduino互換APIは提供されない。__
   - [`https://askn37.github.io/package_multix_zinnia_index_preview.json`](https://askn37.github.io/package_multix_zinnia_index_preview.json)
 
 > `main`リポジトリがそのまま主開発ブランチで、ある程度の区切り毎に`X.Y.Z`ブランチが記録されるスタイル。\
-> 現在活性化中なのは `0.2.n`（AVR EA系統対応）
+> 現在活性化中なのは `0.2.n`（AVR EA/EB系統対応、DU系統暫定対応）
 
 - `avrdude`と`AVR-GCC/LIBC`は複数のSDK（アーキテクチャ別）
 で共有するため更新競合状態になることがある。
@@ -148,7 +148,7 @@ __警告: Arduino互換APIは提供されない。__
 `package_multix_zinnia_index.json`を使用して SDK をセットアップすると、以下のツールチェインも自動的に取得・インストールされる。
 
 インストールされる版はその時点での最新版であるが、Arduino IDE ボードマネージャーでのバージョン更新は以後行われず、その時点の版で固定される。
-意識的に最新版へ更新するには、これらを使用する該当 SDK を一旦全てアンインストールしなければならない。
+意識的に最新版へ更新するには、これらを使用する該当 SDK を一旦全てアンインストール／全て更新しなければならない。
 
 ### AVR-GCC + AVR-LIBC
 
@@ -166,6 +166,7 @@ AVR-GCC 本体と AVR-LIBC ライブラリは、Microchip社の一次配布元�
   - Microchip ATtiny Series Device Support
   - Microchip AVR-Dx Series Device Support
   - Microchip AVR-Ex Series Device Support
+  - *（xmegaサポート更新は統合されていない）*
 - 二次配布元 : https://github.com/askn37/askn37.github.io/tree/main/archives
 
 0.2.10以降
