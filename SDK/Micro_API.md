@@ -43,6 +43,15 @@ int main (void) {
 __協調的マルチタスク__ の実装については
 [[TaskChangerサンプル]](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/TaskChanger)が詳しい。
 
+## \<new.h\>
+
+- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main)
+
+依存性： `<stdlib.h>`
+
+C++クラス記述用の`new`と`delete`を使用可能にする。
+`malloc`と`free`で実装されているため、使用すると出力バイナリ量は約800〜1100byte増加する。
+
 ## \<api/btools.h\>
 
 - [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
