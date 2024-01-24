@@ -4,6 +4,8 @@ USERROW領域書き換え支援ツール。
 
 - この支援ツールの機能は *namespace* `UrowNVM`に属するメンバー関数として提供される。
 
+> BOOTROW 領域は `<FlashNVM.h>` で[支援](https://github.com/askn37/askn37.github.io/wiki/FlashNVM)される。
+
 ## 用例
 
 ```c

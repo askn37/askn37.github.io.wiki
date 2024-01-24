@@ -23,6 +23,8 @@
 - この支援ツールの機能は *namespace* `FlashNVM`に属するメンバー関数として提供される。
 - AVR_DU と AVR_EB にある __BOOTROW__ 領域の書き換えも、このツールで対応する。
 
+> USERROW 領域は `<UrowNVM.h>` で[支援](https://github.com/askn37/askn37.github.io/wiki/UrowNVM)される。
+
 ## 用例
 
 ```c

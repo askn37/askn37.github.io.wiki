@@ -121,7 +121,7 @@ TIMEOUT_BLOCK(1000) {
 
 > 取得時間は目安であって運用時の CPU動作クロックや周辺環境（気温等）によっても変動する。
 
-### uin32_t TimeoutTimer::ticks_left (void)
+### uint32_t TimeoutTimer::ticks_left (void)
 
 計時器の継続計数を取得する。
 単位は 計時器精度（約976us）で 32bit幅の有効範囲を持つ。
