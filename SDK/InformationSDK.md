@@ -196,6 +196,15 @@ AVRDUDEは、Arduino社を一次配布元として提供される。
 - https://downloads.arduino.cc/tools/avrdude_7.2-arduino.1_Linux_64bit.tar.gz
 - https://downloads.arduino.cc/tools/avrdude_7.2-arduino.1_Linux_32bit.tar.gz
 
+## 関連プロジェクト
+
+これらはこの SDKから派生、あるいは一部を構成している。
+
+- [Bootloaders for modernAVR (AVR-Dx/Ex)](https://github.com/askn37/multix-zinnia-sdk-modernAVR/tree/main/bootloaders)
+- [Bootloaders for megaAVR / tinyAVR](https://github.com/askn37/multix-zinnia-sdk-megaAVR/tree/main/bootloaders)
+- [UPDI4AVR Firmware (FW634B)](https://github.com/askn37/multix-zinnia-updi4avr-firmware-builder/tree/main/libraries/UPDI4AVR/examples/UPDI4AVR_FW634B)
+- [JTAG2UPDI Firmware (Clone)](https://github.com/askn37/jtag2updi)
+
 ## 更新履歴
 
 - 0.2.10 (23/01/16)
