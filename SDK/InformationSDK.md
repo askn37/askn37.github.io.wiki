@@ -106,14 +106,14 @@ __警告: Arduino互換APIは提供されない。__
 ||48|        |         |AVR32DA48|AVR64DA48|AVR128DA48
 ||64|        |         |         |AVR64DA64|AVR128DA64
 |AVR_DB
-||28|        |         |AVR32DB28|AVR64DB28|AVR128DB28
+||28|        |         |AVR32DB28|AVR64DB28|__AVR128DB28__
 ||32|        |         |AVR32DB32|AVR64DB32|__AVR128DB32__
 ||48|        |         |AVR32DB48|AVR64DB48|__AVR128DB48__
 ||64|        |         |         |AVR64DB64|AVR128DB64
 |AVR_DD
 ||14|        |AVR16DD14|__AVR32DD14__|AVR64DD14
 ||20|        |AVR16DD20|AVR32DD20|AVR64DD20
-||28|        |AVR16DD28|AVR32DD28|AVR64DD28
+||28|        |AVR16DD28|AVR32DD28|__AVR64DD28__
 ||32|        |AVR16DD32|AVR32DD32|__AVR64DD32__
 |AVR_DU
 ||28||||*AVR64DU28*
@@ -208,7 +208,9 @@ AVRDUDEは、Arduino社を一次配布元として提供される。
 ## 更新履歴
 
 - 0.2.11 (24/04/13)
-  - tinyAVR-0/1 の `<peripheral.h>` 定義ミスを修正、
+  - __megaAVR__ : tinyAVR-0/1 の `<peripheral.h>` 定義ミスを修正、
+  - __modernAVR__ : `platform.txt` のタイプミス修正。
+    - 動作確認済に __AVR128DB28__、__AVR64DB28__ を追加。
 
 - 0.2.10 (23/01/16)
   - `7.3.0-avr8-gnu-toolchain-231214`に更新。
