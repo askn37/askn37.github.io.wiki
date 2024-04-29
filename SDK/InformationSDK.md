@@ -116,8 +116,10 @@ __警告: Arduino互換APIは提供されない。__
 ||28|        |AVR16DD28|AVR32DD28|__AVR64DD28__
 ||32|        |AVR16DD32|AVR32DD32|__AVR64DD32__
 |AVR_DU
-||28||||*AVR64DU28*
-||32||||*AVR64DU32*
+||14||*AVR16DU14*|*AVR32DU14*
+||20||*AVR16DU20*|*AVR32DU20*
+||28||*AVR16DU28*|*AVR32DU28*|__AVR64DU28__
+||32||*AVR16DU32*|*AVR32DU32*|AVR64DU32
 |AVR_EA
 ||28||AVR16EA28|AVR32EA28|AVR64EA28
 ||32||AVR16EA32|AVR32EA32|__AVR64EA32__
@@ -206,6 +208,10 @@ AVRDUDEは、Arduino社を一次配布元として提供される。
 - [JTAG2UPDI Firmware (Clone)](https://github.com/askn37/jtag2updi)
 
 ## 更新履歴
+
+- 0.2.12 (24/04/29)
+  - 動作確認済に __AVR64DU28__ を追加。
+  - `boot_ax/dx/ex`を 3.72 に更新。
 
 - 0.2.11 (24/04/13)
   - __megaAVR__ : tinyAVR-0/1 の `<peripheral.h>` 定義ミスを修正、
