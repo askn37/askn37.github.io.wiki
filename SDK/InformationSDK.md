@@ -171,23 +171,25 @@ AVR-GCC 本体と AVR-LIBC ライブラリは、Microchip社の一次配布元�
   - *（xmegaサポート更新は統合されていない）*
 - 二次配布元 : https://github.com/askn37/askn37.github.io/tree/main/archives
 
+0.2.13以降
+
+- https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-240510-darwin_x86_64.tar.gz
+- https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-240510-windows_x86_64.tar.gz
+- https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-240510-linux_x86_64.tar.gz
+
 0.2.10以降
 
 - https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-231214-darwin_x86_64.tar.gz
 - https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-231214-windows_x86_64.tar.gz
 - https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-231214-linux_x86_64.tar.gz
 
-0.2.8以降
-
-- https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-231113-darwin_x86_64.tar.gz
-- https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-231113-windows_x86_64.tar.gz
-- https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-231113-linux_x86_64.tar.gz
-
 ### AVRDUDE
 
-AVRDUDEは、Arduino社を一次配布元として提供される。
-一部 Arduino IDE用の独自修正がされており、GitHub で公開されている版とは一致しない。
+AVRDUDE 実行バイナリは、Arduino社を一次配布元として提供される。
+静的リンク化等の Arduino IDE用修正がされており、オリジナルとは必ずしも一致しない。
 配布ライセンスは GPL 2.0 である。
+
+リリース元 https://github.com/arduino/avrdude-packing/releases
 
 0.2.6以降
 
@@ -197,6 +199,8 @@ AVRDUDEは、Arduino社を一次配布元として提供される。
 - https://downloads.arduino.cc/tools/avrdude_7.2-arduino.1_Linux_ARMv6.tar.gz
 - https://downloads.arduino.cc/tools/avrdude_7.2-arduino.1_Linux_64bit.tar.gz
 - https://downloads.arduino.cc/tools/avrdude_7.2-arduino.1_Linux_32bit.tar.gz
+
+> 24/05/10 時点では依然として 7.3 には対応していないため、__AVR-DU/EA/EB__ 系統を SerialUPDI で扱うことはできない。
 
 ## 関連プロジェクト
 
