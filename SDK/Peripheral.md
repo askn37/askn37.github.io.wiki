@@ -222,17 +222,20 @@ SIGNATURE_0のアドレスは一般に 0x1100だが、AVR_EB系統のみは 0x10
 |$35|      |      |      |16EA48|32DB48
 |$36|      |      |      |16EA32|32DB32
 |$37|      |      |      |16EA28|32DB28
-|$38|      |      |      |      |32DD32
-|$39|      |      |      |      |32DD28
-|$3A|      |      |      |      |32DD20
-|$3B|      |      |      |      |32DD14
+|$38|      |      |      |16DU32|32DD32
+|$39|      |      |      |16DU28|32DD28
+|$3A|      |      |      |16DU20|32DD20
+|$3B|      |      |      |16DU14|32DD14
 |$3C|      |      |      |      |32EA48
 |$3D|      |      |      |      |32EA32
 |$3E|      |      |      |16EB32|32EA28
-|$3F|      |      |      |16EB28|      |
-|$40|      |      |      |16EB20|      |
+|$3F|      |      |      |16EB28|32DU32|
+|$40|      |      |      |16EB20|32DU28|
 ||
 |$49|      |      |      |16EB14|      |
+||
+|$4E|      |      |      |      |32DU20|
+|$4F|      |      |      |      |32DU14|
 ||
 |$51|      |      |      |      |      |4808
 |$52|      |      |      |      |      |4809
@@ -304,8 +307,10 @@ SIGNATURE_0のアドレスは一般に 0x1100だが、AVR_EB系統のみは 0x10
 ||28|        |AVR16DD28|AVR32DD28|AVR64DD28
 ||32|        |AVR16DD32|AVR32DD32|AVR64DD32
 |AVR_DU
-||28|        |         |         |AVR64DU28
-||32|        |         |         |AVR64DU32
+||14|        |AVR16DU14|AVR32DU14|
+||20|        |AVR16DU20|AVR32DU20|
+||28|        |AVR16DU28|AVR32DU28|AVR64DU28
+||32|        |AVR16DU32|AVR32DU32|AVR64DU32
 |AVR_EA
 ||28|        |AVR16EA28|AVR32EA28|AVR64EA28
 ||32|        |AVR16EA32|AVR32EA32|AVR64EA32
@@ -342,8 +347,8 @@ SIGNATURE_0のアドレスは一般に 0x1100だが、AVR_EB系統のみは 0x10
 |48|49152|128|384|ATmega4808/4809
 |32|32768|64|512|AVR32EAnn
 |64|65536|128|512|AVR64EAnn
-|16|16384|512|32|AVR16DDnn
-|32|32768|512|64|AVR32DAnn AVR32DBnn AVR32DDnn
+|16|16384|512|32|AVR16DDnn AVR16DUnn
+|32|32768|512|64|AVR32DAnn AVR32DBnn AVR32DDnn AVR32DUnn
 |64|65536|512|128|AVR64DAnn AVR64DBnn AVR64DDnn AVR64DUnn
 |128|131072|512|256|AVR128DAnn AVR128DBnn
 
@@ -408,13 +413,13 @@ FUSE項目に書くブート領域／応用領域分割制御値は
 |1/2|512|0x3E00|ATtiny804/806/807 ATtiny814/816/817 ATtiny424/426/427
 |1|1024|0x3C00|ATtiny1604/1606/1607 ATtiny824/826/827 ATmega808/809
 |2|2048|0x3800|ATtiny1614/1616/1617/3216/3217 ATtiny1624/1626/1627 ATmega1608/1609
-|2|2048|0x7800|AVR16DDnn AVR16EAnn AVR16EBnn
+|2|2048|0x7800|AVR16DDnn AVR16DUnn AVR16EAnn AVR16EBnn
 |3|3072|0x3400|ATtiny3224/3226/3227
 |4|4096|0x3000|ATmega3208/3209
-|4|4096|0x7000|AVR32DAnn AVR32DBnn AVR32DDnn AVR32EAnn
+|4|4096|0x7000|AVR32DAnn AVR32DBnn AVR32DDnn AVR32DUnn AVR32EAnn
 |6|6144|0x2800|ATmega4808/4809
 |6|6144|0x6800|AVR64EAnn
-|8|8192|0x6000|AVR64DAnn AVR64DBnn AVR64DDnn AVR64EUnn
+|8|8192|0x6000|AVR64DAnn AVR64DBnn AVR64DDnn AVR64DUnn
 |16|16384|0x4000|AVR128DAnn AVR128DBnn
 
 > フラッシュ容量が同格のチップでもより後発の世代ほど SRAMは増量されている。
@@ -609,7 +614,8 @@ UART分周比を定める必要がある。
 
 > 分周して他と重複する設定は除いた。
 目的の動作周波数が同じなら分周しないほうが電力効率と EMI静粛性に勝る。\
-> リセット後既定分周比は6であるから、4MHz動作で CPUは起動する。
+> リセット後既定分周比は6であるから、4MHz動作で CPUは起動する。\
+> AVR64DU28/32の初期ロット(A3シリコン)はエラッタにより20MHz動作が推奨される
 
 なお、主クロック発振器には超低電力発振器 OSCULPを選ぶことも出来る。
 この場合は分周比1として 32.768kHzとするのが普通だが、
@@ -659,7 +665,7 @@ EVSYSは tinyAVR-0系統で最初に採用されたが、
 |6|v2.1|ATtiny824/826/827/1624/1626/1627/3224/3226/3227 AVR_DDnn|
 |8|v2.1|AVR_DA28/32 AVR_DB28/32|
 |10|v2.1|AVR_DA48/64 AVR_DB48/64|
-|6|v2.2|AVR64EA28/32/48 AVR64DU28/32|
+|6|v2.2|AVR64EA28/32/48 AVR_DUnn|
 
 > tinyAVR-2が、tinyAVR-0/1とは EVSYS非互換であることに注意。
 
