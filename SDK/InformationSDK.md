@@ -140,7 +140,9 @@ __警告: Arduino互換APIは提供されない。__
 
 - ATtiny4 ATtiny5 ATtiny9 __ATtiny10__
 - *ATtiny20* *ATtiny40*
-- *ATtiny102* *ATtiny104*
+- *ATtiny102* __ATtiny104__ (試験的対応)
+
+- __Xplained Nano ATtiny104__ (試験的対応)
 
 > __太字__ は実物確認済\
 > *斜体* は現在未対応（Variant選択なし）
@@ -215,7 +217,8 @@ AVRDUDE 実行バイナリは、Arduino社を一次配布元として提供さ�
 
 - 0.2.13 (24/05/12)
   - `7.3.0-avr8-gnu-toolchain-240510`に更新。
-    - __AVR16DU14/20/28/32__、__AVR32DU14/20/28/32__ 対応を追加。
+    - (modernAVR) __AVR16DU14/20/28/32__、__AVR32DU14/20/28/32__ 対応を追加。
+    - (reduceAVR) __Xplained Nano ATtiny104__ に試験的対応。
 
 - 0.2.12 (24/04/29)
   - 動作確認済に __AVR64DU28__ を追加。
