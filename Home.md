@@ -37,6 +37,8 @@ __警告: Arduino互換APIは提供されない。__
   - [UrowNVM](https://github.com/askn37/askn37.github.io/wiki/UrowNVM) -- USERROW領域書き換え支援ツール
   - [XRTC_PCF85063A](https://github.com/askn37/askn37.github.io/wiki/XRTC_PCF85063A) -- I2CカレンダーICクラス
   - [bcddatetime](https://github.com/askn37/askn37.github.io/wiki/bcddatetime) -- BCD時間表現とMJD通日可換支援
+  - [SerialUSB](https://github.com/askn37/askn37.github.io/wiki/SerialUSB) -- 基本的なUSBシリアル通信クラス（AVR-DU系列専用）
+  - [USB/CDC](https://github.com/askn37/askn37.github.io/wiki/USB_CDC) -- USB-CDC基本実装（AVR-DU系列専用）
 - __[Core Libraries](https://github.com/askn37/MacroMicroAPI_lib) サンプルスケッチ__
   - 多彩な方法で「Lチカ」応用記述
     - [基本的な遅延ループで"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_01_Basic)
@@ -81,6 +83,8 @@ __警告: Arduino互換APIは提供されない。__
       - [400年カレンダー時刻の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/External_RTC/XRTC_CenturyDays)
       - [CPU動作周波数校正の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/External_RTC/XRTC_FreqCalibHF)
       - [外部RTCと内蔵RTCでのPFM信号生成"Blink"実演（ホタル明滅）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/External_RTC/XRTC_Blink_PFM)
+  - USB周辺機能（AVR-DU系列専用）
+    - [SerialUSBの基本的な実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/USB%20for%20AVR-DU%20series/SerialUSB_Echoback)
   - その他の応用記述
     - [全外部端子による"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Miscellaneous/Blink_PINALL)
     - [外部バイナリファイルをコード中にインポートする実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Miscellaneous/Import_BinFile)
