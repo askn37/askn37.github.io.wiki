@@ -59,6 +59,7 @@ __警告: Arduino互換APIは提供されない。__
     - [自分自身を消去してブートローダーだけを残す実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/EEPROM%20and%20NVM/SelfErase)
     - [USERROW領域を読み書きする実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/EEPROM%20and%20NVM/USERROW_sample)
     - [BOOTROW領域を読み書きする実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/EEPROM%20and%20NVM/BOOTROW_sample)
+    - [ソースコード内での特殊メモリ初期化と HEXファイル生成の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/EEPROM%20and%20NVM/MemSpace)
   - 様々な計時器/計数器応用記述
     - [コード実行時間を計測するベンチマーク実演（TCB2組32bit計数器使用）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/Benchmark)
     - [フォトICで照度を計測表示するシリアルプロッタ実演（S9705用）](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/PHIC_S9705)
