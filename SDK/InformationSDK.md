@@ -211,11 +211,12 @@ AVRDUDE 実行バイナリは、Arduino社を一次配布元として提供さ�
 - [Bootloaders for modernAVR (AVR-Dx/Ex)](https://github.com/askn37/multix-zinnia-sdk-modernAVR/tree/main/bootloaders)
 - [Bootloaders for megaAVR / tinyAVR](https://github.com/askn37/multix-zinnia-sdk-megaAVR/tree/main/bootloaders)
 - [UPDI4AVR Firmware (FW634B)](https://github.com/askn37/multix-zinnia-updi4avr-firmware-builder/tree/main/libraries/UPDI4AVR/examples/UPDI4AVR_FW634B)
+- [UPDI4AVR-USB](https://github.com/askn37/UPDI4AVR-USB/) AVR-DUを使用したUSB接続バージョン
 - [JTAG2UPDI Firmware (Clone)](https://github.com/askn37/jtag2updi)
 
 ## 更新履歴
 
-- 0.2.14 (24/06/20)
+- 0.2.14 (24/08/11)
   - (modernAVR/megaAVR) libraries から、TPI4AVR, UPDI4AVR submodule を除去（非標準化）
   - (modernAVR) __AVR-DU系列専用__ USB周辺機能に暫定対応
     - `<SerialUSB.h>` 基本的な USB-SERIAL通信クラス
