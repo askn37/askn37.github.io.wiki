@@ -1,10 +1,7 @@
 # MultiX Zinnia Product SDK [*AVR] for Arduino IDE
 
-このソフトウェア開発キットは、主に新世代のAVRファミリ
-（Microchipブランド統合以降で発表されたもの）
-について、Arduino IDEでの開発を支援するために構成されている。
-AVR-GCC/AVR-LIBC を用いて書かれた C/C++/アセンブラ プログラムを
-avrdude を用いて対象MCUにアップロードするまでの作業フローを提供する。
+このソフトウェア開発キットは、主に新世代のAVRファミリ（Microchipブランド統合以降で発表されたもの）について、Arduino IDEでの開発を支援するために構成されている。
+AVR-GCC/AVR-LIBC を用いて書かれた C/C++/アセンブラ プログラムを avrdude を用いて対象MCUにアップロードするまでの作業フローを提供する。
 
 __警告: Arduino互換APIは提供されない。__
 
@@ -25,7 +22,7 @@ __警告: Arduino互換APIは提供されない。__
   - [`https://askn37.github.io/package_multix_zinnia_index_preview.json`](https://askn37.github.io/package_multix_zinnia_index_preview.json)
 
 > `main`リポジトリがそのまま主開発ブランチで、ある程度の区切り毎に`X.Y.Z`ブランチが記録されるスタイル。\
-> 現在活性化中なのは `0.2.n`（AVR EA/EB系統対応、DU系統暫定対応）
+> 現在活性化中なのは `0.3.n`（AVR DU系統対応）
 
 - `avrdude`と`AVR-GCC/LIBC`は複数のSDK（アーキテクチャ別）
 で共有するため更新競合状態になることがある。
@@ -105,6 +102,11 @@ __警告: Arduino互換APIは提供されない。__
 ||32|        |         |__AVR32DA32__|AVR64DA32|AVR128DA32
 ||48|        |         |AVR32DA48|AVR64DA48|AVR128DA48
 ||64|        |         |         |AVR64DA64|AVR128DA64
+|AVR_DA-S
+||28|        |         |         |         |AVR128DA28S
+||32|        |         |         |         |AVR128DA32S
+||48|        |         |         |         |AVR128DA48S
+||64|        |         |         |         |AVR128DA64S
 |AVR_DB
 ||28|        |         |AVR32DB28|AVR64DB28|__AVR128DB28__
 ||32|        |         |AVR32DB32|AVR64DB32|__AVR128DB32__
@@ -118,7 +120,7 @@ __警告: Arduino互換APIは提供されない。__
 |AVR_DU
 ||14||AVR16DU14|AVR32DU14
 ||20||AVR16DU20|AVR32DU20
-||28||AVR16DU28|AVR32DU28|__AVR64DU28__
+||28||AVR16DU28|__AVR32DU28__|__AVR64DU28__
 ||32||AVR16DU32|AVR32DU32|__AVR64DU32__
 |AVR_EA
 ||28||AVR16EA28|AVR32EA28|AVR64EA28
@@ -130,8 +132,11 @@ __警告: Arduino互換APIは提供されない。__
 ||28||AVR16EB28|AVR32EB28
 ||32||__AVR16EB32__|AVR32EB32
 
+- __Curiosity Nano ATtiny1627__ : w/o bootloader
 - __Curiosity Nano AVR128DB48__ : w/o bootloader
+- __Curiosity Nano AVR64DU32__ : w/o bootloader
 - __Curiosity Nano AVR64EA48__ : w/o bootloader
+- __Curiosity Nano AVR64EB32__ : w/o bootloader
 
 > __太字__ は実物確認済\
 > *斜体* は今後対応予定
@@ -140,9 +145,9 @@ __警告: Arduino互換APIは提供されない。__
 
 - ATtiny4 ATtiny5 ATtiny9 __ATtiny10__
 - *ATtiny20* *ATtiny40*
-- *ATtiny102* __ATtiny104__ (試験的対応)
+- *ATtiny102* __ATtiny104__
 
-- __Xplained Nano ATtiny104__ (試験的対応)
+- __Xplained Nano ATtiny104__
 
 > __太字__ は実物確認済\
 > *斜体* は現在未対応（Variant選択なし）
@@ -173,6 +178,12 @@ AVR-GCC 本体と AVR-LIBC ライブラリは、Microchip社の一次配布元�
   - *（xmegaサポート更新は統合されていない）*
 - 二次配布元 : https://github.com/askn37/askn37.github.io/tree/main/archives
 
+0.3.0以降
+
+- https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-241029-darwin_x86_64.tar.gz
+- https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-241029-windows_x86_64.tar.gz
+- https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-241029-linux_x86_64.tar.gz
+
 0.2.13以降
 
 - https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-240510-darwin_x86_64.tar.gz
@@ -193,6 +204,15 @@ AVRDUDE 実行バイナリは、Arduino社を一次配布元として提供さ�
 
 リリース元 https://github.com/arduino/avrdude-packing/releases
 
+0.3.0以降
+
+- https://downloads.arduino.cc/tools/avrdude_8.0-arduino.1_Windows_32bit.tar.gz
+- https://downloads.arduino.cc/tools/avrdude_8.0-arduino.1_macOS_64bit.tar.gz
+- https://downloads.arduino.cc/tools/avrdude_8.0-arduino.1_Linux_ARM64.tar.gz
+- https://downloads.arduino.cc/tools/avrdude_8.0-arduino.1_Linux_ARMv6.tar.gz
+- https://downloads.arduino.cc/tools/avrdude_8.0-arduino.1_Linux_64bit.tar.gz
+- https://downloads.arduino.cc/tools/avrdude_8.0-arduino.1_Linux_32bit.tar.gz
+
 0.2.6以降
 
 - https://downloads.arduino.cc/tools/avrdude_7.2-arduino.1_Windows_32bit.tar.gz
@@ -201,8 +221,6 @@ AVRDUDE 実行バイナリは、Arduino社を一次配布元として提供さ�
 - https://downloads.arduino.cc/tools/avrdude_7.2-arduino.1_Linux_ARMv6.tar.gz
 - https://downloads.arduino.cc/tools/avrdude_7.2-arduino.1_Linux_64bit.tar.gz
 - https://downloads.arduino.cc/tools/avrdude_7.2-arduino.1_Linux_32bit.tar.gz
-
-> 24/05/10 時点では依然として 7.3 には対応していないため、__AVR-DU/EA/EB__ 系統を SerialUPDI で扱うことはできない。
 
 ## 関連プロジェクト
 
@@ -214,7 +232,25 @@ AVRDUDE 実行バイナリは、Arduino社を一次配布元として提供さ�
 - [UPDI4AVR-USB](https://github.com/askn37/UPDI4AVR-USB/) AVR-DUを使用したUSB接続バージョン
 - [JTAG2UPDI Firmware (Clone)](https://github.com/askn37/jtag2updi)
 
+## USB4AVR-USB プログラムライター
+
+0.3.0以降では、既定のプログラムライターが [UPDI4AVR-USB](https://github.com/askn37/UPDI4AVR-USB/) に更新された。
+このソフトウェアは __Curiosity Nano AVR64DU32__ などの AVR-DUシリーズ搭載ボードに書き込むことで、UPDI、TPI、PDI 計3種のプログラミング方式をサポートする USB接続方式プログラムライターとして使用する事ができ、AVRDUDE 8.0以降からは PICKit4 (jtag3updi、jtag3tpi、jtag3pdi) 互換相当として認識される。
+また専用設計の周辺回路を加えることで、UPDI と TPI の高電圧(HV)プログラミングも可能にする。
+
+## EDBG USB Bootloader for AVR-DU series (euboot)
+
+0.3.0以降では AVR-DUシリーズ専用に、USB Bootloader (euboot) が用意された。
+AVRDUDE 8.0からは EDBGプロトコルを介した jtag3updi 互換相当として認識され、全メモリ領域の読み出しと、FUSE、LOCKBIT、Boot予約領域以外の書き換えができる。
+また `boot_ax/dx/ex`3.72 同等のスニペット拡張を持ち、自己フラッシュ領域書き換え、および BOOTROW特殊領域の書き換えを支援する。
+
 ## 更新履歴
+
+- 0.3.0
+  - AVRDUDEを`8.0-arduino.1`に更新。
+  - toolchainを`7.3.0-avr8-gnu-toolchain-241029`に更新。
+  - AVR-DUシリーズ専用`euboot`を同梱。
+  - AVR-DA-Sシリーズ、および AVR32EBxx シリーズのビルドに追加対応。
 
 - 0.2.14 (24/08/11)
   - (modernAVR/megaAVR) libraries から、TPI4AVR, UPDI4AVR submodule を除去（非標準化）
@@ -247,87 +283,7 @@ AVRDUDE 実行バイナリは、Arduino社を一次配布元として提供さ�
     - `<FlashNVM.h>`（BOOTROW 対応を追加）
   - Bootloader を FWV=3.71 に更新。
 
-- 0.2.9 (23/12/11)
-  - megaVAR/modernAVRについて、同梱ブートローダー全体を独自のArduino上位互換動作コードに変更。（`Optiboot`由来ソースコードを除去）
-  - 同、CRCSCAN機能用CRC16/32検査値付与。
-  - `<api/btools.h>`に`crc16_ccitt_false`関数を追加。
-
-- 0.2.8 (23/11/24)
-  - `7.3.0-avr8-gnu-toolchain-231113`に更新。
-  - UPDI4AVR Firmware を`UPDI4AVR_FW634B`に変更。
-    - `AVRDUDE 7.3`仕様に準拠。
-    - HV制御は添付の`avrdude.conf.UPDI4AVR`を使用した場合に有効。
-  - UPDI4AVR Software を`UPDI4AVR_FW606A`に変更。
-    - `FW634B`からのバックポートにより、HV制御以外の機能性は概ね互換。
-
-- 0.2.7 (23/10/18)
-  - __AVR16EBxx__ に実験的対応
-    - bootloader の正常動作は未確認
-  - `dryrun`を書込器選択に追加。
-  - `avrdude.conf`参照ルールの変更。
-    - `arduino`/`UPDI4VAR`/`TPI4AVR`/`dryrun`を書込器に指定した場合のみ、ローカルの特別な設定ファイルを参照する。それ以外は規定の（tools/avrdude/etc内の）`avrdude.conf`を参照する。
-    - この変更により、AVR_EA系統のようにまだ他の書込器で未対応／未検証のパーツ設定が分離された。
-
-- 0.2.6 (23/10/16)
-  - `7.2-arduino.1`に更新。
-  - `7.3.0-avr8-gnu-toolchain-231004`に更新。
-    - `Atmel.ATautomotive_DFP.2.0.214.atpack (2022-03-03)`追加。`ATtiny416auto`対応。
-    - `Atmel.AVR-Ex_DFP.2.7.184 (2023-10-02)`対応。
-
-- 0.2.5 (23/10/09)
-  - AVR_EB系統の対応準備
-  - `avrdude.conf.updi` 記述を avrdude 7.1 準拠に改正
-
-- 0.2.4 (23/09/09)
-  - `7.3.0-avr8-gnu-toolchain-230831`に更新。
-    - `Atmel.ATmega_DFP.2.1.506 (2023-08-14)`対応。
-    - `Atmel.AVR-Ex_DFP.2.6.181 (2023-08-24)`対応。
-  - `programmers.txt`を改正。
-    - `SerialUPDI`の`-xrtsdtr=High`オプションを有効化。
-
-- 0.2.3 (23/07/09)
-  - `7.3.0-avr8-gnu-toolchain-230628`に更新。
-    - `Atmel.AVR-Ex_DFP.2.5.176 (2023-06-26)`対応。
-    - `<avr/eeprom.h>`が`AVR_EA`でも正常動作するよう改善。
-  - __AVR16EBxx__ 対応ヘッダが追加されたが、バリアントはまだサポートされていない。
-
-- 0.2.2 (23/05/23)
-  - `7.1-arduino.1`に更新。
-
-- 0.2.1 (23/05/08)
-  - `7.3.0-avr8-gnu-toolchain-230418`に更新。
-    - `Atmel.AVR-Ex_DFP.2.4.168 (2023-04-18)`対応。
-    - __注意__ : この版では未だ`<avr/eeprom.h>`が`AVR_EA`では正常動作しない。
-  - __AVR16EAxx__、__AVR32EAxx__ をバリアント選択に追加。
-
-- 0.2.0 (23/04/08)
-  - `modernAVR`で`AVR_EA`対応。
-    - 現時点の`AVR-LIBC`でビルド可能な __AVR64EA28/32/48__ をバリアント選択に追加。
-    - __AVR64EA32__ を動作検証済表に追加。
-    - 専用ブートローダー`optiboot_ex1`を追加。
-    - `<api/FlashNVM.h>`に`AVR_EA`対応を追加。
-    - __注意__ : 現時点の`AVR-LIBC`では`<avr/eeprom.h>`が`AVR_EA`で正常動作しない。
-
-- 0.1.4 (23/04/01)
-  - `7.3.0-avr8-gnu-toolchain-230322`に更新。
-    - `Atmel.AVR-Ex_DFP.2.3.163 (2023-03-22)`対応。
-  - `avrdude.conf.updi`を改正。
-    - `UPDI4AVR`の既定速度を`9216000`bpsに変更。（多くのUSB-USART変換で扱える最大の安全速度）
-    - `AVR_DA/DB_DD`の`EEPROM page-size`を16に訂正。
-
-- 0.1.3 (23/03/15)
-  - `avrdude.conf.updi`を改正。
-    - `modernAVR`/`megaAVR`を共通化。
-    - 書込器使用時の`EEPROM`書込異常対応。（`page-size`を8に統一）
-    - `fuses`/`lock`のファイル指定書込異常対応。（`page-size`を1に統一）
-  - `programmers.txt`を改正。
-    - `SerialUPDI`の非公式な選択肢を削除。
-
-- 0.1.2 (23/02/25)
-  - `TaskChanger`の暗黙的`yield`グローバルフック書換を廃止。
-  - `nop`と`wdt_reset`マクロを追加。
-  - 動作確認済品種に`ATtiny1626`を追加。
-  - `megaAVR`ボードマネージャの一部の不確実な`Serial`マクロを修正。
+- これ以前は公開終了
 
 ## 関連リンク
 
