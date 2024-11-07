@@ -12,6 +12,7 @@
 - 対応ブートローダー；
   - [[Bootloaders for modernAVR]](https://github.com/askn37/multix-zinnia-sdk-modernAVR/tree/main/bootloaders)
   - [[Bootloaders for megaAVR / tinyAVR]](https://github.com/askn37/multix-zinnia-sdk-megaAVR/tree/main/bootloaders)
+  - [[euboot (EDBG USB bootloaders) for AVR-DU series]](https://github.com/askn37/euboot)
 
 > 他のSDK付属のブートローダーに例え同種の機能があっても、それには対応しないことに注意。
 
