@@ -178,6 +178,17 @@ AVR-GCC 本体と AVR-LIBC ライブラリは、Microchip社の一次配布元�
   - *（xmegaサポート更新は統合されていない）*
 - 二次配布元 : https://github.com/askn37/askn37.github.io/tree/main/archives
 
+> 0.4以降の toolcahin は Microchip社提供元を直接利用する。<br/>
+> ATpack は Microchip社提供元から得て(Arduino IDEが認識できるよう)Zip再変換したパッケージを再配布利用する。<br/>
+
+0.4.0以降
+
+- https://ww1.microchip.com/downloads/aemDocuments/documents/DEV/ProductDocuments/SoftwareTools/avr8-gnu-toolchain-4.0.0.52-darwin.any.universal.tar.gz
+- https://ww1.microchip.com/downloads/aemDocuments/documents/DEV/ProductDocuments/SoftwareTools/avr8-gnu-toolchain-4.0.0.52-win32.any.x86_64.zip
+- https://ww1.microchip.com/downloads/aemDocuments/documents/DEV/ProductDocuments/SoftwareTools/avr8-gnu-toolchain-4.0.0.52-linux.any.x86_64.tar.gz
+
+> *avr-gcc >= 15.1.0 C/C++23*<br/>
+
 0.3.0以降
 
 - https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-241029-darwin_x86_64.tar.gz
@@ -189,12 +200,8 @@ AVR-GCC 本体と AVR-LIBC ライブラリは、Microchip社の一次配布元�
 - https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-240510-darwin_x86_64.tar.gz
 - https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-240510-windows_x86_64.tar.gz
 - https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-240510-linux_x86_64.tar.gz
-
-0.2.10以降
-
-- https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-231214-darwin_x86_64.tar.gz
-- https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-231214-windows_x86_64.tar.gz
-- https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-231214-linux_x86_64.tar.gz
+ 
+- *これ以前は公開終了*
 
 ### AVRDUDE
 
@@ -222,6 +229,8 @@ AVRDUDE 実行バイナリは、Arduino社を一次配布元として提供さ�
 - https://downloads.arduino.cc/tools/avrdude_7.2-arduino.1_Linux_64bit.tar.gz
 - https://downloads.arduino.cc/tools/avrdude_7.2-arduino.1_Linux_32bit.tar.gz
 
+- *これ以前は公開終了*
+
 ## 関連プロジェクト
 
 これらはこの SDKから派生、あるいは一部を構成している。
@@ -246,6 +255,12 @@ AVRDUDE 8.0からは EDBGプロトコルを介した jtag3updi 互換相当と�
 
 ## 更新履歴
 
+- 0.4.0 (26/07/02)
+  - toolchainを`15.1.0-avr8-gnu-toolchain`に更新
+    - Microchipサイトの`avr8-gnu-toolchain-4.0.0.52-*`を直接参照する
+  - toolchainから`atpack`群を分離
+    - Microchipサイトの配布ファイルはArduinoパッケージャの制約で直接組み込めないため再パッケージしたZipを参照
+
 - 0.3.0
   - AVRDUDEを`8.0-arduino.1`に更新。
   - toolchainを`7.3.0-avr8-gnu-toolchain-241029`に更新。
@@ -262,26 +277,6 @@ AVRDUDE 8.0からは EDBGプロトコルを介した jtag3updi 互換相当と�
   - `7.3.0-avr8-gnu-toolchain-240510`に更新。
     - (modernAVR) __AVR16DU14/20/28/32__、__AVR32DU14/20/28/32__ 対応を追加。
     - (reduceAVR) __Xplained Nano ATtiny104__ に試験的対応。
-
-- 0.2.12 (24/04/29)
-  - 動作確認済に __AVR64DU28__ を追加。
-  - `boot_ax/dx/ex`を 3.72 に更新。
-
-- 0.2.11 (24/04/13)
-  - __megaAVR__ : tinyAVR-0/1 の `<peripheral.h>` 定義ミスを修正、
-  - __modernAVR__ : `platform.txt` のタイプミス修正。
-    - 動作確認済に __AVR128DB28__、__AVR64DB28__ を追加。
-
-- 0.2.10 (23/01/16)
-  - `7.3.0-avr8-gnu-toolchain-231214`に更新。
-    - __AVR64DU28/32__ に暫定対応。
-    - 動作確認済に __AVR64EA32__、 __AVR64EA48__、 __AVR16EB32__、__ATtiny1627__, __ATtiny416__ を追加。
-  - __Core Modules__ の `<api/UarfUART.h>`を微修正。`AVR_EVSYS=201`修正。
-  - __Core Libraries__ の修正／追加と応用記述の追加。
-    - `<ReadUART.h>`
-    - `<UrowNVM.h>`
-    - `<FlashNVM.h>`（BOOTROW 対応を追加）
-  - Bootloader を FWV=3.71 に更新。
 
 - これ以前は公開終了
 
