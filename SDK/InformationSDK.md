@@ -255,11 +255,23 @@ AVRDUDE 8.0からは EDBGプロトコルを介した jtag3updi 互換相当と�
 
 ## 更新履歴
 
-- 0.4.0 (26/07/02)
-  - toolchainを`15.1.0-avr8-gnu-toolchain`に更新
-    - Microchipサイトの`avr8-gnu-toolchain-4.0.0.52-*`を直接参照する
-  - toolchainから`atpack`群を分離
-    - Microchipサイトの配布ファイルはArduinoパッケージャの制約で直接組み込めないため再パッケージしたZipを参照
+- 0.4.1 (26/07/09) (modernAVR)
+  - `euboot@3.72.49`アップデート
+  - *AVR DU with USB Bootloader* で実験的な自動リセット付きスケッチアップロードに対応（Arduino Leonard/Pro Micro/Every Nano と同様の挙動）
+
+- 0.4.0 (26/07/05)
+  - toolchainを`avr8-gcc/7.3.0-avr8-gnu-toolchain`に変更
+    - [Microchip社の公開版](https://www.microchip.com/en-us/tools-resources/develop/microchip-studio/gcc-compilers)(atpackを含まない)を直接利用する
+    - ただしWindows版のZipファイルには不具合（Javaで展開できない等）があったため、[https://askn37.github.io/](https://askn37.github.io/)から正常修正版を取得する
+  - atpack を `tools` アーカイブに分離変更
+    - Microchip社の公開版はそのままでは Arduino IDEで扱えないため、[https://askn37.github.io/](https://askn37.github.io/)から修正版を取得する
+    - 現時点では AVR_Lx/Sx ファミリには対応していない。特に AVR_Sx用の gcc/dev パッケージは準備されていない。（XC8が必要）
+  - AVRDUDEを`8.1-avrdude`に変更
+    - [avrdudesの公開版](https://github.com/avrdudes/avrdude/releases)を直接利用する
+    - Apple社のライセンス制限に基づき、Apple Silicon 用 amr64-darwin 版は存在せず、Rosetta 2 トランスレータを使用する。必要なら MacPorts や Homebrew から入手した実行ファイルと手動で置換する必要がある。
+  - リンカスクリプトを gcc15 準拠に更新
+  - bootloadersの修正と `hex`ファイルの増備、`bin`ファイル配布廃止
+    - 計6種類の *Curiocity Nano* にも対応する
 
 - 0.3.0
   - AVRDUDEを`8.0-arduino.1`に更新。
@@ -278,7 +290,7 @@ AVRDUDE 8.0からは EDBGプロトコルを介した jtag3updi 互換相当と�
     - (modernAVR) __AVR16DU14/20/28/32__、__AVR32DU14/20/28/32__ 対応を追加。
     - (reduceAVR) __Xplained Nano ATtiny104__ に試験的対応。
 
-- これ以前は公開終了
+  *これ以前は公開終了*
 
 ## 関連リンク
 
