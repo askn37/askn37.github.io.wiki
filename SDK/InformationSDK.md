@@ -22,7 +22,7 @@ __警告: Arduino互換APIは提供されない。__
   - [`https://askn37.github.io/package_multix_zinnia_index_preview.json`](https://askn37.github.io/package_multix_zinnia_index_preview.json)
 
 > `main`リポジトリがそのまま主開発ブランチで、ある程度の区切り毎に`X.Y.Z`ブランチが記録されるスタイル。\
-> 現在活性化中なのは `0.3.n`（AVR DU系統対応）
+> 現在活性化中なのは `0.4.n`（AVR DU系統対応）
 
 - `avrdude`と`AVR-GCC/LIBC`は複数のSDK（アーキテクチャ別）
 で共有するため更新競合状態になることがある。
@@ -103,10 +103,10 @@ __警告: Arduino互換APIは提供されない。__
 ||48|        |         |AVR32DA48|AVR64DA48|AVR128DA48
 ||64|        |         |         |AVR64DA64|AVR128DA64
 |AVR_DA-S
-||28|        |         |         |         |AVR128DA28S
-||32|        |         |         |         |AVR128DA32S
-||48|        |         |         |         |AVR128DA48S
-||64|        |         |         |         |AVR128DA64S
+||28|        |         |AVR32DA28S|AVR64DA28S|AVR128DA28S
+||32|        |         |AVR32DA32S|AVR64DA32S|AVR128DA32S
+||48|        |         |AVR32DA48S|AVR64DA48S|AVR128DA48S
+||64|        |         |          |AVR64DA64S|AVR128DA64S
 |AVR_DB
 ||28|        |         |AVR32DB28|AVR64DB28|__AVR128DB28__
 ||32|        |         |AVR32DB32|AVR64DB32|__AVR128DB32__
@@ -131,6 +131,11 @@ __警告: Arduino互換APIは提供されない。__
 ||20||AVR16EB20|AVR32EB20
 ||28||AVR16EB28|AVR32EB28
 ||32||__AVR16EB32__|AVR32EB32
+|AVR_LA
+||14||*AVR16LA14*|*AVR32LA14*
+||20||*AVR16LA20*|*AVR32LA20*
+||28||*AVR16LA28*|*AVR32LA28*
+||32||*AVR16LA32*|*AVR32LA32*
 
 - __Curiosity Nano ATtiny1627__ : w/o bootloader
 - __Curiosity Nano AVR128DB48__ : w/o bootloader
@@ -139,29 +144,27 @@ __警告: Arduino互換APIは提供されない。__
 - __Curiosity Nano AVR64EB32__ : w/o bootloader
 
 > __太字__ は実物確認済\
-> *斜体* は今後対応予定
+> *斜体* は今後対応予定\
+> *AVR_Sxファミリへの対応は（gcc用ATpackが提供されていないため）未定*
 
 ### [reduceAVR]
 
 - ATtiny4 ATtiny5 ATtiny9 __ATtiny10__
-- *ATtiny20* *ATtiny40*
-- *ATtiny102* __ATtiny104__
+- ATtiny20 ATtiny40
+- ATtiny102 __ATtiny104__
 
 - __Xplained Nano ATtiny104__
 
 > __太字__ は実物確認済\
-> *斜体* は現在未対応（Variant選択なし）
+> 既発売の全種対応済
 
 ## toolchain の配布元について
 
 `package_multix_zinnia_index.json`を使用して SDK をセットアップすると、以下のツールチェインも自動的に取得・インストールされる。
 
-インストールされる版はその時点での最新版であるが、Arduino IDE ボードマネージャーでのバージョン更新は以後行われず、その時点の版で固定される。
-意識的に最新版へ更新するには、これらを使用する該当 SDK を一旦全てアンインストール／全て更新しなければならない。
+### AVR8-GCC + AVR8-LIBC
 
-### AVR-GCC + AVR-LIBC
-
-AVR-GCC 本体と AVR-LIBC ライブラリは、Microchip社の一次配布元から提供されたものを使用する。
+AVR8-GCC 本体と AVR8-LIBC ライブラリは、Microchip社の一次配布元から提供されたものを使用する。
 これに Microchip社提供のデバイスサポートファイル（AT Pack）の一部を統合して、二次配布元から提供される。
 配布ライセンスは GPL 2.0 である。
 
@@ -178,24 +181,27 @@ AVR-GCC 本体と AVR-LIBC ライブラリは、Microchip社の一次配布元�
   - *（xmegaサポート更新は統合されていない）*
 - 二次配布元 : https://github.com/askn37/askn37.github.io/tree/main/archives
 
-> 0.4以降の toolcahin は Microchip社提供元を直接利用する。<br/>
-> ATpack は Microchip社提供元から得て(Arduino IDEが認識できるよう)Zip再変換したパッケージを再配布利用する。<br/>
+> 0.4以降の toolcahin は Microchip社提供元を直接利用する。ただしWindows用は配布ファイルが破損していてJava等で展開できないため修正版を[https://askn37.github.io/](https://askn37.github.io/)から取得する。またmacos版はIntel用しかないためRosetta 2が必要。<br/>
+> ATpack は Microchip社提供元から得て(Arduino IDEが認識できるよう)Zip再変換したパッケージを[https://askn37.github.io/](https://askn37.github.io/)から再配布している。<br/>
 
 0.4.0以降
 
-- https://ww1.microchip.com/downloads/aemDocuments/documents/DEV/ProductDocuments/SoftwareTools/avr8-gnu-toolchain-4.0.0.52-darwin.any.universal.tar.gz
-- https://ww1.microchip.com/downloads/aemDocuments/documents/DEV/ProductDocuments/SoftwareTools/avr8-gnu-toolchain-4.0.0.52-win32.any.x86_64.zip
-- https://ww1.microchip.com/downloads/aemDocuments/documents/DEV/ProductDocuments/SoftwareTools/avr8-gnu-toolchain-4.0.0.52-linux.any.x86_64.tar.gz
+- https://ww1.microchip.com/downloads/aemDocuments/documents/DEV/ProductDocuments/SoftwareTools/avr8-gnu-toolchain-osx-3.7.0.518-darwin.any.x86_64.tar.gz
+- https://ww1.microchip.com/downloads/aemDocuments/documents/DEV/ProductDocuments/SoftwareTools/avr8-gnu-toolchain-3.7.0.1796-win32.any.x86_64.zip
+  - https://askn37.github.io/archives/avr8-gnu-toolchain-3.7.0.1796-win32.any.x86_64.fix.zip
+- https://ww1.microchip.com/downloads/aemDocuments/documents/DEV/ProductDocuments/SoftwareTools/avr8-gnu-toolchain-3.7.0.1796-linux.any.x86_64.tar.gz
 
-> *avr-gcc >= 15.1.0 C/C++23*<br/>
+- https://askn37.github.io/archives/Microchip.AVR8-atpack-20260521.zip
 
-0.3.0以降
+> *avr-gcc >= 7.8.0 C11/C++17*<br/>
+
+0.3.0以降 (ATpack内蔵)
 
 - https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-241029-darwin_x86_64.tar.gz
 - https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-241029-windows_x86_64.tar.gz
 - https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-241029-linux_x86_64.tar.gz
 
-0.2.13以降
+0.2.13以降 (ATpack内蔵)
 
 - https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-240510-darwin_x86_64.tar.gz
 - https://askn37.github.io/archives/7.3.0-avr8-gnu-toolchain-240510-windows_x86_64.tar.gz
@@ -205,11 +211,30 @@ AVR-GCC 本体と AVR-LIBC ライブラリは、Microchip社の一次配布元�
 
 ### AVRDUDE
 
-AVRDUDE 実行バイナリは、Arduino社を一次配布元として提供される。
+0.4.x以後の AVRDUDE 実行バイナリは、avrdudes開発元のリソースから直接取得する。
+配布ライセンスは GPL 2.0 である。
+
+リリース元 https://github.com/avrdudes/avrdude/
+
+> macos版はIntelバイナリのみであるため、Rosseta 2が必要になる。macos28以後の利用者は、MacPortsやHomebrewを用いて各自手元環境でソースからビルドおよび手動インストールが必要になる。
+
+0.4.0以降
+
+- https://github.com/avrdudes/avrdude/releases/download/v8.1/avrdude_v8.1_macOS_64bit.tar.gz
+- https://github.com/avrdudes/avrdude/releases/download/v8.1/avrdude_v8.1_Windows_32bit.tar.gz
+- https://github.com/avrdudes/avrdude/releases/download/v8.1/avrdude_v8.1_Linux_ARMv6.tar.gz
+- https://github.com/avrdudes/avrdude/releases/download/v8.1/avrdude_v8.1_Linux_ARM64.tar.gz
+- https://github.com/avrdudes/avrdude/releases/download/v8.1/avrdude_v8.1_Linux_64bit.tar.gz
+- https://github.com/avrdudes/avrdude/releases/download/v8.1/avrdude_v8.1_Linux_32bit.tar.gz
+
+
+0.4.x未満の AVRDUDE 実行バイナリは、Arduino社を一次配布元として提供される。
 静的リンク化等の Arduino IDE用修正がされており、オリジナルとは必ずしも一致しない。
 配布ライセンスは GPL 2.0 である。
 
 リリース元 https://github.com/arduino/avrdude-packing/releases
+
+> macos版はIntelバイナリのみであるため、Rosseta 2が必要になる。macos28以後の利用者は、MacPortsやHomebrewを用いて各自手元環境でソースからビルドおよび手動インストールが必要になる。
 
 0.3.0以降
 
@@ -228,8 +253,6 @@ AVRDUDE 実行バイナリは、Arduino社を一次配布元として提供さ�
 - https://downloads.arduino.cc/tools/avrdude_7.2-arduino.1_Linux_ARMv6.tar.gz
 - https://downloads.arduino.cc/tools/avrdude_7.2-arduino.1_Linux_64bit.tar.gz
 - https://downloads.arduino.cc/tools/avrdude_7.2-arduino.1_Linux_32bit.tar.gz
-
-- *これ以前は公開終了*
 
 ## 関連プロジェクト
 
