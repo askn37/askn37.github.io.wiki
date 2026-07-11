@@ -552,16 +552,18 @@ CPU動作のみ休止し、他の周辺機能はすべて活性状態に置か�
 
 ### #define SLEEP_MODE_ADC
 
-`SLEEP_MODE_ADC` は reduceAVR 系統でのみ機能する。
-それ以外では他の別名として定義されるが、
-どちらであっても`ADCn_CTRLA`の`RUNSTDBY`フラグを立てれば
-`SLEEP_MODE_STANDBY`で機能するため
-この休止オプションを明示的に選ぶ意味はない。
+`SLEEP_MODE_ADC` は reduceAVR 系統でのみ機能する。それ以外では他の別名として定義されるが、どちらであっても`ADCn_CTRLA`の`RUNSTDBY`フラグを立てれば`SLEEP_MODE_STANDBY`で機能するためこの休止オプションを明示的に選ぶ意味はない。
 
 - megaAVR or tinyAVR-0/1 --> `SLEEP_MODE_IDLE`
 - modernAVR or tinyAVR-2 --> `SLEEP_MODE_STANDBY`
 
-この定義は```TCA0_CTRLA```の```RUNSTDBY```フラグの有無と一致するようになっている。
+この定義は`TCA0_CTRLA`の`RUNSTDBY`フラグの有無と一致するようになっている。
+
+### \_\_attribute\_\_((weak)) void reboot (void)
+
+MPUに対しソフトウェアリセットを行う。この関数は weak 属性付きで定義されているため応用アプリケーションで再定義可能。実際の再定義例が `<USB/CDC.h>` 以下に見られる。
+
+> __reduceAVR__ では既定では機能しない（無限ループ停止）
 
 ## \<api/Print.h\>
 
@@ -753,7 +755,7 @@ __modernAVR__ / __megaAVR__ での採番は；
 `{build.variant}` 位置に置かれる。
 異なるバリアント間で、同一だが異名宣言されているような
 データシート由来の差異を隠蔽するマクロや構造体、列挙型が書かれる。
-部分的には アセンブラソース```.S```でも利用可能。
+部分的には アセンブラソース`.S`でも利用可能。
 
 依存性：`<avr/io.h>`
 
@@ -818,7 +820,7 @@ __megaAVR-0__ 系統の`EVSYS`事象システムに対して __AVR_Dx__ 系統�
 
 > 物理的なIOレジスタ番地配置は異なるが、ビットフィールド定義はほぼ同じである。
 
-有効なら```AVR_MODERNAVR_LIKE_MEGAAVR```マクロが宣言される。
+有効なら`AVR_MODERNAVR_LIKE_MEGAAVR`マクロが宣言される。
 
 ```diff
 - /* megaAVR-0 original EVSYS syntax */

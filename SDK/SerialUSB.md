@@ -69,11 +69,11 @@ __AVR-DU__ シリーズの`F_CPU`設定は、最低 12MHz（12000000L）以上�
 
 > ただし __AVR64DU32__ の初期ロットシリコン（Rev. A3）は最高 20MHz以下でないと正常動作が保証されないので注意。
 
-割込ベクター（IRQ）は何ら定義しない。各メソッドが主処理から定期的に呼ばれることで、割込フラグに応じた処理が実行される。
-故に全体割込が禁止された状態（`ATOMIC_BLOCK`内や、割込ベクタ処理内）ではデッドロックが発生するため、各メソッドを使用してはならない。
+割込ベクタ（IRQ）を使用する。故に全体割込が禁止された状態（`ATOMIC_BLOCK`内や、割込ベクタ処理内）ではデッドロックが発生するため、各メソッドを使用してはならない。
 
 > [!WARNING]
 > 現在の実装では既定で、ホストPCから baud=1200bps を与えると強制チップリセットが発生する。これは Arduino IDE と連動するのに要求された機能であり、意図的なものである。
+> これを無効にするには`setUse1200touch(false)`を使用する。
 
 ## <SerialUSB.h>
 
@@ -81,19 +81,15 @@ __AVR-DU__ シリーズの`F_CPU`設定は、最低 12MHz（12000000L）以上�
 
 依存性：`<avr/io.h>` `<api/macro_api.h>` `<api/Print.h>` `<USB/CDC.h>`
 
-### SerialUSB\_Class& begin (const uint32\_t /* unused */)
-
 ### SerialUSB\_Class& begin (void)
 
-USB0周辺機能をセットアップする。初期化ボーレート値はホストPC側から指定されるため不要だが、他のUSART通信クラスとの互換性のため一つの定数ラベルを許容する。
+USB0周辺機能をセットアップする。
 
 ```cpp
+#include <SerialUSB.h>
+
 /* 標準の記述 */
 SerialUSB.begin();
-
-/* 定数を指定しても無視される */
-SerialUSB.begin(CONSOLE_BAUD);
-/* CONSOLE_BAUD は UART で有効 */
 
 /* 次のように Serial マクロを SerialUSB に書き換えると以後は */
 /* UART用の記述の多くを流用できる */
@@ -129,11 +125,33 @@ SerialUSB.begin().println(F("<startup>"));
 > [!TIP]
 > USB周辺機能の内蔵動作タイミングクロックは、ホストPCからのUSBパケット通信（keepalive）により常に自動で補正される。従ってチップへの主クロック供給用に、外部水晶発振器（Xtal）を用意する必然性はない。
 
-### SerialUSB_Class& initiate (const uint16\_t /* unused */)
-
 ### SerialUSB_Class& initiate (void)
 
 これらは`begin()` の別名である。
+
+### SerialUSB\_Class& begin (const uint32\_t /* unused */)
+
+### SerialUSB_Class& initiate (const uint16\_t /* unused */)
+
+これらは`begin()` の別名であるが、`CONSOLE_BAUD`等のボーレート定数値をひとつ許可する。初期化ボーレート値はホストPC側から指定されるため本来不要だが、他のUSART通信クラスとの互換性を保つためにある。
+
+同時にこれらのメソッドは、ホストPCとの USB通信が確立するまで主処理をブロッキングする。つまり以下の記述は等価である。`Serial`マクロを`SerialUSB`インスタンスで置き換えている場合、従来の記述をそのまま流用できることになる。
+
+```cpp
+#include <SerialUSB.h>
+
+/* 本来の記述 */
+SerialUSB.begin();
+while (!SerialUSB);
+SerialUSB.println(F("\n<startup>"));
+
+/* 一般的な UART 初期化に倣った記述 */
+#undef Serial
+#define Serial SerialUSB
+Serial.begin(CONSOLE_BAUD).println(F("\n<startup>"));
+```
+
+> 必然的に USBポートを結線せずに MPUを起動した場合、主処理はこの記述で一時停止状態になる。
 
 ### void end (void)
 
@@ -146,6 +164,36 @@ SerialUSB.end();
 > [!CAUTION]
 > USB周辺回路への内部LDO電源供給を有効化していて、これも停止するには `end()` の後に以下のコードを記述する。特に DeepSleep を行う際に有用。\
 > `SYSCFG_VUSBCTRL = 0;`
+
+### void reboot (void)
+
+USB通信を停止し、ホストPCとの通信パイプを切断し、MPUに対してソフトウェアリセットを発行する。この記述のみクラスメソッドではなく、独立した関数であることに注意されたい。（`MicroAPI`の同名関数の再定義）
+
+```cpp
+#undef Serial
+#define Serial SerialUSB
+
+/* この記述は UART でも USB でも同様に機能する */
+
+Serial.println(F("<Hit ENTER to continue>"));
+while( Serial.read() != '\n' ) yield();
+
+Serial.println(F("<Going reset>"));
+Serial.flush();
+reboot();
+```
+
+> 割込ベクタ内では使用できない。
+
+### void setUse1200touch (bool \_bool)
+
+Arduino IDE と連動するために、1200bpsで開閉した際にチップリセットを発生する機能がある。規定値は true。
+このチップリセットを抑制する（1200bps通信を通常通り有効化する）には false を指定する。
+
+```cpp
+/* Disable Arduino IDE support for `upload.use_1200bps_touch` */
+SerialUSB.setUse1200touch(false);
+```
 
 ### size\_t write (const uint8_t \_c)
 

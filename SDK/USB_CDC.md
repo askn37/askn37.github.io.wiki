@@ -2,6 +2,8 @@
 
 AVR DUファミリ専用の USB-CDC (VCOM) 半二重シリアル通信クラス。`<SerialUSB.h>`の下位実装。使用するには`<USB/CDC.h>`をインクルードする。下位実装に`<api/macro_api.h>` を使用する。
 
+現実的には単独でこのライブラリをそのまま流用できる場面は少なく、応用プログラム毎にディスクリプタやエンドポイントのカスタマイズのために forkして NAMESPACE を変更し、雛形として利用することになるだろう。
+
 ## <USB/CDC.h>
 
 - [place of folder](https://github.com/askn37/MacroMicroAPI_lib/tree/main/src/USB)
@@ -12,7 +14,7 @@ AVR DUファミリ専用の USB-CDC (VCOM) 半二重シリアル通信クラス�
 
 > [!WARNING]
 > 現在の実装では既定で、ホストPCから baud=1200bps を与えると強制チップリセットが発生する。これは Arduino IDE と連動するのに要求された機能であり、意図的なものである。\
-> この一点以外は、AVR_DUチップを一般化された USB-UART 双方向変換器として実用化できる全ての機能を備えている。
+> これを無効にするには`USB::CDC::set_use1200touch(false)`を使用するか、`Interface_State`構造体の初期値を書き換える。
 
 ### イベントコールバック関数
 
