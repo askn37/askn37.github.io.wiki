@@ -278,6 +278,9 @@ AVRDUDE 8.0からは EDBGプロトコルを介した jtag3updi 互換相当と�
 
 ## 更新履歴
 
+- 0.4.2 (26/07/12)
+  - アップデート: `MacroMicroAPI_core` `MacroMicroAPI_lib`
+
 - 0.4.1 (26/07/09) (modernAVR)
   - `euboot@3.72.49`アップデート
   - *AVR DU with USB Bootloader* で実験的な自動リセット付きスケッチアップロードに対応（Arduino Leonard/Pro Micro/Every Nano と同様の挙動）
