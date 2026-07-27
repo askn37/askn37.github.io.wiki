@@ -106,6 +106,7 @@ __警告: Arduino互換APIは提供されない。__
     - [[reduceAVR] タイマー出力による"Blink"実演](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples/Blink%20variations/Blink_02_TIM0_PWM)
     - [[reduceAVR] WDT周期割込による"Blink"実演](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples/Blink%20variations/Blink_03_WDT)
     - [[reduceAVR] 2種の周期割込による"Blink"実演（ホタル明滅）](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples/Blink%20variations/Blink_04_Interrupt_PFM)
+    - [[reduceAVR] 2種の周期割込による"Blink"実演（ホタル明滅）Rev.B](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples/Blink%20variations/Blink_05_8bit_PFM)
   - その他の応用記述
     - [[reduceAVR] “UPDI Reset Plus” Firmware](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples/Miscellaneous/UPDI_Reset_Plus)
 - __Appendix__
