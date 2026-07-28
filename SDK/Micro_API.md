@@ -264,7 +264,7 @@ SOH/STX/ETXペイロードの BCC などに使われる。
 この関数は結果をXOR反転しない`CRC-32/JAMCRC`と呼ばれる形式と同一で`DATA + crc(Littlendian)`の検証結果が`0`になる。
 `CRC-32/IEEE802.3`としての結果を求めるには XOR反転`crc ^ ~(uint32_t)0`を行えば良い。
 
-> AVRの`CRCSCAN`周辺機能で使用する CRC32は`CRC-32/IEEE802.3)`形式であることに注意。
+> AVRの`CRCSCAN`周辺機能で使用する CRC32は`CRC-32/IEEE802.3`形式であることに注意。
 
 ### uint32_t \_crc32_update (uint32_t \_crc, uint8_t \_data)
 
@@ -710,7 +710,8 @@ NVMCTRL version を表明する。以下の値が定義されている。
 - 2 AVR_DA/DB/DD 系統
 - 3 AVR_EA 系統
 - 4 AVR_DU 系統
-- 5 AVR_EB 系統
+- 5 AVR_EB/LA 系統
+- 6 AVR_SD 系統
 
 ### #define AVR_EVSYS
 
@@ -807,14 +808,14 @@ USART0_CTRLB = USART_TXEN_bm
 ### #define EVSYS_CHANNEL_***_gc (etc...)
 
 `EVSYS_CHANNEL0_***_gc` に対するチャネル指定なしの別名定義。
-`AVR_EVSYS == 200 || 201` に対し `AVR_EVSYS == 202` の糖衣文を与える。
+`AVR_EVSYS == 200 || 201` に対し `AVR_EVSYS == 202` 相当の糖衣構文を与える。
 対応する機能がない場合は定義されていない。
 
 > イベントジェネレーターを使用する RTC/PITと、PORTn群は従前の記法が必要。
 
 ### typedef enum EVSYS\_CHANNEL0\_enum (etc...)
 
-__megaAVR-0__ 系統の`EVSYS`事象システムに対して __AVR_Dx__ 系統（`AVR_EVSYS==200`）互換の糖衣文を与える。
+__megaAVR-0__ 系統の`EVSYS`事象システムに対して __AVR_Dx__ 系統（`AVR_EVSYS==200`）相当の糖衣構文を与える。
 この系統は機能的には以後の系統に対する下位互換だが、
 当代に限って命名規則に後世代との一貫性が欠けるのを隠蔽できる。
 
@@ -837,16 +838,24 @@ __megaAVR-0__ 系統の`EVSYS`事象システムに対して __AVR_Dx__ 系統�
 記法も機能も __AVR_Dx__ 系統と互換で、
 兄弟関係にある __tinyAVR-0/1__ とは
 機能的にもバイナリ的にも互換性はない。
-両者は大きく異なるので糖衣文も書けない。
+両者は大きく異なるので糖衣構文も書けない。
 
-### #define \_PROTECTED\_WRITE(reg, value) *etc...*
+## \<variant_macro_digital.h\>
+
+- [place of folder](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/variants)
+
+依存性：`<avr/io.h>`
+
+> __reduceAVR__ にのみ存在し、かつ個別のボード定義依存。
 
 __reduceAVR__ の`<avr/io.h>`に対して、
-__modernAVR__ に寄せた糖衣文を追加する。
+__modernAVR__ に寄せた糖衣構文を提供する。
 これにより最新世代に準じた可読性に勝る記法で多くを書けるようになる。
-両者が混在しても構わない。
+一部を除き、両者の記述が混在しても構わない。原則、それらのコンパイル出力結果はバイト単位で同一となる。
 
-> 一部重複するマクロには独自の別名を与えられる。PORTB→IOPORTBなど。
+> 原本である`ioXXX.h`（その幾つかは既に NRND に伴ってメンテナンス終了）に含まれる既知の不備を補うため
+> 元のマクロ名が変更されたり、機能が変更されたものがあるため混在できない記述が若干ある。
+> 例えばオリジナルの`PORTB`は`POTB`に変更され、糖衣構文での`PORTB`は`PINB`と等価になるなど。
 
 有効なら`AVR_MODERNAVR_LIKE_REDUCEAVR`マクロが宣言される。
 
@@ -867,7 +876,7 @@ __modernAVR__ に寄せた糖衣文を追加する。
 - DDRB = (1 << DDB1);      // PB1 (PWM OC0B) direction output
 + /* AVR_MODERNAVR_LIKE_REDUCEAVR */
 + PORTB_DIR |= PIN1_bm;
-+ // pinMode(PIN_PB1, OUTPUT); /* macro_api enable */
++ // pinModeMacro(PIN_PB1, OUTPUT); /* macro_api enable */
 
   /* Timer Control */
 
@@ -876,7 +885,10 @@ __modernAVR__ に寄せた糖衣文を追加する。
 - TCCR0B = (1 << WGM02) | (3 << CS00);    // CTC mode; use OCR0A; Clock Prescale division 64
 - OCR0A = 15624;                          // 1 second; ie 0.5Hz (== 1000000L / 64 - 1)
 + /* AVR_MODERNAVR_LIKE_REDUCEAVR */
-+ TIM0_CTRLA = TIM_WGMODE_CTC_CMPA_L_gc | TIM_CPMODE_OC0B_TOGGLE_gc;
-+ TIM0_CTRLB = TIM_WGMODE_CTC_CMPA_H_gc | TIM_CLKSEL_CLKDIV64_gc;
-+ TIM0_CMPA = 1000000L / 64 - 1;
++ TCB0_CTRLA = (TCB_WGMODE_CTC_CMPA_gc & TCB_WGMODE_A_gm) | TCB_WOB_TOGGLE_gc;
++ TCB0_CTRLB = (TCB_WGMODE_CTC_CMPA_gc & TCB_WGMODE_B_gm) | TCB_CLKSEL_CLKDIV64_gc;
++ TCB0_CMPA = 1000000L / 64 - 1;
 ```
+
+> この例の`TCB0`は、ATtiny4/5/9/10/20/102/104 で本来個別に異なるビット操作記述（`TIM0`と`TIM1`の相違など）を、統一された糖衣構文で制御可能にしている。
+> 同様に`TCA0`は ATtiny20/40 で統一された糖衣構文となる。

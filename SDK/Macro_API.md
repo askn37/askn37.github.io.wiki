@@ -16,9 +16,10 @@ AVR-LIBCのうち多用する一部も一括して組み込む。
 - `<avr/io.h>` `<avr/interrupt.h>` `<avr/pgmspace.h>` `<avr/sleep.h>`
 `<util/atomic.h>` `<inttypes.h>` `<stdbool.h>` `<api/btools.h>`
 `<api/delay_busywait.h>` `<api/macro_digital.h>` `<api/memspace.h>`
-`<api/power.h>` `<variant.h>`
+`<api/power.h>` `<variant.h>` `<variant_macro_digital.h>`
 
-> `<avr/io.h>` `<variant.h>` はボード定義依存。
+> `<avr/io.h>` `<variant.h>` はボード定義依存。\
+> `<variant_macro_digital.h>` は __reduceAVR__ にてボード定義依存。
 
 - `Macro_API`はマクロによって Arduino標準API の一部を模倣する。
 これによって少なくとも`Blink.ino`はエラーなくビルドすることが出来る。
@@ -157,6 +158,9 @@ extern const uint8_t FooBin[], FooBin_end[] PROGMEM;
 const size_t _sizeof_FooBin = FooBin_end - FooBin; // ファイルサイズに一致
 ```
 
+> [!TIPS]
+> Arduino IDE/CLIはビルド時にスケッチフォルダを一時作業フォルダにコピーするが、このときのファイル拡張子が限定されている。相対パスで指定できるのはそれらのファイルに限られるため、このマクロでは絶対パスを指定しなければ期待した動作を得られない。この制限を超えられるようマクロ`SKETCH_PATH`には元のスケッチフォルダの絶対パスが格納されている。
+
 > 実際の使用例は[[Import_BinFileサンプル]](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Miscellaneous/Import_BinFile)を参照のこと。
 
 ### #define IMPORT_BINFILE_PART(sect, sym, file, ofs, siz)
@@ -294,7 +298,7 @@ openDrainWriteMacro(PIN_PA2, HIGH);   /* Direction Hi-Z */
 openDrainWriteMacro(PIN_PA2, TOGGLE); /* Sink or Hi-Z toggle */
 ```
 
-> __reduceAVR__ では`digitalWriteMacro`で`TOGGLE`は機能しない。
+> __reduceAVR__ では`openDrainWriteMacro`で`TOGGLE`は機能しない。
 
 ```digitalWriteMacro``` は対応するすべてのAVRで、1CPUサイクルで実行を完結する。
 これでは動作が早すぎるために「書いてすぐ読んだ」場合は、正しい値を得られない可能性がある。
