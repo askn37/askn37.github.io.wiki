@@ -52,7 +52,7 @@ AVR-LIBCのうち多用する一部も一括して組み込む。
 |nop()|__builtin_avr_nop()|NOP
 |openDrainWrite(PIN,OUT)|openDrainWriteMacro(PIN,OUT)|OPENDRAINWRITE
 |pinMode(PIN,DIR)|pinModeMacro(PIN,DIR)|PINMODE
-|wdt_reset()|__builtin_avr_wdr()|WDR_RESET
+|wdt_reset()|__builtin_avr_wdr()|WDT_RESET
 
 > マクロなので他の同名関数は`namespace` `class`メンバーにも関係なく、こちらで上書きされることに注意。\
 > この場合別名マクロを無効化しないと、意図しないコードが出力あるいはエラーになることだろう。
