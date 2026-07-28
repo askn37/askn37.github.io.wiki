@@ -30,23 +30,29 @@ AVR-LIBCのうち多用する一部も一括して組み込む。
 - その他の`C言語.c` `C++言語.cpp`ファイル（場合によっては`アセンブラ.S`も）
 についてはそうではない。明示的にインクルード文を書かなければ組み込まれない。
 
+> [!TIPS]
+> Arduino IDE/CLI でビルドするなら`.c`や`.cpp`には`#include <api/macro_api.h>` を記述するだけで良い。\
+> 素のGCCで利用する場合はコンパイルオプションに`-std=gnu11`または`-std=gnu++17`と、少なくとも追加インクルードパスに`variants/<mcu名>`が必要になる。
+
 ### 別名マクロ
 
 以下の別名マクロは事前に`DISABLE_ALIAS_<大文字別名>`が定義されていると個別に無効化出来る。
 
-|別名|原義|
-|-|-|
-|delay(_MS)|delay_millis(_MS)
-|delayMicroseconds(_US)|delay_micros(_US)
-|digitalRead(PIN)|digitalReadMacro(PIN)
-|digitalWrite(PIN,OUT)|digitalWriteMacro(PIN,OUT)
-|interrupts()|__builtin_avr_sei()
-|map(_X,_IMIN,_IMAX,_OMIN,_OMAX)|map_long(_X,_IMIN,_IMAX,_OMIN,_OMAX)
-|noInterrupts()|__builtin_avr_cli()
-|nop()|__builtin_avr_nop()
-|openDrainWrite(PIN,OUT)|openDrainWriteMacro(PIN,OUT)
-|pinMode(PIN,DIR)|pinModeMacro(PIN,DIR)
-|wdt_reset()|__builtin_avr_wdr()
+|別名|原義|DISABLE_ALIAS_*|
+|:-|:-|:-|
+|bit_clear(str,bit)|((sfr) &= ~_BV(bit))|BIT_CLEAR
+|bit_set(str,bit)|((sfr) \|= _BV(bit))|BIT_SET
+|delay(_MS)|delay_millis(_MS)|DELAY
+|delayMicroseconds(_US)|delay_micros(_US)|DELAYMICROSECONDS
+|digitalRead(PIN)|digitalReadMacro(PIN)|DIGITALREAD
+|digitalWrite(PIN,OUT)|digitalWriteMacro(PIN,OUT)|DIGITALWRITE
+|interrupts()|__builtin_avr_sei()|INTERRUPTS
+|map(_X,_IMIN,_IMAX,_OMIN,_OMAX)|map_long(_X,_IMIN,_IMAX,_OMIN,_OMAX)|MAP
+|noInterrupts()|__builtin_avr_cli()|NOINTERRUPTS
+|nop()|__builtin_avr_nop()|NOP
+|openDrainWrite(PIN,OUT)|openDrainWriteMacro(PIN,OUT)|OPENDRAINWRITE
+|pinMode(PIN,DIR)|pinModeMacro(PIN,DIR)|PINMODE
+|wdt_reset()|__builtin_avr_wdr()|WDR_RESET
 
 > マクロなので他の同名関数は`namespace` `class`メンバーにも関係なく、こちらで上書きされることに注意。\
 > この場合別名マクロを無効化しないと、意図しないコードが出力あるいはエラーになることだろう。
