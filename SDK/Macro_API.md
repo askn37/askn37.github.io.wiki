@@ -31,7 +31,7 @@ AVR-LIBCのうち多用する一部も一括して組み込む。
 - その他の`C言語.c` `C++言語.cpp`ファイル（場合によっては`アセンブラ.S`も）
 についてはそうではない。明示的にインクルード文を書かなければ組み込まれない。
 
-> [!TIPS]
+> [!TIP]
 > Arduino IDE/CLI でビルドするなら`.c`や`.cpp`には`#include <api/macro_api.h>` を記述するだけで良い。\
 > 素のGCCで利用する場合はコンパイルオプションに`-std=gnu11`または`-std=gnu++17`と、少なくとも追加インクルードパスに`variants/<mcu名>`が必要になる。
 
@@ -158,7 +158,7 @@ extern const uint8_t FooBin[], FooBin_end[] PROGMEM;
 const size_t _sizeof_FooBin = FooBin_end - FooBin; // ファイルサイズに一致
 ```
 
-> [!TIPS]
+> [!TIP]
 > Arduino IDE/CLIはビルド時にスケッチフォルダを一時作業フォルダにコピーするが、このときのファイル拡張子が限定されている。相対パスで指定できるのはそれらのファイルに限られるため、このマクロでは絶対パスを指定しなければ期待した動作を得られない。この制限を超えられるようマクロ`SKETCH_PATH`には元のスケッチフォルダの絶対パスが格納されている。
 
 > 実際の使用例は[[Import_BinFileサンプル]](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Miscellaneous/Import_BinFile)を参照のこと。
