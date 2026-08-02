@@ -19,6 +19,7 @@ __警告: Arduino互換APIは提供されない。__
     - 旧世代AVRのうち TPI方式に対応した系統。（Atmelブランド世代）
   - [__MultiX Zinnia UPDI4AVR Firmware Builder__](https://github.com/askn37/multix-zinnia-updi4avr-firmware-builder/)
     - __SDK [megaAVR]__ から派生した __MultiX Zinnia UPDI4AVR__ ハードウェア用のファームウェア作成用SDK。
+    - __更新凍結中。__ 後継プロジェクトは[UPDI4AVR-USB](https://github.com/askn37/UPDI4AVR-USB/)
 - [__BuildOptions__](https://github.com/askn37/askn37.github.io/wiki/SDK_BuildOptions) -- IDEサブメニューで変更できるビルド設定
 - __[Core Modules](https://github.com/askn37/MacroMicroAPI_core) リファレンス__
   - [Macro_API](https://github.com/askn37/askn37.github.io/wiki/Macro_API)
@@ -114,10 +115,10 @@ __警告: Arduino互換APIは提供されない。__
   - [ICSPコネクタ端子配列](https://github.com/askn37/askn37.github.io/wiki/ICSP_Connector)
   - [Bootloaders for modernAVR](https://github.com/askn37/multix-zinnia-sdk-modernAVR/tree/main/bootloaders)
   - [Bootloaders for megaAVR / tinyAVR](https://github.com/askn37/multix-zinnia-sdk-megaAVR/tree/main/bootloaders)
-  - [UPDI4AVR Software](https://github.com/askn37/UPDI4AVR-Software/)
-  - [UPDI4AVR Firmware (FW634B)](https://github.com/askn37/multix-zinnia-updi4avr-firmware-builder/tree/main/libraries/UPDI4AVR/examples/UPDI4AVR_FW634B)
+  - [UPDI4AVR Software](https://github.com/askn37/UPDI4AVR-Software/) *更新凍結中*
+  - [UPDI4AVR Firmware (FW634B)](https://github.com/askn37/multix-zinnia-updi4avr-firmware-builder/tree/main/libraries/UPDI4AVR/examples/UPDI4AVR_FW634B) *更新凍結中*
   - [UPDI4AVR-USB](https://github.com/askn37/UPDI4AVR-USB/)
-  - [TPI4AVR Software](https://github.com/askn37/TPI4AVR/)
+  - [TPI4AVR Software](https://github.com/askn37/TPI4AVR/) *更新凍結中*
   - [JTAG2UPDI Firmware (Clone)](https://github.com/askn37/jtag2updi/)
 
 > __reduceAVR__ は上述のほとんどの機能とライブラリを使用できないことに注意。
