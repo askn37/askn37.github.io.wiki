@@ -93,7 +93,7 @@ __警告: Arduino互換APIは提供されない。__
 
 > __太字__ は実物確認済
 
-### [modernAVR] AVR DA/DB/DD/DU/EA/EB
+### [modernAVR] AVR DA/DB/DD/DU/EA/EB/LA/SD
 
 |系統|pin|8KiB|16KiB|32KiB|64KiB|128KiB
 |-|-|-|-|-|-|-|
@@ -132,16 +132,24 @@ __警告: Arduino互換APIは提供されない。__
 ||28||AVR16EB28|AVR32EB28
 ||32||__AVR16EB32__|AVR32EB32
 |AVR_LA
-||14||*AVR16LA14*|*AVR32LA14*
-||20||*AVR16LA20*|*AVR32LA20*
-||28||*AVR16LA28*|*AVR32LA28*
-||32||*AVR16LA32*|*AVR32LA32*
+||14||*AVR16LA14*|AVR32LA14
+||20||*AVR16LA20*|AVR32LA20
+||28||*AVR16LA28*|AVR32LA28
+||32||*AVR16LA32*|__AVR32LA32__
+|AVR_SD
+||14|||AVR32SD14
+||20|||AVR32SD20
+||28|||AVR32SD28
+||32|||__AVR32SD32__
 
+- __Curiosity Nano ATtiny1617__ : w/o bootloader
 - __Curiosity Nano ATtiny1627__ : w/o bootloader
 - __Curiosity Nano AVR128DB48__ : w/o bootloader
 - __Curiosity Nano AVR64DU32__ : w/o bootloader
 - __Curiosity Nano AVR64EA48__ : w/o bootloader
 - __Curiosity Nano AVR64EB32__ : w/o bootloader
+- __Curiosity Nano AVR32LA32__ : w/o bootloader
+- __Curiosity Nano AVR32SD32__ : w/o bootloader
 
 > __太字__ は実物確認済\
 > *斜体* は今後対応予定\
@@ -277,6 +285,15 @@ AVRDUDE 8.0からは EDBGプロトコルを介した jtag3updi 互換相当と�
 また `boot_ax/dx/ex`3.72 同等のスニペット拡張を持ち、自己フラッシュ領域書き換え、および BOOTROW特殊領域の書き換えを支援する。
 
 ## 更新履歴
+
+- 0.4.4 (26/08/05)
+  - __AVR32SD14/20/28/32__ に対応
+  - Microchip.AVR8-atpack を`20260522` に更新
+
+- 0.4.3 (26/07/30)
+  - AVRDUDEを`8.2-avrdude`に更新
+  - メニューからBODとUPDI関係を非表示に変更（`.fuse`ファイルでの設定を推奨）
+  - カスタムリンカスクリプトを`variants`へ移動
 
 - 0.4.2 (26/07/12)
   - アップデート: `MacroMicroAPI_core` `MacroMicroAPI_lib`
