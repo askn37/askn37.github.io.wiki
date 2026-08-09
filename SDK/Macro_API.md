@@ -300,20 +300,21 @@ openDrainWriteMacro(PIN_PA2, TOGGLE); /* Sink or Hi-Z toggle */
 
 > __reduceAVR__ では`openDrainWriteMacro`で`TOGGLE`は機能しない。
 
-```digitalWriteMacro``` は対応するすべてのAVRで、1CPUサイクルで実行を完結する。
+`digitalWriteMacro` は対応するすべてのAVRで、1CPUサイクルで実行を完結する。
 これでは動作が早すぎるために「書いてすぐ読んだ」場合は、正しい値を得られない可能性がある。
 それが必要な場合は次のように 1CPUサイクルの遅延を挿入すること。
 
 ```c
 pinModeMacro(PIN_PA7, INPUT_PULLUP);    // Allow digital input
-digitalWrite(PIN_PA7, TOGGLE);          // Write GPIO
-__builtin_avr_nop();                    // 1 CPU cycle delay
+digitalWriteMacro(PIN_PA7, TOGGLE);     // Write GPIO
+nop();                                  // 1 CPU cycle delay
 bool state = digitalRead(PIN_PA7);      // Read back GPIO
 ```
 
-> なおスタートアップコードの暗黙の`initVariant`を用いて
+> [!WARNING]
+> スタートアップコードの暗黙の`initVariant`を用いて
 MCU初期化した場合の外部端子既定状態は
-アナログ入力許可であって、デジタル入力禁止である。
+アナログ入力許可／デジタル入力禁止（`PORT_ISC_INPUT_DISABLE_gc`）である。
 `digitalRead`を使う場合、外部割込入力を使う場合、
 およびデジタル周辺機能入力に使う場合は
 その前に`pinMode`あるいは`pinControlRegister`
@@ -368,12 +369,25 @@ ISR( portIntrruptVector(PIN_SPI0_SS) ) {
 
 ### #define portRegister(PIN\_NAME)
 
-PIN_NAME に対応する```PORTx```群レジスタを指す別名。
+PIN_NAME に対応する`PORTx`群レジスタを指す別名。
 レジスタ名を添えることで右辺にも左辺にも書ける。
 
 ```c
 portRegister(PIN_PA4).OUT &= ~_BV( pinPosition(PIN_PA4) );
 /* digitalWriteMacro(PIN_PA4, LOW) に同等 */
+```
+
+> __reduceAVR__ でこれは機能しない。
+
+### #define vportRegister(PIN\_NAME)
+
+PIN_NAME に対応する`VPORTx`群レジスタを指す別名。
+レジスタ名を添えることで右辺にも左辺にも書ける。
+機能的には`portRegister`と同一。
+
+```c
+vportRegister(PIN_PA4).INTFLAGS |= PIN_PA4;
+/* VPORTA.INTFLAGS |= _BV(4) に同等 */
 ```
 
 > __reduceAVR__ でこれは機能しない。

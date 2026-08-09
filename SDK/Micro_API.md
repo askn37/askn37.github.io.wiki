@@ -4,11 +4,13 @@
 
 - [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main)
 
+> このヘッダは `<api/macro_api.h>` も組み込む。
+
 `スケッチ.ino`からは無条件で組み込まれるC/C++ヘッダファイル。
 他の`C言語.c` `C++言語.cpp`ファイルからは明示的に指定しなければ読み込まれない。
 
-> スケッチフォルダ中に最低ひとつは（その中身が空であっても）
-`スケッチ.ino`が存在しなければならないので、必ず1回はビルド中に読み込まれることに注意。
+> スケッチフォルダ中には（その中身が空であっても）
+`スケッチフォルダ名.ino`が存在しなければならないので、必ず1回はビルド中に読み込まれることに注意。
 
 ### \_\_attribute\_\_((weak)) void yield (void)
 
@@ -49,8 +51,43 @@ __協調的マルチタスク__ の実装については
 
 依存性： `<stdlib.h>`
 
+> `<api/macro_api.h>`ではロードされない。
+
 C++クラス記述用の`new`と`delete`を使用可能にする。
 `malloc`と`free`で実装されているため、使用すると出力バイナリ量は約800〜1100byte増加する。
+
+```cpp
+// C++記述
+#include <new>
+
+/* C記述 */
+#include <new.h>
+```
+
+## \"usrdef.h\"
+
+- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main)
+
+依存性： なし - `0.4.5`以降
+
+使用者定義設定ファイルの空テンプレート。当該ヘッダファイルがスケッチフォルダ（カレントディレクトリ）にあれば優先してそれが読まれるが、存在しなければこの空テンプレートが読まれてエラーにならない、というだけである。例えば個人資格情報等の環境変数／マクロ定義を`usrdef.h`に記録しかつ`.gitignore`で除外していれば情報を暴露せずに済む、という使い方をする。
+
+```c
+/* カレントディレクトリに存在するならそれが優先 */
+#include "usrdef.h"
+
+/* こう書いては意図通りにならない */
+#include <usrdef.h>
+
+/* パス指定を含むのは好ましくない */
+#include "../usrdef.h"
+```
+
+> [!WARNING]
+> スケッチフォルダ自体はインクルードパスに含まれないので、これが意図通り機能するのは（それを記述したファイルの存在する）カレントディレクトリのみである。
+
+> [!TIP]
+> `スケッチ名.ino`については`<Arduino.h>`より先にこのファイルを読ませる（その効能を上書きする）機会はない。
 
 ## \<api/btools.h\>
 
@@ -292,6 +329,8 @@ SOH/STX/ETXペイロードの BCC などに使われる。
 カプセル共有体宣言。
 主にバイナリペイロード用途。
 
+> `<api/macro_api.h>`ではロードされない。
+
 ### typedef union capsule16\_t
 
 16bit幅共有体。
@@ -354,6 +393,8 @@ Serial.println(count1, DEC);
 - [place of folder](https://github.com/askn37/MacroMicroAPI_lib/tree/main/src)
 
 依存性：`<avr/io.h>` `<avr/pgmspace.h>`
+
+> このヘッダは `<api/macro_api.h>` でも組み込まれる。
 
 ### #define NVMEM
 
@@ -524,6 +565,8 @@ CPU休止制御補助。
 
 依存性：`<avr/sleep.h>`
 
+> このヘッダは `<api/macro_api.h>` でも組み込まれる。
+
 ### #define power_down()
 
 `SLEEP_MODE_PWR_DOWN`設定で休止する。
@@ -531,6 +574,14 @@ CPU主クロックも停止する。
 外部ピン割込または RTC/PIT周辺機能の割込、WDT割込またはリセットのみが、この状態から脱することができる。
 外部ピン割込は ISC_BOTHEDGE または ISC_LOWLEVEL でなければならない。
 再開時にはCPU主クロック安定化遅延がかかる。
+
+```c
+power_down();
+
+/* ...は、以下のショートカット（以下同文） */
+set_sleep_mode(SLEEP_MODE_PWR_DOWN);
+sleep_enable();
+```
 
 ### #define power_idle()
 
