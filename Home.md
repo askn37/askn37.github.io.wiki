@@ -73,6 +73,7 @@ __警告: Arduino互換APIは提供されない。__
     - [リードバッファ付き組込ハードウェア実装UARTの実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/UART%20and%20USART/ReadUART_Echo)
     - [単純なソフトウェア実装UARTの実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/UART%20and%20USART/SoftwareUART_Echo)
     - [AVR_DD14/20品種での USART1_TXD 端子代替方法の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/UART%20and%20USART/Special_AVR_DD14)
+    - [GPIOキャプチャによる簡易ロジックアナライザー](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Timer%20applications/Logic_Analyzer)
   - I2C制御応用記述
     - [TWI/I2Cバス捜索の実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/TWI_BUS_Scan)
     - [OLEDディスプレイ（SSD1306 128x64 pixel）キャラクタコンソール実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Two%20Wire%20Interfaces/OLED_SSD1306_128x64)

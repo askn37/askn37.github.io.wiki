@@ -145,6 +145,7 @@ __警告: Arduino互換APIは提供されない。__
 - __Curiosity Nano ATtiny1617__ : w/o bootloader
 - __Curiosity Nano ATtiny1627__ : w/o bootloader
 - __Curiosity Nano AVR128DB48__ : w/o bootloader
+- __Curiosity Nano AVR64DD32__ : w/o bootloader
 - __Curiosity Nano AVR64DU32__ : w/o bootloader
 - __Curiosity Nano AVR64EA48__ : w/o bootloader
 - __Curiosity Nano AVR64EB32__ : w/o bootloader
@@ -226,14 +227,14 @@ AVR8-GCC 本体と AVR8-LIBC ライブラリは、Microchip社の一次配布元
 
 > macos版はIntelバイナリのみであるため、Rosseta 2が必要になる。macos28以後の利用者は、MacPortsやHomebrewを用いて各自手元環境でソースからビルドおよび手動インストールが必要になる。
 
-0.4.0以降
+0.4.3以降 - *0.4.0~2 は 8.1*
 
-- https://github.com/avrdudes/avrdude/releases/download/v8.1/avrdude_v8.1_macOS_64bit.tar.gz
-- https://github.com/avrdudes/avrdude/releases/download/v8.1/avrdude_v8.1_Windows_32bit.tar.gz
-- https://github.com/avrdudes/avrdude/releases/download/v8.1/avrdude_v8.1_Linux_ARMv6.tar.gz
-- https://github.com/avrdudes/avrdude/releases/download/v8.1/avrdude_v8.1_Linux_ARM64.tar.gz
-- https://github.com/avrdudes/avrdude/releases/download/v8.1/avrdude_v8.1_Linux_64bit.tar.gz
-- https://github.com/avrdudes/avrdude/releases/download/v8.1/avrdude_v8.1_Linux_32bit.tar.gz
+- https://github.com/avrdudes/avrdude/releases/download/v8.2/avrdude_v8.2_macOS_64bit.tar.gz
+- https://github.com/avrdudes/avrdude/releases/download/v8.2/avrdude_v8.2_Windows_32bit.tar.gz
+- https://github.com/avrdudes/avrdude/releases/download/v8.2/avrdude_v8.2_Linux_ARMv6.tar.gz
+- https://github.com/avrdudes/avrdude/releases/download/v8.2/avrdude_v8.2_Linux_ARM64.tar.gz
+- https://github.com/avrdudes/avrdude/releases/download/v8.2/avrdude_v8.2_Linux_64bit.tar.gz
+- https://github.com/avrdudes/avrdude/releases/download/v8.2/avrdude_v8.2_Linux_32bit.tar.gz
 
 
 0.4.x未満の AVRDUDE 実行バイナリは、Arduino社を一次配布元として提供される。
@@ -285,6 +286,15 @@ AVRDUDE 8.0からは EDBGプロトコルを介した jtag3updi 互換相当と�
 また `boot_ax/dx/ex`3.72 同等のスニペット拡張を持ち、自己フラッシュ領域書き換え、および BOOTROW特殊領域の書き換えを支援する。
 
 ## 更新履歴
+
+- 0.4.7 (26/08/20)
+  - `euboot`を 3.72.50 に更新
+  - `boards.txt` の若干の修正
+  - (lib) 新規サンプルスケッチの追加
+
+- 0.4.6 (26/08/20)
+  - `AVRXX_noloader...upload.maximum_size`のミスを修正
+  - (MicroAPI) `pinBitmask` マクロを追加
 
 - 0.4.5 (26/08/10)
   - (core) 使用者定義設定（`usrdef.h`）を追加
