@@ -200,6 +200,8 @@ AVR8-GCC 本体と AVR8-LIBC ライブラリは、Microchip社の一次配布元
   - https://askn37.github.io/archives/avr8-gnu-toolchain-3.7.0.1796-win32.any.x86_64.fix.zip
 - https://ww1.microchip.com/downloads/aemDocuments/documents/DEV/ProductDocuments/SoftwareTools/avr8-gnu-toolchain-3.7.0.1796-linux.any.x86_64.tar.gz
 
+- https://askn37.github.io/archives/Microchip.AVR8-atpack-20260817.zip
+- https://askn37.github.io/archives/Microchip.AVR8-atpack-20260522.zip
 - https://askn37.github.io/archives/Microchip.AVR8-atpack-20260521.zip
 
 > *avr-gcc >= 7.8.0 C11/C++17*<br/>
@@ -286,6 +288,11 @@ AVRDUDE 8.0からは EDBGプロトコルを介した jtag3updi 互換相当と�
 また `boot_ax/dx/ex`3.72 同等のスニペット拡張を持ち、自己フラッシュ領域書き換え、および BOOTROW特殊領域の書き換えを支援する。
 
 ## 更新履歴
+
+- 0.4.8 (26/09/01)
+  - (modernAVR) `boards.txt`に`Curiosity Nano`プリセットカテゴリを新設
+  - (modernAVR) Microchip.AVR8-atpack を`20260817` に更新
+  - (lib) サンプルスケッチ修正
 
 - 0.4.7 (26/08/20)
   - `euboot`を 3.72.50 に更新
