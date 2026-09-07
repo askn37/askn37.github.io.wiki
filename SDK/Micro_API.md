@@ -382,15 +382,19 @@ Serial.println(count1, DEC);
 
 ### inline void _CLKCTRL_SETUP (void)
 
+### inline void _CLKCTRL_SETUP (const uint8\_t _oschf_gm = 0) [modernAVR]
+
 対象 MCUの内蔵発振器と分周器で生成可能なすべての `F_CPU` 値に対応した設定を施す。
 最高速度は 24Mhz（あるいは 8M、20M、32Mhz）、最低速度は 512Hz（あるいは 500Hz）である。
 ボードサブメニューで選べるのはその代表的な一部にすぎない。
 
-- 外部発振器には対応していない。それを使うには自前で設定しなければならない。
+- 外部発振器には対応していない。それを使うには自前で設定しなければならない。（つまり既定の`main()`を上書きしなければならない）
+
+- modernAVR 版は `CLKCTRL_AUTOTUNE_*_gc` 等の追加情報を渡すための（省略可能な）引数を渡すことができる。引数を指定するには既定の`main()`を上書きするか、ボードメニュー`Build API`->`Macro API Enable without startup`環境が前提。
 
 ## \<api/memspace.h\>
 
-- [place of folder](https://github.com/askn37/MacroMicroAPI_lib/tree/main/src)
+- [place of folder](https://github.com/askn37/MacroMicroAPI_core/tree/main/api)
 
 依存性：`<avr/io.h>` `<avr/pgmspace.h>`
 

@@ -342,6 +342,15 @@ portRegister(PIN_PA4).OUT &= ~_BV( pinPosition(PIN_PA4) );
 /* digitalWriteMacro(PIN_PA4, LOW) に同等 */
 ```
 
+### #define pinBitmask(PIN\_NAME)
+
+PIN_NAME に対応する`PINn_bm`値を返す。
+
+```c
+portRegister(PIN_PA4).OUT &= ~pinBitmask(PIN_PA4);
+/* digitalWriteMacro(PIN_PA4, LOW) に同等 */
+```
+
 ### #define portIntrruptVector(PIN\_NAME)
 
 PIN_NAME に対応する`PORTx_PORT_vect`ラベルを指す別名。

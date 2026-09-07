@@ -17,13 +17,11 @@ __警告: Arduino互換APIは提供されない。__
     - AVR DA/DB/DD/EA 系統。（Microchipブランド世代）
   - [__MultiX Zinnia Product SDK [reduceAVR]__](https://github.com/askn37/multix-zinnia-sdk-reduceAVR)
     - 旧世代AVRのうち TPI方式に対応した系統。（Atmelブランド世代）
-  - [__MultiX Zinnia UPDI4AVR Firmware Builder__](https://github.com/askn37/multix-zinnia-updi4avr-firmware-builder/)
-    - __SDK [megaAVR]__ から派生した __MultiX Zinnia UPDI4AVR__ ハードウェア用のファームウェア作成用SDK。
-    - __更新凍結中。__ 後継プロジェクトは[UPDI4AVR-USB](https://github.com/askn37/UPDI4AVR-USB/)
 - [__BuildOptions__](https://github.com/askn37/askn37.github.io/wiki/SDK_BuildOptions) -- IDEサブメニューで変更できるビルド設定
 - __[Core Modules](https://github.com/askn37/MacroMicroAPI_core) リファレンス__
   - [Macro_API](https://github.com/askn37/askn37.github.io/wiki/Macro_API)
   - [Micro_API](https://github.com/askn37/askn37.github.io/wiki/Micro_API)
+    - [[reduceAVR] 補足](https://github.com/askn37/askn37.github.io/wiki/reduceAVR)
   - [HarfUART](https://github.com/askn37/askn37.github.io/wiki/HarfUART) -- 割込を使わない半二重非同期UARTクラス
   - [TWIM](https://github.com/askn37/askn37.github.io/wiki/TWIM) -- 割込を使わない二線式I2C主装置クラス
 - __[Core Libraries](https://github.com/askn37/MacroMicroAPI_lib) リファレンス__ -- マイクロコントローラーデバイス応用開発支援
@@ -109,6 +107,8 @@ __警告: Arduino互換APIは提供されない。__
     - [[reduceAVR] WDT周期割込による"Blink"実演](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples/Blink%20variations/Blink_03_WDT)
     - [[reduceAVR] 2種の周期割込による"Blink"実演（ホタル明滅）](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples/Blink%20variations/Blink_04_Interrupt_PFM)
     - [[reduceAVR] 2種の周期割込による"Blink"実演（ホタル明滅）Rev.B](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples/Blink%20variations/Blink_05_8bit_PFM)
+  - UART制御応用記述
+    - [[reduceAVR] 単純な組込ハードウェア実装UARTの実演（ATtiny102/104専用）](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples/UART%20and%20USART/TinyUART)
   - その他の応用記述
     - [[reduceAVR] “UPDI Reset Plus” Firmware](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples/Miscellaneous/UPDI_Reset_Plus)
 - __Appendix__
