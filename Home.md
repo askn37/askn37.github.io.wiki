@@ -111,16 +111,20 @@ __警告: Arduino互換APIは提供されない。__
     - [[reduceAVR] 単純な組込ハードウェア実装UARTの実演（ATtiny102/104専用）](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples/UART%20and%20USART/TinyUART)
   - その他の応用記述
     - [[reduceAVR] “UPDI Reset Plus” Firmware](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples/Miscellaneous/UPDI_Reset_Plus)
+- __FAQ and HACK__
+  - [AVR-LIBC ヘッダーファイル要約](https://github.com/askn37/askn37.github.io/wiki/AVR_LIBC_Header)
+  - [CCL注文論理回路応用例](https://github.com/askn37/askn37.github.io/wiki/CCL_LUT)
 - __Appendix__
   - [modernAVR 周辺機能比較一覧](https://github.com/askn37/askn37.github.io/wiki/Peripheral)
   - [ICSPコネクタ端子配列](https://github.com/askn37/askn37.github.io/wiki/ICSP_Connector)
-  - [Bootloaders for modernAVR](https://github.com/askn37/multix-zinnia-sdk-modernAVR/tree/main/bootloaders)
-  - [Bootloaders for megaAVR / tinyAVR](https://github.com/askn37/multix-zinnia-sdk-megaAVR/tree/main/bootloaders)
-  - [UPDI4AVR Software](https://github.com/askn37/UPDI4AVR-Software/) *更新凍結中*
-  - [UPDI4AVR Firmware (FW634B)](https://github.com/askn37/multix-zinnia-updi4avr-firmware-builder/tree/main/libraries/UPDI4AVR/examples/UPDI4AVR_FW634B) *更新凍結中*
-  - [UPDI4AVR-USB](https://github.com/askn37/UPDI4AVR-USB/)
-  - [TPI4AVR Software](https://github.com/askn37/TPI4AVR/) *更新凍結中*
-  - [JTAG2UPDI Firmware (Clone)](https://github.com/askn37/jtag2updi/)
+  - [Bootloaders for modernAVR](https://github.com/askn37/multix-zinnia-sdk-modernAVR/tree/main/bootloaders) - AVR-Dx/Ex/Lx/Sx 系統用 Arduino 互換ブートローダー
+  - [Bootloaders for megaAVR / tinyAVR](https://github.com/askn37/multix-zinnia-sdk-megaAVR/tree/main/bootloaders) - tinyAVR-0/1/2、megaAVR-0 系統用 Arduino 互換ブートローダー
+  - [UPDI4AVR-USB](https://github.com/askn37/UPDI4AVR-USB/) - UPDI/PDI/TPI/ISP プログラムライター
+  - [JTAG2UPDI Firmware (Clone)](https://github.com/askn37/jtag2updi/) - UPDI プログラムライター
+  - *以下は更新凍結中 : 参考リンク*
+    - [UPDI4AVR Software](https://github.com/askn37/UPDI4AVR-Software/)
+    - [UPDI4AVR Firmware (FW634B)](https://github.com/askn37/multix-zinnia-updi4avr-firmware-builder/tree/main/libraries/UPDI4AVR/examples/UPDI4AVR_FW634B)
+    - [TPI4AVR Software](https://github.com/askn37/TPI4AVR/)
 
 > __reduceAVR__ は上述のほとんどの機能とライブラリを使用できないことに注意。
 

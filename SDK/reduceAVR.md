@@ -148,7 +148,7 @@ ATtiny102/104専用の、単純な組込ハードウェア実装UART。
 
 - `PORTx` については、`VPORTx` （等価の別名）を代わりに使用する。あるいは`PORTx_XXX`形式で記述する。
 
-```diff:c
+```diff
   /* PORTB |= _BM(PORTB0); */
 - PORTB.OUT |= PIN_PB0_bm;
 + VPORTB.OUT |= PIN_PB0_bm;
@@ -164,7 +164,7 @@ ATtiny102/104専用の、単純な組込ハードウェア実装UART。
 
 - `PULLUP`のレジスター設定方法が異なる。
 
-```diff:c
+```diff
 - pinControlRegister(PIN_PB3) = PORT_PULLUPEN_bm;
 + portRegister(PIN_PB3).PUB |= pinBitmask(PIN_PB3);
 ```
