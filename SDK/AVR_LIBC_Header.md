@@ -5,7 +5,7 @@
 - toolchain/avr/include/avr/include/ -- AVR-LIBC 修正ライブラリ
 - toolchain/avr/include/avr/include/avr/ -- AVR8 依存 HAL
 - toolchain/lib/gcc/avr/\<ver\>/include/ -- C標準 サブセット
-  - toolchain/lib/gcc/avr/\<ver\>/include-fixed/ - C標準 修正（コンパイラが自動処理する）
+  - toolchain/lib/gcc/avr/\<ver\>/include-fixed/ -- C標準 修正（コンパイラが自動処理する）
 
 ## <avr/io.h>
 
@@ -182,8 +182,8 @@ EEPROM 操作関数。
 - (attribute) `PROGMEM` メモリ属性
   - `__attribute__((__progmem__))` に等価
 - 型宣言：`prog_void` `prog_char` `prog_uchar` `prog_int8_t` `prog_uint8_t` `prog_int16_t` `prog_uint16_t` `prog_int32_t` `prog_uint32_t` `prog_int64_t` `prog_uint64_t`
-- (macro) `PGM_P` - `const char *` - ショートカット
-- (macro) `PGM_VOID_P` - `const void *` - ショートカット
+- (typedef) `PGM_P` - `const char *` - ショートカット
+- (typedef) `PGM_VOID_P` - `const void *` - ショートカット
 - (macro) `PSTR(s)` - `static const char [] PROGMEM` - ポインタ関数
 - uint8_t `pgm_read_byte_near(address_short)`
 - uint16_t `pgm_read_word_near(address_short)`
@@ -423,8 +423,8 @@ CRC計算ユーティリティ。[MacroMicroAPI (core)](https://github.com/askn3
 - void `_delay_us(double)`
 
 > このファイルは度々修正／変更されており、AVR-LIBC バージョン依存動作をする。<br/>
-> 通常の AVR-GCC は、`doble == float` 精度。<br/>
-> 整数指定型は [MacroMicroAPI (core)](https://github.com/askn37/MacroMicroAPI_core) で機能拡張。
+> 通常の AVR-GCC は、`doble == float` 精度。この精度落ちのために意図した動作をしない場合がありうる。<br/>
+> （精度落ちしない）整数指定型は [MacroMicroAPI (core)](https://github.com/askn37/MacroMicroAPI_core) で機能実装。
 
 ## <util/eu_dst.h>
 
@@ -442,6 +442,8 @@ CRC計算ユーティリティ。[MacroMicroAPI (core)](https://github.com/askn3
 
 - (macro) `parity_even_bit(val)`
   - val に含まれる 1のビット量を数えて奇数なら 真
+
+> GCC拡張 `__builtin_popcount(x)` としていることは同じ。
 
 ## <util/setbaud.h>
 
@@ -662,7 +664,7 @@ IOストリーム関数等を定義している。
 #include <stdlib.h>
 
 static int _printf_putchar (char _c, FILE *_fp) {
-  return ((class Print *)(fdev_get_udata(_fp)))→write((uint8_t) _c);
+  return ((class Print *)(fdev_get_udata(_fp)))->write((uint8_t) _c);
 }
 
 Print& Print::printf (const char *_format, ...) {
