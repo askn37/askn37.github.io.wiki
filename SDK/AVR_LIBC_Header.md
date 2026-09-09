@@ -5,6 +5,7 @@
 - toolchain/avr/include/avr/include/ -- AVR-LIBC 修正ライブラリ
 - toolchain/avr/include/avr/include/avr/ -- AVR8 依存 HAL
 - toolchain/lib/gcc/avr/\<ver\>/include/ -- C標準 サブセット
+  - toolchain/lib/gcc/avr/\<ver\>/include-fixed/ - C標準 修正（コンパイラが自動処理する）
 
 ## <avr/io.h>
 
@@ -168,7 +169,7 @@ EEPROM 操作関数。
 
 `LOCK` 関係のメモリセクションや初期値を定義する。modernAVR では使用しない。
 
-## <avr/parity.h> -> <util/parity.h>
+## <avr/parity.h> → <util/parity.h>
 
 （移動）パリティ関係ユーティリティ。
 
@@ -275,10 +276,10 @@ AVR-LIBC で多用するマクロユーティリティ。
   - `__vector_N` というラベルに変換する。つまり `ISR()`割込ベクタの第一引数を生成する。指定可能な `N` は `_AVR_IOXXX_H_` で定義されている。
 - (macro) `bit_is_set(sfr, bit)`
   - `(str | _BV(bit))` に同じ。
-  - `bit_set(sfr, bit)`はない。-> [MacroMicroAPI (core)](https://github.com/askn37/MacroMicroAPI_core) で拡張実装
+  - `bit_set(sfr, bit)`はない。→ [MacroMicroAPI (core)](https://github.com/askn37/MacroMicroAPI_core) で拡張実装
 - (macro) `bit_is_clear(sfr, bit)`
   - `(str & _BV(bit))` に同じ。
-  - `bit_clear(sfr, bit)`はない。-> [MacroMicroAPI (core)](https://github.com/askn37/MacroMicroAPI_core) で拡張実装
+  - `bit_clear(sfr, bit)`はない。→ [MacroMicroAPI (core)](https://github.com/askn37/MacroMicroAPI_core) で拡張実装
 - (macro) `loop_until_bit_is_set(sfr, bit)`
   - `while (str & _BV(bit))` に同じ。
   - str に bit がセットされるまでループする。従って str は一般に、IOレジスタである。
@@ -431,7 +432,7 @@ CRC計算ユーティリティ。[MacroMicroAPI (core)](https://github.com/askn3
 
 欧州連合（EU）向けサマータイム補正関数。メンテナンスされていないため、試験的。
 
-- int `eu_dst(const time_t *, int32_t *)`
+- int `eu_dst (const time_t *, int32_t *)`
 
 ## <util/parity.h>
 
@@ -479,7 +480,7 @@ modernAVR では使用できない。
 
 米国（USA）向けサマータイム補正関数。メンテナンスされていないため、試験的。
 
-- int `usa_dst(const time_t *, int32_t *)`
+- int `usa_dst (const time_t *, int32_t *)`
 
 ## <alloca.h>
 
@@ -487,7 +488,7 @@ modernAVR では使用できない。
 
 AVR-LIBC修正 `alloca` 関数インポート。
 
-- void * `alloca(size_t)`
+- void * `alloca (size_t)`
   - `__builtin_alloca(size)` に等価。
 
 ## <assert.h>
@@ -501,7 +502,7 @@ AVR-LIBC修正 `assert` マクロ関数インポート。
   - （``NDEBUG``定義済）なにもしない。
   - （`__ASSERT_USE_STDERR`定義済）`e`式が偽なら void `__assert(__func__, __FILE__, __LINE__, #e)`を実行。
 
-> AVR-GCC では実装先がないので、実行時には単に停止する。
+> AVR-GCC では実装先がないので、実行時には単に割込禁止で無限ループ停止。
 
 ## <ctype.h>
 
@@ -509,22 +510,22 @@ AVR-LIBC修正 `assert` マクロ関数インポート。
 
 AVR-LIBC修正 キャラクタ文字判定／変換関数。引数はいずれも`int`型だが、`char`文字を格納して渡す。（つまり int `read()`と対応している）
 
-- int `isalnum(int)`
-- int `isalpha(int)`
-- int `isascii(int)`
-- int `isblank(int)`
-- int `iscntrl(int)`
-- int `isdigit(int)`
-- int `isgraph(int)`
-- int `islower(int)`
-- int `isprint(int)`
-- int `ispunct(int)`
-- int `isspace(int)`
-- int `isupper(int)`
-- int `isxdigit(int)`
-- int `toascii(int)`
-- int `tolower(int)`
-- int `toupper(int)`
+- int `isalnum (int)`
+- int `isalpha (int)`
+- int `isascii (int)`
+- int `isblank (int)`
+- int `iscntrl (int)`
+- int `isdigit (int)`
+- int `isgraph (int)`
+- int `islower (int)`
+- int `isprint (int)`
+- int `ispunct (int)`
+- int `isspace (int)`
+- int `isupper (int)`
+- int `isxdigit (int)`
+- int `toascii (int)`
+- int `tolower (int)`
+- int `toupper (int)`
 
 ## <errno.h>
 
@@ -533,7 +534,7 @@ AVR-LIBC修正 キャラクタ文字判定／変換関数。引数はいずれ�
 AVR-LIBC修正 エラー番号ユーティリティ。
 `<stdio.h>`と合わせて使用する。
 
-## <fcntl.h> -> <sys/types.h>
+## <fcntl.h> → <sys/types.h>
 
 （代替）AVR-LIBC修正 ファイル制御関数。
 `<stdio.h>`と合わせて使用する。
@@ -661,7 +662,7 @@ IOストリーム関数等を定義している。
 #include <stdlib.h>
 
 static int _printf_putchar (char _c, FILE *_fp) {
-  return ((class Print *)(fdev_get_udata(_fp)))->write((uint8_t) _c);
+  return ((class Print *)(fdev_get_udata(_fp)))→write((uint8_t) _c);
 }
 
 Print& Print::printf (const char *_format, ...) {
@@ -773,7 +774,7 @@ AVR-LIBC修正 ライブラリ関数ヘッダファイル。
 
 - struct `div_t`
 - struct `ldiv_t`
-- void `abort (void)`
+- void `abort (void)` - `exit`と実質同じ
 - int `abs (int)`
 - lint `labs (int)`
 - void `bsearch (const void *, const void *, size_t, size_t, &compar)`
@@ -784,8 +785,8 @@ AVR-LIBC修正 ライブラリ関数ヘッダファイル。
 - unsigned long `strtoul (const char *, char **, int)`
 - long `atol (const char *)`
 - int `atoi (const char *)`
-- void `exit (int)`
-- void * `malloc (size_t __size)`
+- void `exit (int)` - AVR では `cli`して無限ループ
+- void * `malloc (size_t)`
 - void `free (void *)`
 - void * `calloc (size_t, size_t)`
 - void * `realloc (void *, size_t)`
@@ -946,22 +947,27 @@ C標準 ISO C1X: 7.15 Alignment
 
 C標準 ISO C Standard: 7.15 Variable arguments
 
-- (macro) `va_start(v,l)`
-- (macro) `va_end(v)`
-- (macro) `va_arg(v,l)`
-- (macro) `va_copy(d,s)`
+- (macro) `va_start (v,l)`
+- (macro) `va_end (v)`
+- (macro) `va_arg (v,l)`
+- (macro) `va_copy (d,s)`
 
 ## <stdatomic.h>
 
 C標準 ISO C11 Standard: 7.17 Atomics
 
+> AVR では実質役に立たない。代替先→`<util/atomic.h>`
+
 ## <stdbool.h>
 
 C標準 ISO C Standard: 7.16 Boolean type and values
 
+- (define) `_Bool`
 - (define) `bool`
 - (define) `true`
 - (define) `false`
+
+> `-std=XXX` 次第では コンパイラ標準予約語になるため、既定では導入されていない（忘れている）ことがある。
 
 ## <stddef.h>
 
@@ -970,7 +976,7 @@ C標準 ISO C Standard: 7.17 Common definitions
 - (typedef) `size_t`
 
 > `size_t` は HAL によって定義が変動しうる。最大値は `SIZE_MAX` で知れる。（AVRでは普通`UINT16_MAX`に等価）<br/>
-> このヘッダファイルが導入されていない場合、`__INT_MAX__`等価（つまり半精度）になることに注意。
+> このヘッダファイルが導入されていない場合、`INT_MAX`等価（つまり半精度）になりうることに注意。
 
 ## <stdfix-gcc.h>
 
@@ -999,3 +1005,12 @@ GCC クロスコンパイル環境互換性向上用定義
 ## <varargs.h>
 
 （廃止）`<stdarg.h>` を使うよう促される。
+
+## <syslimits.h> → <limits.h>
+
+## <limits.h>
+
+C標準 修正
+
+> ほとんどは組み込みの`__XXX__`を`XXX`で置き換えるプリプロセッサ処理。
+> 環境依存であるが、過大なマクロ定数の "置き換え" により挙動不審になった場合、これを確認すると良い。
