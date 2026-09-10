@@ -113,6 +113,7 @@ __警告: Arduino互換APIは提供されない。__
     - [[reduceAVR] “UPDI Reset Plus” Firmware](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples/Miscellaneous/UPDI_Reset_Plus)
 - __FAQ and HACK__
   - [AVR-LIBC ヘッダーファイル要約](https://github.com/askn37/askn37.github.io/wiki/AVR_LIBC_Header)
+  - [FreeStanding/CVT作成支援](https://github.com/askn37/askn37.github.io/wiki/CVT)
   - [CCL注文論理回路応用例](https://github.com/askn37/askn37.github.io/wiki/CCL_LUT)
 - __Appendix__
   - [modernAVR 周辺機能比較一覧](https://github.com/askn37/askn37.github.io/wiki/Peripheral)

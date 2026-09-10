@@ -11,7 +11,7 @@
 
 - 依存性：（同時に導入される）`<avr/sfr_defs.h>` `<avr/portpins.h>` `<avr/common.h>` `<avr/version.h>` `<avr/fuse.h>` `<avr/lock.h>` （必要なら）`<avr/xmega.h>`
 
-デバイスセットアップヘッダーファイル。`-mcpu=XXX` から導かれる `_AVR_IOXXX_H_` の示す真のデバイス初期化ヘッダーファイルを読み込む。`アセンブリ.S`からでも導入できる。
+デバイスセットアップヘッダーファイル。`-mmcu=XXX` から導かれる `_AVR_IOXXX_H_` の示す真のデバイス初期化ヘッダーファイルを読み込む。`アセンブリ.S`からでも導入できる。
 
 classicAVR 以前と、modernAVR 以降では、デバイス情報定義の構造が全く異なる。
 
@@ -142,20 +142,20 @@ EEPROM 操作関数。
   - `__asm__ __volatile__ ("cli" ::: "memory")` に等価。
   - `SREG` から `SREG_I` をクリアし、一般割込を禁止。
   - NMI 強制割込は禁止できない。
-  - modernAVRの場合、不可視のグローバル割込フラグは`reti()`（ISRエピローグで暗黙のうちに実行される）でのみクリアできる。
-  - 故にそのままでは ISR 割込ベクタ内で `cli()` を実行しても効果を発揮しない。→ `ISR_NOBLOCK`
+  - modernAVRの場合、不可視の"真の"グローバル割込フラグは`reti`（ISRエピローグで暗黙のうちに実行される）でのみクリアできる。
+  - 故にそのままでは ISR 割込ベクタ内で `sei` を実行しても効果を発揮しない。→ `ISR_NOBLOCK`
 
 - (macro) `reti()`
   - `__asm__ __volatile__ ("reti")` に等価。
   - ISR 割込ベクタ を途中で抜ける時に、`return` に代えて使用する。
 
-### 割込関数関係
+割込関数関係
 
 - (macro) `ISR(vector, ...)` 
   - 割込ベクタ関数宣言。`vector`は`_AVR_IOXXX_H_`に記載の割込ベクタ名。`...` は追加の任意個の属性フラグ。
   - `ISR_BLOCK` - 省略時の既定の属性。
-  - `ISR_NOBLOCK` - ISRプロローグでグローバル割込フラグをクリアする。つまり多重割込を許しうる。通常は使用しない。
-  - `ISR_NAKED` - プロローグとエピローグを挿入しない。汎用レジスタは退避されず、`reti()`も書かれない。通常は使用しない。
+  - `ISR_NOBLOCK` - ISRプロローグ先頭で`SREG_I`フラグをセットする。つまり多重割込を許しうる。通常は使用しない。modernAVR では額面通りには動作しない。
+  - `ISR_NAKED` - プロローグとエピローグを挿入しない。汎用レジスタは退避されず、`reti`も書かれない。通常は使用しない。
   - `ISR_ALIASOF(target_vector)` - ベクタを target_vector に別名置換する。 
 - (macro) `EMPTY_INTERRUPT(vector)`
   - 単に `reti()` を実行するだけの空ベクタを宣言する。
@@ -301,7 +301,7 @@ AVR-LIBC で多用するマクロユーティリティ。
 
 - 依存性：`<avr/io.h>` `<stdint.h>`
 
-休止制御ユーティリティ。`-mcpu=XXX` に応じて以下のマクロ関数がセットアップされる。
+休止制御ユーティリティ。`-mmcu=XXX` に応じて以下のマクロ関数がセットアップされる。
 
 - (macro) `set_sleep_mode(mode)` - 指定可能な 休止 mode は `<avr/io.h>` で宣言される
   - `SLEEP_MODE_ADC` - classicAVR、reduceAVR で、可能な品種のみ
@@ -333,7 +333,7 @@ AVR-LIBC の版番号を示すマクロ定数を宣言する。以下は一例�
 
 - 依存性：`<avr/io.h>` `<stdint.h>`
 
-WDT機能ユーティリティ。`-mcpu=XXX` に応じて実装内容は異なる。
+WDT機能ユーティリティ。`-mmcu=XXX` に応じて実装内容は異なる。
 
 - (macro) `wdt_enable(timeout)`
   - (classicAVR)
