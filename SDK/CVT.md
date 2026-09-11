@@ -1,6 +1,6 @@
 # FreeStanding / CVT 作成支援
 
-## <avr/CVT.h>
+## <api/CVT.h>
 
 - 依存性：`<avr/io.h>` `<avr/sfr_defs.h>` `<avr/interrupt.h>`
 
