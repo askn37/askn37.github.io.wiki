@@ -21,7 +21,7 @@ __警告: Arduino互換APIは提供されない。__
 - __[Core Modules](https://github.com/askn37/MacroMicroAPI_core) リファレンス__
   - [Macro_API](https://github.com/askn37/askn37.github.io/wiki/Macro_API)
   - [Micro_API](https://github.com/askn37/askn37.github.io/wiki/Micro_API)
-    - [[reduceAVR] 補足](https://github.com/askn37/askn37.github.io/wiki/reduceAVR)
+    - [[reduceAVR] 補足](https://github.com/askn37/askn37.github.io/wiki/reduceAVR) :new:
   - [HarfUART](https://github.com/askn37/askn37.github.io/wiki/HarfUART) -- 割込を使わない半二重非同期UARTクラス
   - [TWIM](https://github.com/askn37/askn37.github.io/wiki/TWIM) -- 割込を使わない二線式I2C主装置クラス
 - __[Core Libraries](https://github.com/askn37/MacroMicroAPI_lib) リファレンス__ -- マイクロコントローラーデバイス応用開発支援
@@ -112,11 +112,11 @@ __警告: Arduino互換APIは提供されない。__
   - その他の応用記述
     - [[reduceAVR] “UPDI Reset Plus” Firmware](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples/Miscellaneous/UPDI_Reset_Plus)
 - __FAQ and HACK__
-  - [AVR-LIBC ヘッダーファイル要約](https://github.com/askn37/askn37.github.io/wiki/AVR_LIBC_Header)
-  - [FreeStanding/CVT作成支援](https://github.com/askn37/askn37.github.io/wiki/CVT)
-  - [CCL注文論理回路応用例](https://github.com/askn37/askn37.github.io/wiki/CCL_LUT)
+  - [AVR-LIBC ヘッダーファイル要約](https://github.com/askn37/askn37.github.io/wiki/AVR_LIBC_Header) :new:
+  - [FreeStanding/CVT作成支援](https://github.com/askn37/askn37.github.io/wiki/CVT) :new:
+  - [CCL注文論理回路応用例](https://github.com/askn37/askn37.github.io/wiki/CCL_LUT) :new:
 - __Appendix__
-  - [modernAVR 周辺機能比較一覧](https://github.com/askn37/askn37.github.io/wiki/Peripheral)
+  - [modernAVR 周辺機能比較一覧](https://github.com/askn37/askn37.github.io/wiki/Peripheral) :up:
   - [ICSPコネクタ端子配列](https://github.com/askn37/askn37.github.io/wiki/ICSP_Connector)
   - [Bootloaders for modernAVR](https://github.com/askn37/multix-zinnia-sdk-modernAVR/tree/main/bootloaders) - AVR-Dx/Ex/Lx/Sx 系統用 Arduino 互換ブートローダー
   - [Bootloaders for megaAVR / tinyAVR](https://github.com/askn37/multix-zinnia-sdk-megaAVR/tree/main/bootloaders) - tinyAVR-0/1/2、megaAVR-0 系統用 Arduino 互換ブートローダー
