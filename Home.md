@@ -24,6 +24,7 @@ __警告: Arduino互換APIは提供されない。__
     - [[reduceAVR] 補足](https://github.com/askn37/askn37.github.io/wiki/reduceAVR) :new:
   - [HarfUART](https://github.com/askn37/askn37.github.io/wiki/HarfUART) -- 割込を使わない半二重非同期UARTクラス
   - [TWIM](https://github.com/askn37/askn37.github.io/wiki/TWIM) -- 割込を使わない二線式I2C主装置クラス
+  - [FreeStanding/CVT作成支援](https://github.com/askn37/askn37.github.io/wiki/CVT) :new:
 - __[Core Libraries](https://github.com/askn37/MacroMicroAPI_lib) リファレンス__ -- マイクロコントローラーデバイス応用開発支援
   - [FlashNVM](https://github.com/askn37/askn37.github.io/wiki/FlashNVM) -- フラッシュメモリ自己書換および BOOTROW領域読み書き支援ツール
   - [FontSets](https://github.com/askn37/askn37.github.io/wiki/FontSets) -- OLED/LCD用英数フォント
@@ -113,8 +114,8 @@ __警告: Arduino互換APIは提供されない。__
     - [[reduceAVR] “UPDI Reset Plus” Firmware](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples/Miscellaneous/UPDI_Reset_Plus)
 - __FAQ and HACK__
   - [AVR-LIBC ヘッダーファイル要約](https://github.com/askn37/askn37.github.io/wiki/AVR_LIBC_Header) :new:
-  - [FreeStanding/CVT作成支援](https://github.com/askn37/askn37.github.io/wiki/CVT) :new:
   - [CCL注文論理回路応用例](https://github.com/askn37/askn37.github.io/wiki/CCL_LUT) :new:
+  - [USART 分数ボーレート発生器](https://github.com/askn37/askn37.github.io/wiki/USART_BAUD) :new:
 - __Appendix__
   - [modernAVR 周辺機能比較一覧](https://github.com/askn37/askn37.github.io/wiki/Peripheral) :up:
   - [ICSPコネクタ端子配列](https://github.com/askn37/askn37.github.io/wiki/ICSP_Connector)
