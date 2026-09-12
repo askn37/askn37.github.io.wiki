@@ -23,6 +23,14 @@ Arduino IDE の`ツール`サブメニューで設定されるマクロ定数に
 選択中の SDKビルドコア種別を現すマクロ宣言。`defined`で識別する。
 例えば __`ARDUINO_ARCH_MEGAAVR`__ など。
 
+## BOOTRSTB
+
+`FUSE RSTCFG`選択の結果を定義している。数値評価で、真なら ハードリセット有効。
+
+## BOOTSECT
+
+`FUSE_BOOTSIZE`設定値を定義している。ゼロ以外なら応用コードは`APPCODE`領域配置用にビルドされる。
+
 ## CONSOLE_BAUD
 
 `Console`選択で設定されるUARTボーレート既定値。\
@@ -130,8 +138,9 @@ Serial.begin(CONSOLE_BAUD);
 
 ## UPLD_MAX_SIZE
 
-ユーザー使用可能領域に割り当てられたフラッシュメモリ実効量をバイト数で返す。
-ブートローダーを使用している場合は、その予約領域量を減じている。
+ユーザー使用可能領域に割り当てられたフラッシュメモリ実効量をバイト数で返す。ブートローダーを使用している場合は、その予約領域量を減じている。
+
+- 総容量から `BOOTSECT`×セクター粒度 を引いた値。
 
 > スケッチ量を差し引いた真のフラッシュメモリ空容量を取得するには、\
 > `__nvmem_end`シンボルなどを参照して計算すること。\
@@ -141,3 +150,11 @@ Serial.begin(CONSOLE_BAUD);
 
 `Build "printf"`選択で、浮動小数点拡張を有効化していると定義されるマクロ宣言。
 `Serial.printf`で`%f`指示子が使用可能なことを示す。
+
+## WOSFILES
+
+`Build API`選択の結果、`-Wl,-nostartfiles`使用時に宣言される。
+
+## WOSTDLIB
+
+`Build API`選択の結果、`-Wl,-nostdlib`使用時に宣言される。
