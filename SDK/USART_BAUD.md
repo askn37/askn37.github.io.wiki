@@ -14,9 +14,9 @@ USART0_CTRLB = USART_TXEN_bm | USART_ODME_bm;
 
 USARTn_BAUD の設定値は、`F_CPU`（*CLK_PER*）に対する 分周比として機能する。
 
-$ Period = \frac{BAUD}{32} $
+$$ Period = \frac{BAUD}{32} $$
 
-$ Freq = \frac{CLK\_PER \times 32 }{BAUD} $
+$$ Freq = \frac{CLK_{PER} \times 32 }{BAUD} $$
 
 |  BAUD | Period |
 | ----: | -----: |
