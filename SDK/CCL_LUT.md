@@ -134,3 +134,78 @@ CCL_CTRLA = CCL_ENABLE_bm;
 
 > 初出：[SpenceKonde/AVR-Guidance](https://github.com/SpenceKonde/AVR-Guidance/blob/master/CCL_EVSYS_hacks/CCL_prescaling.md) (2020/12/05)<br/>
 > 追記：クロック元の変更について／AVR-DU以降の修正点
+
+## RSラッチ回路
+
+偶数番の CCL_LUTn は、自身の帰還入力を使うと単体で RSラッチ回路（フリップフロップ）を仕立てることができる。SPDT 配線のトグル／スライド／シーソー／マイクロスイッチ、あるいは 2個のモーメンタリースイッチを、"セット"入力と "リセット"入力（以下の例では`EVENTA`と`EVENTB`）に与えることで、チャタリングを完全に廃した レベル出力に変換できる。これは高速動作かつ高信頼性を要求される場合のスイッチ入力では定番の手法だ。
+
+- `INSELn_FEEDBACK` は、奇数番の CCL_LUTn では 偶数番の CCLn_OUT を参照する。そのため次例では 偶数番の CCL_LUTn を必要とする。奇数番の CCL_LUTn を使う場合は、独立プリスケーラー でも記述したように、EVSYS_CHn をひとつ消費して帰還入力としなければならない。
+- フリップフロップでは通常 "セットとリセットが共に 1" の条件は禁止されるが、CCL_LUT では任意の出力状態をそれに与えることができる。ここでは禁止条件を "プリセット" 動作するように構成している。
+- タクティカルスイッチのような オルタネートスイッチの場合（かつリリースエッジ検出が選択できない、例えば押した／押したまま／離したの個別判定の必要がある場合）チャタリングを廃するには時定数回路を付加するしかないので、自ずと低速動作かつ低信頼性となる。しかもこれを外部回路ではなく MPU内部で作業完結させるには 何らかのタイマー遅延が必須となるので、余分なリソース消費が課せられる。
+
+```c
+/* CCL_LUT0 で RSラッチ回路 を構成する */
+/* Qut TRUTH  _ 1 5 4 _ _   _ _ */
+/*     2:FDB  0 0 1 1 1 0   0 1 */
+/* RST 1:EVB  0 0 0 0 1 1   1 1 */
+/* SET 0:EVA  0 1 1 0 0 0   1 1 */
+CCL_TRUTH0 = CCL_TRUTH_1_bm
+           | CCL_TRUTH_5_bm
+           | CCL_TRUTH_4_bm;
+
+CCL_LUT0CTRLC = CCL_INSEL2_FEEDBACK_gc;
+CCL_LUT0CTRLB = CCL_INSEL1_EVENTB_gc          /* 任意の入力 */
+              | CCL_INSEL0_EVENTA_gc;         /* 任意の入力 */
+CCL_LUT0CTRLA = CCL_ENABLE_bm | CCL_OUTEN_bm; /* -> PIN_PA3 */
+
+CCL_CTRLA = CCL_ENABLE_bm;
+```
+
+## ゲーテッド Dラッチ回路
+
+"イネーブル" が 真の間だけ、"データ" を "Q-out" 出力に "透過" させる。"イネーブル" が 偽の時は "Q-out" を 真偽何れか一方に固定させるだけなら、帰還入力は不要である。ここでは "イネーブル" が 偽の間は、"Q-out" 出力 を変化させず、以前の状態を維持させるために、帰還入力でラッチ回路を構成する。
+
+- "イネーブル" はレベル入力。以下は 偶数 CCL_LUTn での構成。
+
+```c
+/* CCL_LUT0 で Dラッチ回路 を構成する */
+/* Qut  TRUTH  _ 4  _ 6  _ _  3 7 */
+/*      2:FDB  0 1  0 1  0 1  0 1 */
+/* DATA 1:EVB  0 0  1 1  0 0  1 1 */
+/* EN   0:EVA  0 0  0 0  1 1  1 1 */
+CCL_TRUTH0 = CCL_TRUTH_3_bm
+           | CCL_TRUTH_4_bm
+           | CCL_TRUTH_6_bm
+           | CCL_TRUTH_7_bm;
+
+CCL_LUT0CTRLC = CCL_INSEL2_FEEDBACK_gc;
+CCL_LUT0CTRLB = CCL_INSEL1_EVENTB_gc          /* 任意のデータ入力 */
+              | CCL_INSEL0_EVENTA_gc;         /* 任意のイネーブル入力 */
+CCL_LUT0CTRLA = CCL_ENABLE_bm | CCL_OUTEN_bm; /* -> PIN_PA3 */
+
+CCL_CTRLA = CCL_ENABLE_bm;
+```
+
+## ゲーテッド Tラッチ回路
+
+"トグル" が偽の間は "クロック" を "Q-out" 出力に "透過" させ、"トグルが" 真の間は "クロック" を "反転" させて "Q-out" 出力に通す。"トグル" が レベル入力なら 帰還入力は必要ないが、"トグル" を エッジ入力とした場合は、トグル状態を記憶するために、帰還入力でラッチ回路を構成する。
+
+```c
+/* CCL_LUT0 で Tラッチ回路 を構成する */
+/* Qut    TRUTH  _ 4  _ 6  1 _  3 _ */
+/*        2:FDB  0 1  0 1  0 1  0 1 */
+/* CLOCK  1:EVB  0 0  1 1  0 0  1 1 */
+/* TOGGLE 0:EVA  0 0  0 0  1 1  1 1 */
+CCL_TRUTH0 = CCL_TRUTH_1_bm
+           | CCL_TRUTH_3_bm
+           | CCL_TRUTH_4_bm
+           | CCL_TRUTH_6_bm;
+
+CCL_LUT0CTRLC = CCL_INSEL2_FEEDBACK_gc;
+CCL_LUT0CTRLB = CCL_INSEL1_EVENTB_gc          /* 任意のクロック入力 */
+              | CCL_INSEL0_EVENTA_gc;         /* 任意のトグル入力 */
+CCL_LUT0CTRLA = CCL_ENABLE_bm | CCL_OUTEN_bm; /* -> PIN_PA3 */
+
+CCL_CTRLA = CCL_ENABLE_bm;
+```
+
