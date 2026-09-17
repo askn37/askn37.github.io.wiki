@@ -54,22 +54,22 @@ __警告: Arduino互換APIは提供されない。__
 
 ### [megaAVR] tinyAVR-0/1/2
 
-|系統|pin|2KiB|4KiB|8KiB|16KiB|32KiB
-|-|-|-|-|-|-|-|
-|tinyAVR-0
-||8 |__ATtiny202__|ATtiny402
-||14|ATtiny204|ATtiny404|ATtiny804|ATtiny1604
-||20|         |ATtiny406|ATtiny806|ATtiny1606
-||24|         |         |ATtiny807|ATtiny1607
-|tinyAVR-1
-||8 |ATtiny212|__ATtiny412__
-||14|ATtiny214|ATtiny414|__ATtiny814__|__ATtiny1614__
-||20|         |__ATtiny416__|ATtiny816|__ATtiny1616__|__ATtiny3216__
-||24|         |ATtiny417|ATtiny817|ATtiny1617|ATtiny3217
-|tinyAVR-2
-||14|         |ATtiny424|__ATtiny824__|ATtiny1624|ATtiny3224
-||20|         |ATtiny426|ATtiny826|__ATtiny1626__|ATtiny3226
-||24|         |ATtiny427|ATtiny827|__ATtiny1627__|ATtiny3227
+| 系統      | pin | 2KiB          | 4KiB          | 8KiB          | 16KiB          | 32KiB          |
+| --------- | --- | ------------- | ------------- | ------------- | -------------- | -------------- |
+| tinyAVR-0 |     |               |               |               |                |                |
+|           | 8   | __ATtiny202__ | ATtiny402     |               |                |                |
+|           | 14  | ATtiny204     | ATtiny404     | ATtiny804     | ATtiny1604     |                |
+|           | 20  |               | ATtiny406     | ATtiny806     | ATtiny1606     |                |
+|           | 24  |               |               | ATtiny807     | ATtiny1607     |                |
+| tinyAVR-1 |     |               |               |               |                |                |
+|           | 8   | ATtiny212     | __ATtiny412__ |               |                |                |
+|           | 14  | ATtiny214     | ATtiny414     | __ATtiny814__ | __ATtiny1614__ |                |
+|           | 20  |               | __ATtiny416__ | ATtiny816     | __ATtiny1616__ | __ATtiny3216__ |
+|           | 24  |               | ATtiny417     | ATtiny817     | ATtiny1617     | ATtiny3217     |
+| tinyAVR-2 |     |               |               |               |                |                |
+|           | 14  |               | ATtiny424     | __ATtiny824__ | ATtiny1624     | ATtiny3224     |
+|           | 20  |               | ATtiny426     | ATtiny826     | __ATtiny1626__ | ATtiny3226     |
+|           | 24  |               | ATtiny427     | ATtiny827     | __ATtiny1627__ | ATtiny3227     |
 
 - __Xplained mini ATtiny416__ : w/o bootloader
 - __Curiosity Nano ATtiny1627__ : w/o bootloader
@@ -78,13 +78,13 @@ __警告: Arduino互換APIは提供されない。__
 
 ### [megaAVR] megaAVR-0
 
-|系統|pin|8KiB|16KiB|32KiB|48KiB
-|-|-|-|-|-|-|
-|megaAVR-0
-||28|ATmega808|ATmega1608|ATmega3208|__ATmega4808__
-||32|ATmega808|ATmega1608|ATmega3208|__ATmega4808__
-||40|         |          |          |__ATmega4809__
-||48|ATmega809|ATmega1609|ATmega3209|__ATmega4809__
+| 系統      | pin | 8KiB      | 16KiB      | 32KiB      | 48KiB          |
+| --------- | --- | --------- | ---------- | ---------- | -------------- |
+| megaAVR-0 |     |           |            |            |                |
+|           | 28  | ATmega808 | ATmega1608 | ATmega3208 | __ATmega4808__ |
+|           | 32  | ATmega808 | ATmega1608 | ATmega3208 | __ATmega4808__ |
+|           | 40  |           |            |            | __ATmega4809__ |
+|           | 48  | ATmega809 | ATmega1609 | ATmega3209 | __ATmega4809__ |
 
 - __Arduino UNO WiFi Rev.2__ : w/o bootloader
 - __Arduino Nano Every__ : w/o bootloader
@@ -93,52 +93,52 @@ __警告: Arduino互換APIは提供されない。__
 
 ### [modernAVR] AVR DA/DB/DD/DU/EA/EB/LA/SD
 
-|系統|pin|8KiB|16KiB|32KiB|64KiB|128KiB
-|-|-|-|-|-|-|-|
-|AVR_DA
-||28|        |         |AVR32DA28|AVR64DA28|__AVR128DA28__
-||32|        |         |__AVR32DA32__|AVR64DA32|AVR128DA32
-||48|        |         |AVR32DA48|AVR64DA48|AVR128DA48
-||64|        |         |         |AVR64DA64|AVR128DA64
-|AVR_DA-S
-||28|        |         |AVR32DA28S|AVR64DA28S|AVR128DA28S
-||32|        |         |AVR32DA32S|AVR64DA32S|AVR128DA32S
-||48|        |         |AVR32DA48S|AVR64DA48S|AVR128DA48S
-||64|        |         |          |AVR64DA64S|AVR128DA64S
-|AVR_DB
-||28|        |         |AVR32DB28|AVR64DB28|__AVR128DB28__
-||32|        |         |AVR32DB32|AVR64DB32|__AVR128DB32__
-||48|        |         |AVR32DB48|AVR64DB48|__AVR128DB48__
-||64|        |         |         |AVR64DB64|AVR128DB64
-|AVR_DD
-||14|        |AVR16DD14|__AVR32DD14__|AVR64DD14
-||20|        |AVR16DD20|AVR32DD20|AVR64DD20
-||28|        |AVR16DD28|AVR32DD28|__AVR64DD28__
-||32|        |AVR16DD32|AVR32DD32|__AVR64DD32__
-|AVR_DU
-||14||AVR16DU14|AVR32DU14
-||20||AVR16DU20|AVR32DU20
-||28||AVR16DU28|__AVR32DU28__|__AVR64DU28__
-||32||AVR16DU32|AVR32DU32|__AVR64DU32__
-|AVR_EA
-||28||AVR16EA28|AVR32EA28|AVR64EA28
-||32||AVR16EA32|AVR32EA32|__AVR64EA32__
-||48||AVR16EA48|AVR32EA48|__AVR64EA48__
-|AVR_EB
-||14||AVR16EB14|AVR32EB14
-||20||AVR16EB20|AVR32EB20
-||28||AVR16EB28|AVR32EB28
-||32||__AVR16EB32__|AVR32EB32
-|AVR_LA
-||14||*AVR16LA14*|AVR32LA14
-||20||*AVR16LA20*|AVR32LA20
-||28||*AVR16LA28*|AVR32LA28
-||32||*AVR16LA32*|__AVR32LA32__
-|AVR_SD
-||14|||AVR32SD14
-||20|||AVR32SD20
-||28|||AVR32SD28
-||32|||__AVR32SD32__
+| 系統     | pin | 8KiB | 16KiB         | 32KiB         | 64KiB         | 128KiB         |
+| -------- | --- | ---- | ------------- | ------------- | ------------- | -------------- |
+| AVR_DA   |     |      |               |               |               |                |
+|          | 28  |      |               | AVR32DA28     | AVR64DA28     | __AVR128DA28__ |
+|          | 32  |      |               | __AVR32DA32__ | AVR64DA32     | AVR128DA32     |
+|          | 48  |      |               | AVR32DA48     | AVR64DA48     | AVR128DA48     |
+|          | 64  |      |               |               | AVR64DA64     | AVR128DA64     |
+| AVR_DA-S |     |      |               |               |               |                |
+|          | 28  |      |               | AVR32DA28S    | AVR64DA28S    | AVR128DA28S    |
+|          | 32  |      |               | AVR32DA32S    | AVR64DA32S    | AVR128DA32S    |
+|          | 48  |      |               | AVR32DA48S    | AVR64DA48S    | AVR128DA48S    |
+|          | 64  |      |               |               | AVR64DA64S    | AVR128DA64S    |
+| AVR_DB   |     |      |               |               |               |                |
+|          | 28  |      |               | AVR32DB28     | AVR64DB28     | __AVR128DB28__ |
+|          | 32  |      |               | AVR32DB32     | AVR64DB32     | __AVR128DB32__ |
+|          | 48  |      |               | AVR32DB48     | AVR64DB48     | __AVR128DB48__ |
+|          | 64  |      |               |               | AVR64DB64     | AVR128DB64     |
+| AVR_DD   |     |      |               |               |               |                |
+|          | 14  |      | AVR16DD14     | __AVR32DD14__ | AVR64DD14     |                |
+|          | 20  |      | AVR16DD20     | AVR32DD20     | AVR64DD20     |                |
+|          | 28  |      | AVR16DD28     | AVR32DD28     | __AVR64DD28__ |                |
+|          | 32  |      | AVR16DD32     | AVR32DD32     | __AVR64DD32__ |                |
+| AVR_DU   |     |      |               |               |               |                |
+|          | 14  |      | AVR16DU14     | AVR32DU14     |               |                |
+|          | 20  |      | AVR16DU20     | AVR32DU20     |               |                |
+|          | 28  |      | AVR16DU28     | __AVR32DU28__ | __AVR64DU28__ |                |
+|          | 32  |      | AVR16DU32     | AVR32DU32     | __AVR64DU32__ |                |
+| AVR_EA   |     |      |               |               |               |                |
+|          | 28  |      | AVR16EA28     | AVR32EA28     | AVR64EA28     |                |
+|          | 32  |      | AVR16EA32     | AVR32EA32     | __AVR64EA32__ |                |
+|          | 48  |      | AVR16EA48     | AVR32EA48     | __AVR64EA48__ |                |
+| AVR_EB   |     |      |               |               |               |                |
+|          | 14  |      | AVR16EB14     | AVR32EB14     |               |                |
+|          | 20  |      | AVR16EB20     | AVR32EB20     |               |                |
+|          | 28  |      | AVR16EB28     | AVR32EB28     |               |                |
+|          | 32  |      | __AVR16EB32__ | AVR32EB32     |               |                |
+| AVR_LA   |     |      |               |               |               |                |
+|          | 14  |      | *AVR16LA14*   | AVR32LA14     |               |                |
+|          | 20  |      | *AVR16LA20*   | AVR32LA20     |               |                |
+|          | 28  |      | *AVR16LA28*   | AVR32LA28     |               |                |
+|          | 32  |      | *AVR16LA32*   | __AVR32LA32__ |               |                |
+| AVR_SD   |     |      |               |               |               |                |
+|          | 14  |      |               | AVR32SD14     |               |                |
+|          | 20  |      |               | AVR32SD20     |               |                |
+|          | 28  |      |               | AVR32SD28     |               |                |
+|          | 32  |      |               | __AVR32SD32__ |               |                |
 
 - __Curiosity Nano ATtiny1617__ : w/o bootloader
 - __Curiosity Nano ATtiny1627__ : w/o bootloader
@@ -286,6 +286,14 @@ AVRDUDE 8.0からは EDBGプロトコルを介した jtag3updi 互換相当と�
 また `boot_ax/dx/ex`3.72 同等のスニペット拡張を持ち、自己フラッシュ領域書き換え、および BOOTROW特殊領域の書き換えを支援する。
 
 ## 更新履歴
+
+- 0.4.10 (26/09/17)
+  - (core) 機能追加: `api/CVT.h`
+  - (*AVR) IDE2.x 修正
+  - (*AVR) Refactoring Variants
+
+- 0.4.9 (26/09/07)
+  - (*AVR) `boards.txt`と`platform.txt`の改修（FUSE周り）
 
 - 0.4.8 (26/09/01)
   - (modernAVR) `boards.txt`に`Curiosity Nano`プリセットカテゴリを新設

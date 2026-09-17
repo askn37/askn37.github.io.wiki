@@ -21,6 +21,7 @@ __警告: Arduino互換APIは提供されない。__
 - __[Core Modules](https://github.com/askn37/MacroMicroAPI_core) リファレンス__
   - [Macro_API](https://github.com/askn37/askn37.github.io/wiki/Macro_API)
   - [Micro_API](https://github.com/askn37/askn37.github.io/wiki/Micro_API)
+    - [糖衣構文](https://github.com/askn37/askn37.github.io/wiki/SyntaxSugar) :new:
     - [[reduceAVR] 補足](https://github.com/askn37/askn37.github.io/wiki/reduceAVR) :new:
   - [HarfUART](https://github.com/askn37/askn37.github.io/wiki/HarfUART) -- 割込を使わない半二重非同期UARTクラス
   - [TWIM](https://github.com/askn37/askn37.github.io/wiki/TWIM) -- 割込を使わない二線式I2C主装置クラス
