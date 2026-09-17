@@ -361,6 +361,32 @@ Macro_API では、異なる品種で同一の機能を有する IOレジスタ�
 | EVSYS_USER_CHANNEL6_gc | define | EVSYS_CHANNEL_CHANNEL6_gc |
 | EVSYS_USER_CHANNEL7_gc | define | EVSYS_CHANNEL_CHANNEL7_gc |
 
+| `EVSYS_CHANNEL[0.]` = Label      | Type   | Value                            |
+| :------------------------------- | :----- | :------------------------------- |
+| EVSYS_CHANNEL_UPDI_SYNCH_gc      | define | EVSYS_GENERATOR_UPDI_gc          |
+| EVSYS_CHANNEL_RTC_OVF_gc         | define | EVSYS_GENERATOR_RTC_OVF_gc       |
+| EVSYS_CHANNEL_RTC_CMP_gc         | define | EVSYS_GENERATOR_RTC_CMP_gc       |
+| EVSYS_CHANNEL_CCL_LUT0_gc        | define | EVSYS_GENERATOR_CCL_LUT0_gc      |
+| EVSYS_CHANNEL_CCL_LUT1_gc        | define | EVSYS_GENERATOR_CCL_LUT1_gc      |
+| EVSYS_CHANNEL_CCL_LUT2_gc        | define | EVSYS_GENERATOR_CCL_LUT2_gc      |
+| EVSYS_CHANNEL_CCL_LUT3_gc        | define | EVSYS_GENERATOR_CCL_LUT3_gc      |
+| EVSYS_CHANNEL_AC0_OUT_gc         | define | EVSYS_GENERATOR_AC0_OUT_gc       |
+| EVSYS_CHANNEL_ADC0_RESRDY_gc     | define | EVSYS_GENERATOR_ADC0_RESRDY_gc   |
+| EVSYS_CHANNEL_USART0_XCK_gc      | define | EVSYS_GENERATOR_USART0_XCK_gc    |
+| EVSYS_CHANNEL_USART1_XCK_gc      | define | EVSYS_GENERATOR_USART1_XCK_gc    |
+| EVSYS_CHANNEL_USART2_XCK_gc      | define | EVSYS_GENERATOR_USART2_XCK_gc    |
+| EVSYS_CHANNEL_USART3_XCK_gc      | define | EVSYS_GENERATOR_USART3_XCK_gc    |
+| EVSYS_CHANNEL_SPI0_SCK_gc        | define | EVSYS_GENERATOR_SPI0_SCK_gc      |
+| EVSYS_CHANNEL_TCA0_OVF_LUNF_gc   | define | EVSYS_GENERATOR_TCA0_OVF_LUNF_gc |
+| EVSYS_CHANNEL_TCA0_HUNF_gc       | define | EVSYS_GENERATOR_TCA0_HUNF_gc     |
+| EVSYS_CHANNEL_TCA0_CMP0_LCMP0_gc | define | EVSYS_GENERATOR_TCA0_CMP0_gc     |
+| EVSYS_CHANNEL_TCA0_CMP1_LCMP1_gc | define | EVSYS_GENERATOR_TCA0_CMP1_gc     |
+| EVSYS_CHANNEL_TCA0_CMP2_LCMP2_gc | define | EVSYS_GENERATOR_TCA0_CMP2_gc     |
+| EVSYS_CHANNEL_TCB0_CAPT_gc       | define | EVSYS_GENERATOR_TCB0_CAPT_gc     |
+| EVSYS_CHANNEL_TCB1_CAPT_gc       | define | EVSYS_GENERATOR_TCB1_CAPT_gc     |
+| EVSYS_CHANNEL_TCB2_CAPT_gc       | define | EVSYS_GENERATOR_TCB2_CAPT_gc     |
+| EVSYS_CHANNEL_TCB3_CAPT_gc       | define | EVSYS_GENERATOR_TCB3_CAPT_gc     |
+
 | `EVSYS_CHANNEL[0.]` = Label            | Type   | Value                         |
 | :------------------------------------- | :----- | :---------------------------- |
 | EVSYS_CHANNEL[0246]_RTC_PIT_DIV8192_gc | define | EVSYS_GENERATOR_RTC_PIT0_gc   |
