@@ -19,7 +19,7 @@ Macro_API では、異なる品種で同一の機能を有する IOレジスタ�
 - 非推奨：*Not Recommended for New Designs*（ポカよけ）
 - `USART_RS485_INT`は、RS485通信で XDIR 切替時に x1 CLK_BAUD の待機時間を挿入する。後品種では公的には削除されたが AVR_LA 以外は予約ビットとして実在する。tinyAVR-2 では機能削除されたはずでありながら、機能している挙動を示す。AVR_LA では USART 周辺機能が再設計され、`USART_GUARD_nBIT` 機能に置き換えられた。
 
-| `USART.CTRLA` \|= Label | Type   | Value |
+| `USART[0.].CTRLA` \|= Label | Type   | Value |
 | :---------------------- | :----- | ----: |
 | USART_RS485_gm          | define |  0x03 |
 | USART_RS485_gp          | define |     0 |
@@ -109,7 +109,7 @@ Macro_API では、異なる品種で同一の機能を有する IOレジスタ�
 - 前方互換：tinyAVR-0/1、modernAVR-0
 - tinyAVR-2 以降で改められた `TCB_CLKSEL_CLKDIV1_gc` 等表記の別名。
 
-| `TCB.CTRLA` \|= Label | Type |     Value |
+| `TCB[0.].CTRLA` \|= Label | Type |     Value |
 | :-------------------- | :--- | --------: |
 | TCB_CLKSEL_DIV1_gc    | enum | (0x00<<1) |
 | TCB_CLKSEL_DIV2_gc    | enum | (0x01<<1) |
@@ -180,13 +180,13 @@ Macro_API では、異なる品種で同一の機能を有する IOレジスタ�
 - 本来は `enum` だが `define` で宣言される。
 - 全てを網羅しているわけではなく、サブセットである。`EVSYS_CHANNEL*_RTC_PIT_DIV*_gc`、`EVSYS_CHANNEL*_PORT*_PIN*_gc` 等に対しては定義しない。（Collision）
 
-| `EVSYS_CHANNEL[0...]` \|= Label | Type   | Value                        |
-| :------------------------------ | :----- | :--------------------------- |
-| EVSYS_CHANNEL_OFF_gc            | define | EVSYS_CHANNEL0_OFF_gc        |
-| EVSYS_CHANNEL_UPDI_SYNCH_gc     | define | EVSYS_CHANNEL0_UPDI_SYNCH_gc |
-| EVSYS_CHANNEL_RTC_OVF_gc        | define | EVSYS_CHANNEL0_RTC_OVF_gc    |
-| EVSYS_CHANNEL_RTC_CMP_gc        | define | EVSYS_CHANNEL0_RTC_CMP_gc    |
-| etc...                          |        |                              |
+| `EVSYS_CHANNEL[0.]` \|= Label | Type   | Value                        |
+| :---------------------------- | :----- | :--------------------------- |
+| EVSYS_CHANNEL_OFF_gc          | define | EVSYS_CHANNEL0_OFF_gc        |
+| EVSYS_CHANNEL_UPDI_SYNCH_gc   | define | EVSYS_CHANNEL0_UPDI_SYNCH_gc |
+| EVSYS_CHANNEL_RTC_OVF_gc      | define | EVSYS_CHANNEL0_RTC_OVF_gc    |
+| EVSYS_CHANNEL_RTC_CMP_gc      | define | EVSYS_CHANNEL0_RTC_CMP_gc    |
+| etc...                        |        |                              |
 
 ## EVSYS_CHANNEL_RTC_EVGEN*_gc
 
@@ -195,10 +195,10 @@ Macro_API では、異なる品種で同一の機能を有する IOレジスタ�
 - 対象品種のみ定義名が異なる。（表記揺れ別名）
 - 定義値は品種依存。本来は `enum` だが `define` で宣言される。
 
-| `EVSYS_CHANNEL[0...]` \|= Label | Type   | Value                       |
-| :------------------------------ | :----- | :-------------------------- |
-| EVSYS_CHANNEL_RTC_EVGEN0_gc     | define | EVSYS_CHANNEL_RTC_PITEV0_gc |
-| EVSYS_CHANNEL_RTC_EVGEN1_gc     | define | EVSYS_CHANNEL_RTC_PITEV1_gc |
+| `EVSYS_CHANNEL[0.]` \|= Label | Type   | Value                       |
+| :---------------------------- | :----- | :-------------------------- |
+| EVSYS_CHANNEL_RTC_EVGEN0_gc   | define | EVSYS_CHANNEL_RTC_PITEV0_gc |
+| EVSYS_CHANNEL_RTC_EVGEN1_gc   | define | EVSYS_CHANNEL_RTC_PITEV1_gc |
 
 ## EVSYS_CHANNEL_ADC0_RESRDY_gc
 
@@ -208,9 +208,9 @@ Macro_API では、異なる品種で同一の機能を有する IOレジスタ�
 - 対象品種のみ定義名が異なる。（表記揺れ別名）
 - 定義値は品種依存。本来は `enum` だが `define` で宣言される。
 
-| `EVSYS_CHANNEL[0...]` \|= Label | Type   | Value                     |
-| :------------------------------ | :----- | :------------------------ |
-| EVSYS_CHANNEL_ADC0_RESRDY_gc    | define | EVSYS_CHANNEL_ADC0_RES_gc |
+| `EVSYS_CHANNEL[0.]` \|= Label | Type   | Value                     |
+| :---------------------------- | :----- | :------------------------ |
+| EVSYS_CHANNEL_ADC0_RESRDY_gc  | define | EVSYS_CHANNEL_ADC0_RES_gc |
 
 ## FUSE_BROWSAVE\*
 
@@ -231,10 +231,16 @@ Macro_API では、異なる品種で同一の機能を有する IOレジスタ�
 - 前方互換：tinyAVR-0/1/2、megaAVR-0
 - 定義名変更に伴う表記揺れ別名。
 
-| `FUSE_Label`  | Type   | Value        |
-| :------------ | :----- | :----------- |
-| FUSE_CODESIZE | define | FUSE_APPEND  |
-| FUSE_BOOTSIZE | define | FUSE_BOOTEND |
+| Label                 | Type   | Value                |
+| :-------------------- | :----- | :------------------- |
+| CODESIZE              | define | APPEND               |
+| BOOTSIZE              | define | BOOTEND              |
+|                       |        |                      |
+| FUSE_CODESIZE         | define | FUSE_APPEND          |
+| FUSE_BOOTSIZE         | define | FUSE_BOOTEND         |
+|                       |        |                      |
+| FUSE_CODESIZE_DEFAULT | define | FUSE_APPEND_DEFAULT  |
+| FUSE_BOOTSIZE_DEFAULT | define | FUSE_BOOTEND_DEFAULT |
 
 ## FUSE_HVMONCFG
 
@@ -338,15 +344,12 @@ Macro_API では、異なる品種で同一の機能を有する IOレジスタ�
 | EVSYS_SWEVENTA_4_bp         | define |      4 |
 | EVSYS_SWEVENTA_5_bm         | define | (1<<5) |
 | EVSYS_SWEVENTA_5_bp         | define |      5 |
-
-| `EVSYS.SWEVENTB` bit config | Type   |  Value |
-| :-------------------------- | :----- | -----: |
 | EVSYS_SWEVENTA_6_bm         | define | (1<<6) |
 | EVSYS_SWEVENTA_6_bp         | define |      6 |
 | EVSYS_SWEVENTA_7_bm         | define | (1<<7) |
 | EVSYS_SWEVENTA_7_bp         | define |      7 |
 
-| `EVSYS_USER\*` = Label | Type   | Value                     |
+| `EVSYS_USER*` = Label  | Type   | Value                     |
 | :--------------------- | :----- | :------------------------ |
 | EVSYS_USER_OFF_gc      | define | EVSYS_CHANNEL_OFF_gc      |
 | EVSYS_USER_CHANNEL0_gc | define | EVSYS_CHANNEL_CHANNEL0_gc |
@@ -358,68 +361,68 @@ Macro_API では、異なる品種で同一の機能を有する IOレジスタ�
 | EVSYS_USER_CHANNEL6_gc | define | EVSYS_CHANNEL_CHANNEL6_gc |
 | EVSYS_USER_CHANNEL7_gc | define | EVSYS_CHANNEL_CHANNEL7_gc |
 
-| `EVSYS_CHANNEL[0...]` = Label          | Type   | Value                          |
-| :------------------------------------- | :----- | :----------------------------- |
-| EVSYS_CHANNEL[0246]_RTC_PIT_DIV8192_gc | define | EVSYS_GENERATOR_RTC_PIT0_gc    |
-| EVSYS_CHANNEL[0246]_RTC_PIT_DIV4096_gc | define | EVSYS_GENERATOR_RTC_PIT1_gc    |
-| EVSYS_CHANNEL[0246]_RTC_PIT_DIV2048_gc | define | EVSYS_GENERATOR_RTC_PIT2_gc    |
-| EVSYS_CHANNEL[0246]_RTC_PIT_DIV1024_gc | define | EVSYS_GENERATOR_RTC_PIT3_gc    |
-|                                        |        |                                |
-| EVSYS_CHANNEL[1357]_RTC_PIT_DIV512_gc  | define | EVSYS_GENERATOR_RTC_PIT0_gc    |
-| EVSYS_CHANNEL[1357]_RTC_PIT_DIV256_gc  | define | EVSYS_GENERATOR_RTC_PIT1_gc    |
-| EVSYS_CHANNEL[1357]_RTC_PIT_DIV128_gc  | define | EVSYS_GENERATOR_RTC_PIT2_gc    |
-| EVSYS_CHANNEL[1357]_RTC_PIT_DIV64_gc   | define | EVSYS_GENERATOR_RTC_PIT3_gc    |
-|                                        |        |                                |
-| EVSYS_CHANNEL[01]_PORTA_PIN0_gc        | define | EVSYS_GENERATOR_PORT0_PIN0_gc  |
-| EVSYS_CHANNEL[01]_PORTA_PIN1_gc        | define | EVSYS_GENERATOR_PORT0_PIN1_gc  |
-| EVSYS_CHANNEL[01]_PORTA_PIN2_gc        | define | EVSYS_GENERATOR_PORT0_PIN2_gc  |
-| EVSYS_CHANNEL[01]_PORTA_PIN3_gc        | define | EVSYS_GENERATOR_PORT0_PIN3_gc  |
-| EVSYS_CHANNEL[01]_PORTA_PIN4_gc        | define | EVSYS_GENERATOR_PORT0_PIN4_gc  |
-| EVSYS_CHANNEL[01]_PORTA_PIN5_gc        | define | EVSYS_GENERATOR_PORT0_PIN5_gc  |
-| EVSYS_CHANNEL[01]_PORTA_PIN6_gc        | define | EVSYS_GENERATOR_PORT0_PIN6_gc  |
-| EVSYS_CHANNEL[01]_PORTA_PIN7_gc        | define | EVSYS_GENERATOR_PORT0_PIN7_gc  |
-| EVSYS_CHANNEL[01]_PORTB_PIN0_gc        | define | EVSYS_GENERATOR_PORT1_PIN0_gc  |
-| EVSYS_CHANNEL[01]_PORTB_PIN1_gc        | define | EVSYS_GENERATOR_PORT1_PIN1_gc  |
-| EVSYS_CHANNEL[01]_PORTB_PIN2_gc        | define | EVSYS_GENERATOR_PORT1_PIN2_gc  |
-| EVSYS_CHANNEL[01]_PORTB_PIN3_gc        | define | EVSYS_GENERATOR_PORT1_PIN3_gc  |
-| EVSYS_CHANNEL[01]_PORTB_PIN4_gc        | define | EVSYS_GENERATOR_PORT1_PIN4_gc  |
-| EVSYS_CHANNEL[01]_PORTB_PIN5_gc        | define | EVSYS_GENERATOR_PORT1_PIN5_gc  |
-| EVSYS_CHANNEL[01]_PORTB_PIN6_gc        | define | EVSYS_GENERATOR_PORT1_PIN6_gc  |
-| EVSYS_CHANNEL[01]_PORTB_PIN7_gc        | define | EVSYS_GENERATOR_PORT1_PIN7_gc  |
-|                                        |        |                                |
-| EVSYS_CHANNEL[23]_PORTC_PIN0_gc        | define | EVSYS_GENERATOR_PORT0_PIN0_gc  |
-| EVSYS_CHANNEL[23]_PORTC_PIN1_gc        | define | EVSYS_GENERATOR_PORT0_PIN1_gc  |
-| EVSYS_CHANNEL[23]_PORTC_PIN2_gc        | define | EVSYS_GENERATOR_PORT0_PIN2_gc  |
-| EVSYS_CHANNEL[23]_PORTC_PIN3_gc        | define | EVSYS_GENERATOR_PORT0_PIN3_gc  |
-| EVSYS_CHANNEL[23]_PORTC_PIN4_gc        | define | EVSYS_GENERATOR_PORT0_PIN4_gc  |
-| EVSYS_CHANNEL[23]_PORTC_PIN5_gc        | define | EVSYS_GENERATOR_PORT0_PIN5_gc  |
-| EVSYS_CHANNEL[23]_PORTC_PIN6_gc        | define | EVSYS_GENERATOR_PORT0_PIN6_gc  |
-| EVSYS_CHANNEL[23]_PORTC_PIN7_gc        | define | EVSYS_GENERATOR_PORT0_PIN7_gc  |
-| EVSYS_CHANNEL[23]_PORTD_PIN0_gc        | define | EVSYS_GENERATOR_PORT1_PIN0_gc  |
-| EVSYS_CHANNEL[23]_PORTD_PIN1_gc        | define | EVSYS_GENERATOR_PORT1_PIN1_gc  |
-| EVSYS_CHANNEL[23]_PORTD_PIN2_gc        | define | EVSYS_GENERATOR_PORT1_PIN2_gc  |
-| EVSYS_CHANNEL[23]_PORTD_PIN3_gc        | define | EVSYS_GENERATOR_PORT1_PIN3_gc  |
-| EVSYS_CHANNEL[23]_PORTD_PIN4_gc        | define | EVSYS_GENERATOR_PORT1_PIN4_gc  |
-| EVSYS_CHANNEL[23]_PORTD_PIN5_gc        | define | EVSYS_GENERATOR_PORT1_PIN5_gc  |
-| EVSYS_CHANNEL[23]_PORTD_PIN6_gc        | define | EVSYS_GENERATOR_PORT1_PIN6_gc  |
-| EVSYS_CHANNEL[23]_PORTD_PIN7_gc        | define | EVSYS_GENERATOR_PORT1_PIN7_gc  |
-|                                        |        |                                |
-| EVSYS_CHANNEL[45]_PORTE_PIN0_gc        | define | EVSYS_GENERATOR_PORT0_PIN0_gc  |
-| EVSYS_CHANNEL[45]_PORTE_PIN1_gc        | define | EVSYS_GENERATOR_PORT0_PIN1_gc  |
-| EVSYS_CHANNEL[45]_PORTE_PIN2_gc        | define | EVSYS_GENERATOR_PORT0_PIN2_gc  |
-| EVSYS_CHANNEL[45]_PORTE_PIN3_gc        | define | EVSYS_GENERATOR_PORT0_PIN3_gc  |
-| EVSYS_CHANNEL[45]_PORTE_PIN4_gc        | define | EVSYS_GENERATOR_PORT0_PIN4_gc  |
-| EVSYS_CHANNEL[45]_PORTE_PIN5_gc        | define | EVSYS_GENERATOR_PORT0_PIN5_gc  |
-| EVSYS_CHANNEL[45]_PORTE_PIN6_gc        | define | EVSYS_GENERATOR_PORT0_PIN6_gc  |
-| EVSYS_CHANNEL[45]_PORTE_PIN7_gc        | define | EVSYS_GENERATOR_PORT0_PIN7_gc  |
-| EVSYS_CHANNEL[45]_PORTF_PIN0_gc        | define | EVSYS_GENERATOR_PORT1_PIN0_gc  |
-| EVSYS_CHANNEL[45]_PORTF_PIN1_gc        | define | EVSYS_GENERATOR_PORT1_PIN1_gc  |
-| EVSYS_CHANNEL[45]_PORTF_PIN2_gc        | define | EVSYS_GENERATOR_PORT1_PIN2_gc  |
-| EVSYS_CHANNEL[45]_PORTF_PIN3_gc        | define | EVSYS_GENERATOR_PORT1_PIN3_gc  |
-| EVSYS_CHANNEL[45]_PORTF_PIN4_gc        | define | EVSYS_GENERATOR_PORT1_PIN4_gc  |
-| EVSYS_CHANNEL[45]_PORTF_PIN5_gc        | define | EVSYS_GENERATOR_PORT1_PIN5_gc  |
-| EVSYS_CHANNEL[45]_PORTF_PIN6_gc        | define | EVSYS_GENERATOR_PORT1_PIN6_gc  |
-| EVSYS_CHANNEL[45]_PORTF_PIN7_gc        | define | EVSYS_GENERATOR_PORT1_PIN7_gc  |
+| `EVSYS_CHANNEL[0.]` = Label            | Type   | Value                         |
+| :------------------------------------- | :----- | :---------------------------- |
+| EVSYS_CHANNEL[0246]_RTC_PIT_DIV8192_gc | define | EVSYS_GENERATOR_RTC_PIT0_gc   |
+| EVSYS_CHANNEL[0246]_RTC_PIT_DIV4096_gc | define | EVSYS_GENERATOR_RTC_PIT1_gc   |
+| EVSYS_CHANNEL[0246]_RTC_PIT_DIV2048_gc | define | EVSYS_GENERATOR_RTC_PIT2_gc   |
+| EVSYS_CHANNEL[0246]_RTC_PIT_DIV1024_gc | define | EVSYS_GENERATOR_RTC_PIT3_gc   |
+|                                        |        |                               |
+| EVSYS_CHANNEL[1357]_RTC_PIT_DIV512_gc  | define | EVSYS_GENERATOR_RTC_PIT0_gc   |
+| EVSYS_CHANNEL[1357]_RTC_PIT_DIV256_gc  | define | EVSYS_GENERATOR_RTC_PIT1_gc   |
+| EVSYS_CHANNEL[1357]_RTC_PIT_DIV128_gc  | define | EVSYS_GENERATOR_RTC_PIT2_gc   |
+| EVSYS_CHANNEL[1357]_RTC_PIT_DIV64_gc   | define | EVSYS_GENERATOR_RTC_PIT3_gc   |
+|                                        |        |                               |
+| EVSYS_CHANNEL[01]_PORTA_PIN0_gc        | define | EVSYS_GENERATOR_PORT0_PIN0_gc |
+| EVSYS_CHANNEL[01]_PORTA_PIN1_gc        | define | EVSYS_GENERATOR_PORT0_PIN1_gc |
+| EVSYS_CHANNEL[01]_PORTA_PIN2_gc        | define | EVSYS_GENERATOR_PORT0_PIN2_gc |
+| EVSYS_CHANNEL[01]_PORTA_PIN3_gc        | define | EVSYS_GENERATOR_PORT0_PIN3_gc |
+| EVSYS_CHANNEL[01]_PORTA_PIN4_gc        | define | EVSYS_GENERATOR_PORT0_PIN4_gc |
+| EVSYS_CHANNEL[01]_PORTA_PIN5_gc        | define | EVSYS_GENERATOR_PORT0_PIN5_gc |
+| EVSYS_CHANNEL[01]_PORTA_PIN6_gc        | define | EVSYS_GENERATOR_PORT0_PIN6_gc |
+| EVSYS_CHANNEL[01]_PORTA_PIN7_gc        | define | EVSYS_GENERATOR_PORT0_PIN7_gc |
+| EVSYS_CHANNEL[01]_PORTB_PIN0_gc        | define | EVSYS_GENERATOR_PORT1_PIN0_gc |
+| EVSYS_CHANNEL[01]_PORTB_PIN1_gc        | define | EVSYS_GENERATOR_PORT1_PIN1_gc |
+| EVSYS_CHANNEL[01]_PORTB_PIN2_gc        | define | EVSYS_GENERATOR_PORT1_PIN2_gc |
+| EVSYS_CHANNEL[01]_PORTB_PIN3_gc        | define | EVSYS_GENERATOR_PORT1_PIN3_gc |
+| EVSYS_CHANNEL[01]_PORTB_PIN4_gc        | define | EVSYS_GENERATOR_PORT1_PIN4_gc |
+| EVSYS_CHANNEL[01]_PORTB_PIN5_gc        | define | EVSYS_GENERATOR_PORT1_PIN5_gc |
+| EVSYS_CHANNEL[01]_PORTB_PIN6_gc        | define | EVSYS_GENERATOR_PORT1_PIN6_gc |
+| EVSYS_CHANNEL[01]_PORTB_PIN7_gc        | define | EVSYS_GENERATOR_PORT1_PIN7_gc |
+|                                        |        |                               |
+| EVSYS_CHANNEL[23]_PORTC_PIN0_gc        | define | EVSYS_GENERATOR_PORT0_PIN0_gc |
+| EVSYS_CHANNEL[23]_PORTC_PIN1_gc        | define | EVSYS_GENERATOR_PORT0_PIN1_gc |
+| EVSYS_CHANNEL[23]_PORTC_PIN2_gc        | define | EVSYS_GENERATOR_PORT0_PIN2_gc |
+| EVSYS_CHANNEL[23]_PORTC_PIN3_gc        | define | EVSYS_GENERATOR_PORT0_PIN3_gc |
+| EVSYS_CHANNEL[23]_PORTC_PIN4_gc        | define | EVSYS_GENERATOR_PORT0_PIN4_gc |
+| EVSYS_CHANNEL[23]_PORTC_PIN5_gc        | define | EVSYS_GENERATOR_PORT0_PIN5_gc |
+| EVSYS_CHANNEL[23]_PORTC_PIN6_gc        | define | EVSYS_GENERATOR_PORT0_PIN6_gc |
+| EVSYS_CHANNEL[23]_PORTC_PIN7_gc        | define | EVSYS_GENERATOR_PORT0_PIN7_gc |
+| EVSYS_CHANNEL[23]_PORTD_PIN0_gc        | define | EVSYS_GENERATOR_PORT1_PIN0_gc |
+| EVSYS_CHANNEL[23]_PORTD_PIN1_gc        | define | EVSYS_GENERATOR_PORT1_PIN1_gc |
+| EVSYS_CHANNEL[23]_PORTD_PIN2_gc        | define | EVSYS_GENERATOR_PORT1_PIN2_gc |
+| EVSYS_CHANNEL[23]_PORTD_PIN3_gc        | define | EVSYS_GENERATOR_PORT1_PIN3_gc |
+| EVSYS_CHANNEL[23]_PORTD_PIN4_gc        | define | EVSYS_GENERATOR_PORT1_PIN4_gc |
+| EVSYS_CHANNEL[23]_PORTD_PIN5_gc        | define | EVSYS_GENERATOR_PORT1_PIN5_gc |
+| EVSYS_CHANNEL[23]_PORTD_PIN6_gc        | define | EVSYS_GENERATOR_PORT1_PIN6_gc |
+| EVSYS_CHANNEL[23]_PORTD_PIN7_gc        | define | EVSYS_GENERATOR_PORT1_PIN7_gc |
+|                                        |        |                               |
+| EVSYS_CHANNEL[45]_PORTE_PIN0_gc        | define | EVSYS_GENERATOR_PORT0_PIN0_gc |
+| EVSYS_CHANNEL[45]_PORTE_PIN1_gc        | define | EVSYS_GENERATOR_PORT0_PIN1_gc |
+| EVSYS_CHANNEL[45]_PORTE_PIN2_gc        | define | EVSYS_GENERATOR_PORT0_PIN2_gc |
+| EVSYS_CHANNEL[45]_PORTE_PIN3_gc        | define | EVSYS_GENERATOR_PORT0_PIN3_gc |
+| EVSYS_CHANNEL[45]_PORTE_PIN4_gc        | define | EVSYS_GENERATOR_PORT0_PIN4_gc |
+| EVSYS_CHANNEL[45]_PORTE_PIN5_gc        | define | EVSYS_GENERATOR_PORT0_PIN5_gc |
+| EVSYS_CHANNEL[45]_PORTE_PIN6_gc        | define | EVSYS_GENERATOR_PORT0_PIN6_gc |
+| EVSYS_CHANNEL[45]_PORTE_PIN7_gc        | define | EVSYS_GENERATOR_PORT0_PIN7_gc |
+| EVSYS_CHANNEL[45]_PORTF_PIN0_gc        | define | EVSYS_GENERATOR_PORT1_PIN0_gc |
+| EVSYS_CHANNEL[45]_PORTF_PIN1_gc        | define | EVSYS_GENERATOR_PORT1_PIN1_gc |
+| EVSYS_CHANNEL[45]_PORTF_PIN2_gc        | define | EVSYS_GENERATOR_PORT1_PIN2_gc |
+| EVSYS_CHANNEL[45]_PORTF_PIN3_gc        | define | EVSYS_GENERATOR_PORT1_PIN3_gc |
+| EVSYS_CHANNEL[45]_PORTF_PIN4_gc        | define | EVSYS_GENERATOR_PORT1_PIN4_gc |
+| EVSYS_CHANNEL[45]_PORTF_PIN5_gc        | define | EVSYS_GENERATOR_PORT1_PIN5_gc |
+| EVSYS_CHANNEL[45]_PORTF_PIN6_gc        | define | EVSYS_GENERATOR_PORT1_PIN6_gc |
+| EVSYS_CHANNEL[45]_PORTF_PIN7_gc        | define | EVSYS_GENERATOR_PORT1_PIN7_gc |
 
 | `PORTMUX.CCLROUTEA` \|= Label | Type |     Value |
 | :-------------------------- | :--- | --------: |
@@ -432,40 +435,40 @@ Macro_API では、異なる品種で同一の機能を有する IOレジスタ�
 | PORTMUX_LUT2_DEFAULT_gc     | enum | (0x00<<2) |
 | PORTMUX_LUT2_ALT1_gc        | enum | (0x01<<2) |
 
-| `TCA_SINGLE_EVCTRL` \|= Label      | Type |     Value |
-| :------------------------------- | :--- | --------: |
-| TCA_SINGLE_EVACTA_CNT_POSEDGE_gc | enum | (0x00<<1) |
-| TCA_SINGLE_EVACTA_CNT_ANYEDGE_gc | enum | (0x01<<1) |
-| TCA_SINGLE_EVACTA_CNT_HIGHLVL_gc | enum | (0x02<<1) |
-| TCA_SINGLE_EVACTA_UPDOWN_gc      | enum | (0x03<<1) |
+| `TCA[0.]_SINGLE_EVCTRL` \|= Label | Type |     Value |
+| :-------------------------------- | :--- | --------: |
+| TCA_SINGLE_EVACTA_CNT_POSEDGE_gc  | enum | (0x00<<1) |
+| TCA_SINGLE_EVACTA_CNT_ANYEDGE_gc  | enum | (0x01<<1) |
+| TCA_SINGLE_EVACTA_CNT_HIGHLVL_gc  | enum | (0x02<<1) |
+| TCA_SINGLE_EVACTA_UPDOWN_gc       | enum | (0x03<<1) |
 
-| `TCA_SINGLE.EVCTRL` Bit config | Type   |  Value |
-| :----------------------------- | :----- | -----: |
-| TCA_SINGLE_CNTAEI_bm           | define | (1<<0) |
-| TCA_SINGLE_CNTAEI_bp           | define |      0 |
+| `TCA[0.]_SINGLE.EVCTRL` Bit config | Type   |  Value |
+| :--------------------------------- | :----- | -----: |
+| TCA_SINGLE_CNTAEI_bm               | define | (1<<0) |
+| TCA_SINGLE_CNTAEI_bp               | define |      0 |
 
-| `USART.CTRLA` \|= Label | Type |     Value |
-| :---------------------- | :--- | --------: |
-| USART_RS485_DISABLE_gc  | enum | (0x00<<0) |
-| USART_RS485_ENABLE_gc   | enum | (0x01<<0) |
+| `USART[0.].CTRLA` \|= Label | Type |     Value |
+| :-------------------------- | :--- | --------: |
+| USART_RS485_DISABLE_gc      | enum | (0x00<<0) |
+| USART_RS485_ENABLE_gc       | enum | (0x01<<0) |
 
 以下は 予約ビットのためのダミー値である。
 megaAVR-0 の `TCA` は、`SLEEP_MODE_STANDBY` では動作しない。
 
-| `TCA_SINGLE.CTRLA` Bit config | Type   | Value | Comment |
-| :---------------------------- | :----- | ----: | :------ |
-| TCA_SINGLE_RUNSTDBY_bm        | define |     0 | dummy   |
-| TCA_SINGLE_RUNSTDBY_bp        | define |     7 |         |
+| `TCA[0.]_SINGLE.CTRLA` Bit config | Type   | Value | Comment |
+| :-------------------------------- | :----- | ----: | :------ |
+| TCA_SINGLE_RUNSTDBY_bm            | define |     0 | dummy   |
+| TCA_SINGLE_RUNSTDBY_bp            | define |     7 |         |
 
-| `TCA_SPLIT.CTRLA` Bit config | Type   | Value | Comment |
-| :--------------------------- | :----- | ----: | :------ |
-| TCA_SPLIT_RUNSTDBY_bm        | define |     0 | dummy   |
-| TCA_SPLIT_RUNSTDBY_bp        | define |     7 |         |
+| `TCA[0.]_SPLIT.CTRLA` Bit config | Type   | Value | Comment |
+| :------------------------------- | :----- | ----: | :------ |
+| TCA_SPLIT_RUNSTDBY_bm            | define |     0 | dummy   |
+| TCA_SPLIT_RUNSTDBY_bp            | define |     7 |         |
 
 以下は 予約ビットのためのダミー値である。
 megaAVR-0 の `TCB` には、`CASCADE` 動作形態はない。
 
-| `TCB.CTRLA` Bit config | Type   | Value | Comment |
-| :--------------------- | :----- | ----: | :------ |
-| TCB_CASCADE_bm         | define |     0 | dummy   |
-| TCB_CASCADE_bp         | define |     5 |         |
+| `TCB[0.].CTRLA` Bit config | Type   | Value | Comment |
+| :------------------------- | :----- | ----: | :------ |
+| TCB_CASCADE_bm             | define |     0 | dummy   |
+| TCB_CASCADE_bp             | define |     5 |         |
