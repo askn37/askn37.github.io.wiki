@@ -51,7 +51,7 @@ CLK_ADC は、0.5 us から 8.0 us の範囲になるよう、`ADC0_CTRLB = ADC_
 - この系統は `CLKCTRL_MCLKTIMEBASE` で CLK_ADC の時間基準を指定する。1〜31 us が指定でき、端数は切り上げすべき（0は不正）。これが `ADC*_CTRLE` で指定する `SAMPDUR` 起動遅延時間値の粒度になる。外部発振器 32 MHz 以上で動作させる場合は、`TIMEBASE` を半減し、`ADC*_CTRLE` の値を倍にする。
 - 必要に応じて自動挿入される初期化時間は `ADC*_CTRLA` に `ADC_LOWLAT_bm` ビットを立てると、次回以降の初期化時間を取り除くことができる。（いちど ON にした内部参照電圧を OFF にしない）
 
-### 温度測定
+### 温度測定 - AVR_DU/SD
 
 - 採取結果からは "温度感知器校正値" を適用すると "ケルビン" が取得される。
 - 基準電圧は 2.048V を使用する。このため VDD は最低 2.6V 以上が必要。
@@ -82,7 +82,7 @@ float get_temperature (void) {
 }
 ```
 
-### 自己電圧測定
+### 自己電圧測定 - AVR_DU/SD
 
 - VDD 電圧を測定するには、`VDD/10` 入力を 基準電圧 1.024V で測定する。このため VDD は最低 1.6V 以上が必要。
 - 追加の初期化時間は 40 usec 程度が必要。
@@ -114,7 +114,7 @@ float get_voltage (void) {
 
 - 仕様は AVR_DU/SD 系統と同じだが、温度測定の仕様が異なる。（自己電圧測定応用記述は共通）
 
-### 温度測定
+### 温度測定 - AVR_LA
 
 - 採取結果からは "温度感知器校正値" を適用すると "ケルビン" が取得される。
 - 基準電圧は 1.024V を使用する。このため VDD は最低 1.6V 以上が必要。
@@ -150,9 +150,9 @@ float get_temperature (void) {
 }
 ```
 
-### 自己電圧測定
+### 自己電圧測定 - AVR_LA
 
-- AVR_DU/SD に同じ。
+- [AVR_DU/SD]() に同じ。
 
 ## AVR_DA/DB/DD Famiry
 
@@ -160,9 +160,9 @@ float get_temperature (void) {
 
 - つまり AVR_DU/LA/SD は後発なのに分解能は退化した格好。
 - バンドギャップ基準電圧は `VREF` 周辺機能から供給される。
-- AVR_DA 系統は `ADC` とは排他的に機能する `PTC` 周辺機能を持っている。
+- AVR_DA 系統は `ADC` とは排他的に機能する `PTC` 周辺機能を持っている。その関係からか `MUXPOS` の選択肢が後発と異なる。
 
-### 温度測定
+### 温度測定 - AVR_DA/DB/DD
 
 - 温度感知器からの採取は、シングルエンド変換を用いる。`ADC0_MUXNEG` は差動変換用なので参照されない。
 - 採取結果からは "温度感知器校正値" を適用すると "ケルビン" が取得される。
@@ -187,7 +187,7 @@ float get_temperature (void) {
   ADC0_COMMAND = ADC_STCONV_bm;
   loop_until_bit_is_set(ADC0_INTFLAGS, ADC_RESRDY_bp);
   uint16_t _res = ADC0_RES;   /* 12 bit 採取値 */
-  float _temp = ((float)((int)SIGROW_TEMPSENSE1)) + _res;
+  float _temp = ((float)((int)SIGROW_TEMPSENSE1)) - _res;
   _temp *= (int)SIGROW_TEMPSENSE0;
   _temp += 4096 / 2 - (273.15 * 4096);  /* 摂氏に補正 */
   _temp /= 4096;
@@ -195,12 +195,12 @@ float get_temperature (void) {
 }
 ```
 
-### 自己電圧測定
+### 自己電圧測定 - AVR_DB/DD
 
 - VDD 電圧を測定するには、`VDD/10` 入力を 基準電圧 1.024V で測定する。このため VDD は最低 1.6V 以上が必要。
 
 ```c
-/* Self Voltage Measurement for AVR_DA/DB/DD Famiry */
+/* Self Voltage Measurement for AVR_DB/DD Famiry */
 void adc_setup_voltage (void) {
   VREF_ADC0REF = VREF_REFSEL_1V024_gc;
   ADC0_MUXPOS = ADC_MUXPOS_VDDDIV10_gc;
@@ -216,7 +216,35 @@ float get_voltage (void) {
   ADC0_COMMAND = ADC_STCONV_bm;
   loop_until_bit_is_set(ADC0_INTFLAGS, ADC_RESRDY_bp);
   uint16_t _res = ADC0_RES;   /* 12 bit 採取値 */
-  return map_double((double)_res, 0.0, 4095.0, 0.0, 40.95);
+  return map_double((double)_res, 0.0, 4095.0, 0.0, 10.23);
+}
+```
+
+### 自己電圧測定 - AVR_DA
+
+- この系統には `ADC_MUXPOS_VDDDIV10_gc` がないため、`VREF` から `DAC0` を経由して `VDD/10` を生成し、`MUXPOS` に与えなければならない。
+
+```c
+/* Self Voltage Measurement for AVR_DA Famiry */
+void adc_setup_voltage (void) {
+  VREF_ADC0REF = VREF_REFSEL_1V024_gc;  /* 負入力選択 は 基準電圧 1.024V を参照 */
+  VREF_DAC0REF = VREF_REFSEL_VDD_gc;    /* VREF から DAC0 に VDD を与える */
+  DAC0_DATA = (1023U / 10) << 6;        /* DAC0 で VDD/10 を生成 */
+  DAC0_CTRLA = DAC_ENABLE_bm;           /* DAC0 活性化 */
+  ADC0_MUXPOS = ADC_MUXPOS_DAC0_gc;     /* 正入力選択 は DAC0 を参照 */
+  ADC0_CTRLD = ADC_INITDLY_DLY64_gc;
+  ADC0_CTRLC = ADC_PRESC_DIV12_gc;
+  ADC0_SAMPCTRL = (F_CPU / 1e6 / 12) * 40;  /* 目安で 40 us */
+  ADC0_CTRLA = ADC_ENABLE_bm
+             | ADC_RESSEL_12BIT_gc
+             | ADC_CONVMODE_SINGLEENDED_gc;
+}
+
+float get_voltage (void) {
+  ADC0_COMMAND = ADC_STCONV_bm;
+  loop_until_bit_is_set(ADC0_INTFLAGS, ADC_RESRDY_bp);
+  uint16_t _res = ADC0_RES;  /* 12 bit 採取値 */
+  return map_double((double)_res, 0.0, 4095.0, 0.0, 10.23);
 }
 ```
 
@@ -227,7 +255,7 @@ float get_voltage (void) {
 - この系統には `CLKCTRL_MCLKTIMEBASE` がある。→ AVR_DU/LA/SD
 - この系統は利得増幅器（PGA: Programmable Gain Amplifier）を備えている。
 
-### 温度測定
+### 温度測定 - AVR_EA/EB
 
 - 採取結果からは "温度感知器校正値" を適用すると "ケルビン" が取得される。
 - 基準電圧は 1.024V を使用する。このため VDD は最低 1.6V 以上が必要。
@@ -257,7 +285,7 @@ float get_temperature (void) {
 }
 ```
 
-### 自己電圧測定
+### 自己電圧測定 - AVR_EA/EB
 
 - VDD 電圧を測定するには、`VDD/10` 入力を 基準電圧 1.024V で測定する。このため VDD は最低 1.6V 以上が必要。
 
@@ -277,7 +305,7 @@ float get_voltage (void) {
   ADC0_COMMAND = ADC_MODE_SINGLE_12BIT_gc | ADC_START_IMMEDIATE_gc;
   loop_until_bit_is_set(ADC0_INTFLAGS, ADC_RESRDY_bp);  /* 採取完了待ち */
   uint16_t _res = ADC0_RESULT;          /* 12 bit 採取値 */
-  return map_double((double)_res, 0.0, 4095.0, 0.0, 40.95);
+  return map_double((double)_res, 0.0, 4095.0, 0.0, 10.23);
 }
 ```
 
@@ -290,7 +318,7 @@ float get_voltage (void) {
 - この系統の `ADC0_RESULT` は、32 bit 幅である。
 - CTRLC の 上位 5 bit で `TIMEBASE` を定義する。
 
-### 温度測定
+### 温度測定 - tinyAVR-2
 
 - 採取結果からは "温度感知器校正値" を適用すると "ケルビン" が取得される。
 - 基準電圧は 1.1V を使用する。このため VDD は最低 1.6V 以上が必要。
@@ -322,7 +350,7 @@ float get_temperature (void) {
 }
 ```
 
-### 自己電圧測定
+### 自己電圧測定 - tinyAVR-2
 
 ```c
 /* Self Voltage Measurement for tinyAVR-2 Famiry */
@@ -339,7 +367,7 @@ float get_voltage (void) {
   ADC0_COMMAND = ADC_MODE_SINGLE_12BIT_gc | ADC_START_IMMEDIATE_gc;
   loop_until_bit_is_set(ADC0_INTFLAGS, ADC_RESRDY_bp);
   uint16_t _res = (uint16_t)ADC0_RESULT;
-  return map_double((double)_res, 0.0, 4095.0, 0.0, 10.24);
+  return map_double((double)_res, 0.0, 4095.0, 0.0, 10.23);
 }
 ```
 
@@ -351,7 +379,7 @@ float get_voltage (void) {
 - バンドギャップ基準電圧は `VREF` 周辺機能から供給される。
 - この系統は `ADC` とは排他的に機能する `PTC` 周辺機能を持っている。
 
-### 温度測定
+### 温度測定 - tinyAVR-1
 
 - 採取結果からは "温度感知器校正値" を適用すると "ケルビン" が取得される。
 - 基準電圧は 1.1V を使用する。このため VDD は最低 1.6V 以上が必要。
@@ -383,7 +411,7 @@ float get_temperature (void) {
 }
 ```
 
-### 自己電圧測定
+### 自己電圧測定 - tinyAVR-1
 
 - VDD 電圧を測定するには バンドギャップ入力電圧 1.1V を、VDD で測定する。このため VDD は最低 1.6V 以上が必要。
 - この系統では`MUXPOS`側が固定電圧（バンドギャップ）、比較側が可変電圧になる点が他と異なる。（採取値の逆数を取る）
@@ -413,13 +441,13 @@ float get_voltage (void) {
 この系統は、10 bit 分解能で最大 350 ksps の変換速度を有する、シングルエンド変換機能を持っている。
 tinyAVR-1 とほとんど同じだが、`MUXPOS` や `CTRLC` に指定できる選択肢に違いがある。
 
-### 温度測定
+### 温度測定 - megaAVR-0
 
-- tinyAVR-1 に同じ。
+- [tinyAVR-1]() に同じ。
 
-### 自己電圧測定
+### 自己電圧測定 - megaAVR-0
 
-- `MUXPOS` に直接 VDD や、VDD/10 を指定する手段がない。このため `VREF` から `AC0_DACREF` を経由し、`ADD/5` 電圧を得て `MUXPOS` に供給する。
+- `MUXPOS` に直接 `VDD/10` 等を指定する手段がない。このため `VREF` から `AC0_DACREF` を経由し、`AVDD/5` 電圧を得て `MUXPOS` に供給する。
 
 ```c
 /* Self Voltage Measurement for megaAVR-0 Famiry */
