@@ -122,9 +122,13 @@ int b_array[] = { 0x1234, 0x5678 };
 _PTR8(b_array)[1]; // 0x12 (little endian high byte)
 ```
 
+> これらは主に配列に対して使用される。
+> 変数に対する同様の操作は、`<api/capsule.h>` を参照。
+
 ### #define constrain(amt,low,high)
 
 `amt`を `min`〜`max` 範囲内に丸めて返す。
+`Statement Expressions`型マクロなので、引数多重評価の副作用はない。
 
 ```c
 int X = 256;
@@ -200,6 +204,16 @@ stob(&h_str[2]); // return to 0x23
 `map_long`は Arduino互換API の`map`に同等。
 
 > Macro_API が有効ならば別名`map`が宣言されている。
+
+### double map\_double (double x, double in\_min, double in\_max, double out\_min, double out\_max)
+
+数値範囲射影変換。ADC取得値などを他の単位系に射影する際に使う。
+変換は直線的。
+範囲外オーバーフローは（そのほうが便利なので）考慮されない。
+範囲外を丸めたい場合は `constrain` マクロを併用する。
+上位下位の順序は逆であっても良く、正負が反転する。
+
+この関数は演算精度が`double`型である。通常、AVR においては `double == float`であることに注意。乗除算が使用される。
 
 ### uint8\_t csm8 (const void\* \_data, size_t \_len)
 
@@ -387,7 +401,7 @@ Serial.println(count1, DEC);
 
 - 外部発振器には対応していない。それを使うには自前で設定しなければならない。（つまり既定の`main()`を上書きしなければならない）
 
-- modernAVR 版は `CLKCTRL_AUTOTUNE_*_gc` 等の追加情報を渡すための（省略可能な）引数を渡すことができる。引数を指定するには既定の`main()`を上書きするか、ボードメニュー`Build API`->`Macro API Enable without startup`環境が前提。
+- modernAVR 版は、`.cpp` で使用した場合に `CLKCTRL_AUTOTUNE_*_gc` 等の追加情報を渡すための（省略可能な）引数を渡すことができる。引数を指定するには既定の`main()`を上書きするか、ボードメニュー`Build API`->`Macro API Enable without startup`環境が前提。`.c`の場合は事前に `_oschf_gm` マクロに引数を定義しておくことで、同様の効果を得られる。
 
 ## \<api/memspace.h\>
 
@@ -395,146 +409,7 @@ Serial.println(count1, DEC);
 
 依存性：`<avr/io.h>` `<avr/pgmspace.h>`
 
-> このヘッダは `<api/macro_api.h>` でも組み込まれる。
-
-### #define NVMEM
-
-セクション`".nvmem"`に指定要素を配置する属性。
-
-これを指定した要素は、初期値を与えても無視される。
-ゼロ初期化もされない。
-確保領域はプログラムコードより後方に配置される。
-従って 64KiB 境界より前に配置されるとは限らない。
-
-```c
-const char nvm_store[PROGMEM_PAGE_SIZE] PGM_ALIGN NVMEM;
-```
-
-> `PROGMEM`属性との違いは配置される領域が異なるのと初期化されないことで、その他の機能は同じである。
-> なのでこの領域宣言は（64KiB境界を超えていなければ）`<String.h>`の`P()`マクロでポインタ参照ができるから`print`コマンドでも直接扱える。
-
-> この属性の使い方は [フラッシュメモリ領域を読み書きする実演その1](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/EEPROM%20and%20NVM/FlashNVM_sample) に詳しい。
-
-### #define ROMEM
-
-セクション`".progmem.nvm"`に指定要素を配置する属性。
-
-これを指定した要素は、初期値を与えることが出来る。
-しなければゼロ初期化される。
-確保領域はプログラムの前方（64KiB境界以前）の
-`PROGMEM`属性領域より後方かつ
-プログラムコード前方に優先して配置される。
-
-```c
-const char nvm_store[] PGM_ALIGN ROMEM = "Hello World!";
-```
-
-> `PROGMEM`属性は`<avr/pgmspace.h>`で定義される。\
-> `PROGMEM`属性との違いは配置される領域が異なるだけで、その他の機能は同じである。なのでこの領域宣言は（64KiB境界を超えていなければ）`<String.h>`の`P()`マクロでポインタ参照ができるから`print`コマンドでも直接扱える。\
-> `<String.h>`が扱うのは正確には`PGM_t`クラス属性。
-
-### #define NIMEM
-
-セクション`".noinit"`に指定要素を配置する属性。
-
-これを指定したデータ要素は、初期値を与えても無視される。
-初期化されることはなく、単に SRAM領域が予約されるだけである。
-必然的に`const`修飾子を付すべきではない。
-
-```c
-char random_seed[128] NIMEM;  /* 1024 bit seed */
-```
-
-> この属性の使い方は [SRAMによる疑似不揮発メモリ実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/EEPROM%20and%20NVM/SRAM_persistent) に詳しい。
-
-### #define CODEMEM
-
-セクション`".text"`に指定要素を配置する属性。
-一般的な実行可能コード（関数他）の規定属性。
-
-これを指定した要素はコード領域に配置され、読み出し可能、実行可能、書き込み不可の属性が付与される。
-
-### #define DATAMEM
-
-セクション`".data"`に指定要素を配置する属性。
-一般的な初期化済みデータ要素の規定属性。
-
-これを指定した要素は SRAM領域に配置され、読み出し可能、書き込み可能、実行不可の属性が付与される。
-
-### #define EEPROM
-
-セクション`".eeprom"`に指定要素を配置する属性。
-
-これを指定した要素は EEPROM領域に配置され、読み出し可能、実行不可、書き込み不可の属性が付与される。
-
-`<avr/eeprom.h>`で定義される`EEMEM`属性と同等だが、コードのどこからも参照されていない場合でもコンパイラによる最適化削除がされない点で異なる。
-`EEPROM`領域を初期化するための ".eep"（HEX形式）ファイルを作成する場合に利用できる。
-
-### #define PRODSIG
-
-セクション`".signature"`に指定要素を配置する属性。
-
-これを指定した要素はどこにも配置されず、読み出し可能、書き込み不可、実行不可の属性が付与される。
-`PRODSIG`領域に配置されたデータ構造のテンプレートを定義する際に利用できる。
-
-### #define USERSIG
-
-セクション`".user_signatures"`に指定要素を配置する属性。
-
-これを指定した要素は通常はどこにも配置されず、読み出し可能、書き込み可能、実行不可の属性が付与される。
-この属性はコードのどこからも参照されていない場合でもコンパイラによる最適化削除されることはない。
-`USERROW`領域に配置されたデータ構造のテンプレートを定義する際に利用できる。
-
-> 定義した初期値は ".urow"（HEX形式）ファイルには書き出されるので、USERROW 領域に書き込めるファイルとして使用できる。
-
-### #define BOOTSIG
-
-セクション`".boot_signatures"`に指定要素を配置する属性。
-
-これを指定した要素は通常はどこにも配置されず、読み出し可能、書き込み可能、実行不可の属性が付与される。
-この属性はコードのどこからも参照されていない場合でもコンパイラによる最適化削除されることはない。
-`BOOTROW`領域に配置されたデータ構造のテンプレートを定義する際に利用できる。
-
-> 定義した初期値は ".brow"（HEX形式）ファイルには書き出されるので、BOOTROW 領域に書き込めるファイルとして使用できる。\
-> BOOTROW 領域は、2024/01時点では AVR_DU、AVR_EB 系統にのみ搭載されている。他の系統では使用できない。AVR_DUの場合、BOOTROW 領域は USBデスクリプターテーブルを（コード／データ空間を圧迫せずに）保存しておくのに活用できる。
-
-### #define PGM_ALIGN
-
-指定要素を`PROGMEM_PAGE_SIZE`境界に配置する属性。
-
-これを付加した要素は、ページ内で完結する。
-つまり`PROGMEM_PAGE_SIZE`に満たない大きさの要素は
-次の要素までの間に余白が空く。
-
-```c
-const char nvm_store0[4] PGM_ALIGN NVMEM;
-/* ここに隙間が空く : あるいは隣接するとは限らない */
-const char nvm_store1[4] PGM_ALIGN NVMEM;
-```
-
-- `PGM_ALIGN`または`PAGE_ALIGN`をない領域に消去/書込を行うと
-同一ページ内に属していた他の情報は破壊されうる。
-
-### #define PAGE_ALIGN(sect)
-
-後続要素を指定セクション`"sect"`の`PROGMEM_PAGE_SIZE`境界に配置する属性。
-セクション名は `".text"` `".progmem"` `".nvmem"` が有効。
-
-`PGM_ALIGN`属性と違って効果を発揮するのは直後の同じセクションに属する要素だけである。
-
-```c
-PAGE_ALIGN(".nvmem");
-const char nvm_store0[4] NVMEM;
-/* ここに隙間は空かず密に配置される */
-const char nvm_store1[4] NVMEM;
-```
-
-ただしこれは複数の要素を一度に書き換えねばならないのと同義なので
-メモリ管理を完全に自前で行うのでなければ使用することはないだろう。
-普通は構造体（セクター）を定義して、ページ単位で領域割り付けと書き換えを行うべきだ。
-
-- `PGM_ALIGN`または`PAGE_ALIGN`を伴わない領域に消去/書込を行うと
-同一ページ内に属していた他の情報は破壊されうる。
+> このヘッダは `<api/macro_api.h>` でも組み込まれる。→ [Macro_API マクロリファレンス](https://github.com/askn37/askn37.github.io/wiki/Macro_API#apimemspaceh)
 
 ## \<peripheral.h\>
 
