@@ -152,7 +152,7 @@ float get_temperature (void) {
 
 ### 自己電圧測定 - AVR_LA
 
-- [AVR_DU/SD]() に同じ。
+- [AVR_DU/SD](自己電圧測定---avr_dusd) に同じ。
 
 ## AVR_DA/DB/DD Famiry
 
@@ -443,7 +443,7 @@ tinyAVR-1 とほとんど同じだが、`MUXPOS` や `CTRLC` に指定できる�
 
 ### 温度測定 - megaAVR-0
 
-- [tinyAVR-1]() に同じ。
+- [tinyAVR-1](#温度測定---tinyavr-1) に同じ。
 
 ### 自己電圧測定 - megaAVR-0
 
