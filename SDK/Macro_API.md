@@ -39,21 +39,23 @@ AVR-LIBCのうち多用する一部も一括して組み込む。
 
 以下の別名マクロは事前に`DISABLE_ALIAS_<大文字別名>`が定義されていると個別に無効化出来る。
 
-|別名|原義|DISABLE_ALIAS_*|
-|:-|:-|:-|
-|bit_clear(str,bit)|((sfr) &= ~_BV(bit))|BIT_CLEAR
-|bit_set(str,bit)|((sfr) \|= _BV(bit))|BIT_SET
-|delay(_MS)|delay_millis(_MS)|DELAY
-|delayMicroseconds(_US)|delay_micros(_US)|DELAYMICROSECONDS
-|digitalRead(PIN)|digitalReadMacro(PIN)|DIGITALREAD
-|digitalWrite(PIN,OUT)|digitalWriteMacro(PIN,OUT)|DIGITALWRITE
-|interrupts()|__builtin_avr_sei()|INTERRUPTS
-|map(_X,_IMIN,_IMAX,_OMIN,_OMAX)|map_long(_X,_IMIN,_IMAX,_OMIN,_OMAX)|MAP
-|noInterrupts()|__builtin_avr_cli()|NOINTERRUPTS
-|nop()|__builtin_avr_nop()|NOP
-|openDrainWrite(PIN,OUT)|openDrainWriteMacro(PIN,OUT)|OPENDRAINWRITE
-|pinMode(PIN,DIR)|pinModeMacro(PIN,DIR)|PINMODE
-|wdt_reset()|__builtin_avr_wdr()|WDT_RESET
+| 別名                            | 原義                                 | DISABLE_ALIAS_*   |
+| :------------------------------ | :----------------------------------- | :---------------- |
+| bit_clear(str,bit)              | ((sfr) &= ~_BV(bit))                 | BIT_CLEAR         |
+| bit_set(str,bit)                | ((sfr) \|= _BV(bit))                 | BIT_SET           |
+| delay(_MS)                      | delay_millis(_MS)                    | DELAY             |
+| delayMicroseconds(_US)          | delay_micros(_US)                    | DELAYMICROSECONDS |
+| digitalRead(PIN)                | digitalReadMacro(PIN)                | DIGITALREAD       |
+| digitalWrite(PIN,OUT)           | digitalWriteMacro(PIN,OUT)           | DIGITALWRITE      |
+| interrupts()                    | __builtin_avr_sei()                  | INTERRUPTS        |
+| map(_X,_IMIN,_IMAX,_OMIN,_OMAX) | map_long(_X,_IMIN,_IMAX,_OMIN,_OMAX) | MAP               |
+| noInterrupts()                  | __builtin_avr_cli()                  | NOINTERRUPTS      |
+| nop()                           | __builtin_avr_nop()                  | NOP               |
+| nops(N)                         | __builtin_avr_nops()                 | NOPS              |
+| openDrainWrite(PIN,OUT)         | openDrainWriteMacro(PIN,OUT)         | OPENDRAINWRITE    |
+| pinMode(PIN,DIR)                | pinModeMacro(PIN,DIR)                | PINMODE           |
+| swap(R)                         | __builtin_avr_swap(R)                | SWAP              |
+| wdt_reset()                     | __builtin_avr_wdr()                  | WDT_RESET         |
 
 > マクロなので他の同名関数は`namespace` `class`メンバーにも関係なく、こちらで上書きされることに注意。\
 > この場合別名マクロを無効化しないと、意図しないコードが出力あるいはエラーになることだろう。
@@ -64,16 +66,42 @@ AVR-LIBCのうち多用する一部も一括して組み込む。
 
 これはプログラムメモリ拡張属性等とそれを補うマクロ等を定義している。
 
-### #define NIMEM \_\_attribute__ ((section (".noinit")))
+### #define PACKED \_\_attribute\_\_((\_\_packed\_\_))
+
+構造体宣言に付加してアライメントを詰める属性。
+
+### #define USED \_\_attribute\_\_((\_\_used\_\_))
+
+関数や `const` データに付加して、それが未使用でも（どこからも参照されていなくても）リンク時に最適化除去されるのを阻止する属性。
+
+### #define WEAK \_\_attribute\_\_((\_\_weak\_\_))
+
+`extern`された関数に付加して、リンク時に他での再実装（上書き）を許す属性。コールバック関数の既定エントリや、スタブ関数に利用する。
+
+### #define NOINIT \_\_attribute\_\_((section (".noinit")))
+
+### #define NIMEM \_\_attribute\_\_((section (".noinit")))
 
 この属性を付加した SRAMデータ領域宣言は、スタートアップコードで初期化されないことを保証する。
 暗黙のゼロ初期化もされない。
+`NOINIT` と `NIMEM` は異名同義。
 
 ```c
 char sram_store[128] NIMEM;
 ```
 
-### #define ROMEM \_\_attribute__ ((section (".progmem.nvm")))
+### #define RODATA \_\_attribute\_\_((\_\_progmem\_\_))
+
+この属性を付加した データ領域宣言は、初期値を与えてフラッシュメモリ領域に配置される。必然的に`const`を併用する。
+`<avr/pgmspace.h:>` で宣言されている同名マクロに同じ。
+読込アクセス方法は`ROMEM`属性に同じ。
+効能も`ROMEM`属性に同じだが、リンクプロセス時に最前方へ配置される。
+
+```c
+const char message[] RODATA = "Hello World!";
+```
+
+### #define ROMEM \_\_attribute\_\_((section (".progmem.nvm")))
 
 この属性を付加した データ領域宣言は、初期値を与えてフラッシュメモリ領域に配置される。必然的に`const`を併用する。
 読込アクセス方法は`PROGMEM`属性に同じ。
@@ -95,6 +123,32 @@ char storage[] NVMEM;
 
 > 自己フラッシュメモリ書換領域を事前予約および型宣言するために使用する。\
 > 当該機能を使用しない場合は単に無意味なスペースを費やすに過ぎない。
+
+### #define CODEMEM \_\_attribute\_\_((section(".text")))
+
+### #define DATAMEM \_\_attribute\_\_((section(".data")))
+
+### #define PRODSIG \_\_attribute\_\_((section(".signature")))
+
+### #define EEPROM  \_\_attribute\_\_((\_\_used\_\_,section(".eeprom")))
+
+### #define USERSIG \_\_attribute\_\_((\_\_used\_\_,section(".user_signatures")))
+
+### #define BOOTSIG \_\_attribute\_\_((\_\_used\_\_,section(".boot_signatures")))
+
+これらの属性は、おもに構造体や `const` データが当該セクションに属することを宣言する。
+
+### _MemoryBarrier()
+
+`<avr/cpufunc.h>` にある同名マクロに同じ。`__asm__ __volatile__("":::"memory")` に等価。
+コンパイラの最適化を一部制約し、命令の実行順序を守らせる働きをする。
+
+```c
+void my_function(void) {
+  // 何らかの処理
+  _MemoryBarrier(); /* この前後のコンパイラの並べ替え移動を阻止（可能なら） */
+  // 以降の処理
+}```
 
 ### #define PGM_ALIGN alignas(PROGMEM_PAGE_SIZE)
 
@@ -266,6 +320,10 @@ _busy_loop_3_8(w);
 
 - `STATE` := `LOW` | `HIGH` | `TOGGLE`
 
+### #define pinInverted(PIN\_NAME, STATE)
+
+- `STATE` := `LOW` | `HIGH` | `TOGGLE`
+
 これらはマクロであって __関数ではない。__
 引数に変数は使えない。
 `PIN_NAME` は `<variant.h>` で宣言された外部端子名のみが指定できる。
@@ -308,17 +366,26 @@ openDrainWriteMacro(PIN_PA2, TOGGLE); /* Sink or Hi-Z toggle */
 pinModeMacro(PIN_PA7, INPUT_PULLUP);    // Allow digital input
 digitalWriteMacro(PIN_PA7, TOGGLE);     // Write GPIO
 nop();                                  // 1 CPU cycle delay
-bool state = digitalRead(PIN_PA7);      // Read back GPIO
+bool state = digitalReadMacro(PIN_PA7); // Read back GPIO
+```
+
+`pinInverted` は当該 GPIO の入出力論理を、正`LOW`、負`HIGH`、現在の逆`TOGGLE` に設定する。__reduceAVR__ では使用不可。
+
+```c
+/* 負論理接続の LED_BUILTIN 初期化 */
+pinModeMacro(LED_BUILTIN, OUT);
+pinInverted(LED_BUILTIN, HIGH);
+/* 以後常に digitalWriteMacro(LED_BUILTIN, HIGH) で点灯 */
 ```
 
 > [!WARNING]
 > スタートアップコードの暗黙の`initVariant`を用いて
-MCU初期化した場合の外部端子既定状態は
+MCU初期化した場合の GPIO 既定状態は
 アナログ入力許可／デジタル入力禁止（`PORT_ISC_INPUT_DISABLE_gc`）である。
-`digitalRead`を使う場合、外部割込入力を使う場合、
+`digitalReadMacro`を使う場合、外部割込入力を使う場合、
 およびデジタル周辺機能入力に使う場合は
-その前に`pinMode`あるいは`pinControlRegister`
-でデジタル入力を許可しなければならない。
+事前に`pinModeMacro`あるいは`pinControlRegister`
+でデジタル入力を許可していなければならない。
 
 ### #define pinControlRegister(PIN\_NAME)
 
@@ -370,8 +437,8 @@ ISR( portIntrruptVector(PIN_SPI0_SS) ) {
 }
 ```
 
-> __reduceAVR__ でこれは機能しない。\
-\
+> __reduceAVR__ でこれは機能しない。
+
 > 外部ポート群割込は最大8端子がひとつのベクタ/ハンドラを共有することに注意。\
 > 旧世代AVRと違って modernAVR 世代では割込完了フラグをクリアする必要があることに注意。\
 > 多重マクロ参照は`__DEPLOY`の展開補助が必要な場合があるので適宜対応のこと。
@@ -382,7 +449,7 @@ PIN_NAME に対応する`PORTx`群レジスタを指す別名。
 レジスタ名を添えることで右辺にも左辺にも書ける。
 
 ```c
-portRegister(PIN_PA4).OUT &= ~_BV( pinPosition(PIN_PA4) );
+portRegister(PIN_PA4).OUT &= ~pinBitmask(PIN_PA4);
 /* digitalWriteMacro(PIN_PA4, LOW) に同等 */
 ```
 
@@ -395,8 +462,8 @@ PIN_NAME に対応する`VPORTx`群レジスタを指す別名。
 機能的には`portRegister`と同一。
 
 ```c
-vportRegister(PIN_PA4).INTFLAGS |= PIN_PA4;
-/* VPORTA.INTFLAGS |= _BV(4) に同等 */
+vportRegister(PIN_PA4).INTFLAGS |= pinBitmask(PIN_PA4);
+/* VPORTA.INTFLAGS |= PIN4_bm に同等 */
 ```
 
-> __reduceAVR__ でこれは機能しない。
+> __reduceAVR__ では`IN`、`OUT`、`DIR`、`PUE`メンバーが使用できる。

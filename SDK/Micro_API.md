@@ -122,10 +122,9 @@ int b_array[] = { 0x1234, 0x5678 };
 _PTR8(b_array)[1]; // 0x12 (little endian high byte)
 ```
 
-### #define constrain(amt,low,high) ((amt)<(low)?(low):((amt)>(high)?(high):(amt)))
+### #define constrain(amt,low,high)
 
 `amt`を `min`〜`max` 範囲内に丸めて返す。
-マクロなので副作用に注意。
 
 ```c
 int X = 256;
@@ -328,8 +327,6 @@ SOH/STX/ETXペイロードの BCC などに使われる。
 
 カプセル共有体宣言。
 主にバイナリペイロード用途。
-
-> `<api/macro_api.h>`ではロードされない。
 
 ### typedef union capsule16\_t
 
