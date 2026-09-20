@@ -152,7 +152,7 @@ float get_temperature (void) {
 
 ### 自己電圧測定 - AVR_LA
 
-- [AVR_DU/SD](自己電圧測定---avr_dusd) に同じ。
+- [AVR_DU/SD](#自己電圧測定---avr_dusd) に同じ。
 
 ## AVR_DA/DB/DD Famiry
 
