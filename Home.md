@@ -116,6 +116,7 @@ __警告: Arduino互換APIは提供されない。__
 - __FAQ and HACK__
   - [AVR-LIBC ヘッダーファイル要約](https://github.com/askn37/askn37.github.io/wiki/AVR_LIBC_Header) :new:
   - [ADC 設定テンプレート](https://github.com/askn37/askn37.github.io/wiki/ADC_Template) :new:
+  - [タイマー設定テンプレート](https://github.com/askn37/askn37.github.io/wiki/Timer_Template) :new:
   - [CCL注文論理回路応用例](https://github.com/askn37/askn37.github.io/wiki/CCL_LUT) :new:
   - [USART 分数ボーレート発生器](https://github.com/askn37/askn37.github.io/wiki/USART_BAUD) :new:
 - __Appendix__
