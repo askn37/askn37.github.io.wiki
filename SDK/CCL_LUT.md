@@ -33,7 +33,7 @@ CCL_CTRLA = CCL_ENABLE_bm;
 - `CLKSRC_IN2` で任意のクロック元を与えることができる。CCL_LUTnCTRLC で外部ピンや 事象入力を指示する。
 - tinyAVR 系の CCL0_OUT は PIN_PA4 になる。
 
-### 2分周／4分周 - 奇数 LUT
+### 4分周／8分周 - 奇数 LUT
 
 奇数 LUT の場合は、直接自身の帰還入力を得ることができないので、EVSYS 経由で受け取る。つまり EVSYS_CHn をひとつ消費する。
 
