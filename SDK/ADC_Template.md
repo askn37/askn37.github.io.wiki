@@ -139,9 +139,6 @@ float get_temperature (void) {
   ADC0_COMMAND = ADC_MODE_SINGLE_10BIT_gc | ADC_START_IMMEDIATE_gc;
   loop_until_bit_is_set(ADC0_INTFLAGS, ADC_RESRDY_bp);
   uint16_t _res = ADC0_RESULT;    /* 10 bit 採取値 */
-  Serial.print((int)SIGROW_TEMPSENSE0).write(',');
-  Serial.print((int)SIGROW_TEMPSENSE1).write(',');
-  Serial.println(_res);
   float _temp = (float)((int)SIGROW_TEMPSENSE1) + (_res << 2);
   _temp *= (int)SIGROW_TEMPSENSE0;
   _temp += 4096 / 2 - (273.15 * 4096);  /* 摂氏に補正 */
@@ -431,7 +428,6 @@ float get_voltage (void) {
   ADC0_COMMAND = ADC_STCONV_bm;
   loop_until_bit_is_set(ADC0_INTFLAGS, ADC_RESRDY_bp);
   uint16_t _res = ADC0_RES;
-  Serial.println(_res);
   return map_double(1023.0 / (double)_res, 1.0, 2.0, 1.1, 2.2);
 }
 ```
@@ -465,7 +461,6 @@ float get_voltage (void) {
   ADC0_COMMAND = ADC_STCONV_bm;
   loop_until_bit_is_set(ADC0_INTFLAGS, ADC_RESRDY_bp);
   uint16_t _res = ADC0_RES;
-  Serial.println(_res);
   return map_double((double)_res, 0.0, 1023.0, 0.0, 5.5);
 }
 ```
