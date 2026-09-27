@@ -47,7 +47,7 @@ $$ Freq = \frac{CLK_{PER} \times 32 }{BAUD} $$
 
 USART を 同期動作（`CMODE_SYNCHRONOUS`）にした場合、`USARTn_XCK` 事象イベントは次のように観測される。
 
-- `USARTn_XCK`ピンに対応する `PORTx.OUT` ビットをセットしなければ、事象イベントは発生しない。
+- `USARTn_XCK`ピンに対応する `PORTx.DIR` ビットをセットしなければ、事象イベントは発生しない。
 - 事象イベントの発生周波数は 非同期モードと同様であるが、`USARTn_BAUD` の少数部 6-bit は無視される。
 
 分周比は以下の `USARTn_BAUD` ビットに対応する累積結果に等しい。

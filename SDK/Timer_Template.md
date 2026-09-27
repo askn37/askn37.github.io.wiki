@@ -8,6 +8,66 @@ EVSYS の 事象イベントのうち 単発ストローブのものは、その
 
 感知精度が 20ns 程度あるリセットICがあると、IC・LED・同電流制限抵抗の 3点セットで要件が済むため簡単だ。部品点数は増えるが 555タイマーIC で回路を組むと可変抵抗でより柔軟な引き伸ばし遅延設定ができる。なので頻繁に出番があるならそういう小回路を工作しておくと便利である。555 に代えて AC（アナログ比較器）入出力のある ATtiny10 や ATtiny13 等の ミニマルMCU を使うのも、プログラマブルなものが作れて有利だろう。
 
+### 超低速スローモーション MPU駆動
+
+MPU主クロック`F_CPU`＝CLK_PERを OSC32K駆動に変更、さらに 64分周を掛ければ、MPU を 512 Hz の超低速スローモーション動作にすることができる。これは応用記述の変更をほとんどすることなしに、タイマーや CCL を組み合わせた複雑な波形生成のデバッグ検証を容易にする。ただし USART 等の外部通信機能の正常動作は期待できないので、条件に見合う場合しか活用できない。
+
+```c
+/* F_CPU = 512 Hz */
+_PROTECTED_WRITE(CLKCTRL_MCLKCTRLA, CLKCTRL_CLKSEL_OSC32K_gc);
+_PROTECTED_WRITE(CLKCTRL_MCLKCTRLB, CLKCTRL_PDIV_64X_gc | CLKCTRL_PEN_bm);
+```
+
+### トグル・ラッチ／分周プリスケーラー
+
+ある程度以上の間隔で繰り返されるパルス信号なら、それをトグル信号として出力を反転させるだけでも十分事足りるだろう。これは分周プリスケーラーと実質同じなので、様々な応用を考えることができる。しかし当然だが、事象イベント発生間隔が短い場合、LED駆動では視覚的には連続点灯と変わりなく見分けがつかない。
+
+```c
+/* 割込トグル */
+ISR(...) {
+  digitalWriteMacro(LED_BUILTIN, TOGGLE);
+  /* 要割込フラグクリア処理 */
+}
+```
+
+```c
+/* 偶数 CCL_LUT での トグル・ラッチ */
+void init_unit (void) {
+  EVSYS_USERCCLLUT0A = EVSYS_USER_CHANNEL0_gc;  /* -> LUT0_EVENTA */
+
+  /* TRUTH  _ 2  1 _ */
+  /* 1:FDB  0 1  0 1 */
+  /* 0:TGL  0 0  1 1 */
+  CCL_TRUTH0 = CCL_TRUTH_1_bm | CCL_TRUTH_2_bm;
+  CCL_LUT0CTRLB = CCL_INSEL1_FEEDBACK_gc
+                | CCL_INSEL0_EVENTA_gc;         /* 任意のトグル入力 */
+  CCL_LUT0CTRLA = CCL_ENABLE_bm | CCL_OUTEN_bm  /* -> PA3 */
+                | CCL_FILTSEL_SYNCH_gc | CCL_EDGEDET_EN_gc;
+  CCL_CTRLA = CCL_ENABLE_bm;
+}
+
+void strobe (void) {
+  EVSYS_SWEVENTA = EVSYS_CH0_bm;
+}
+```
+
+```c
+/* TCA を計数器＋分周器とする */
+void init_unit (void) {
+  EVSYS_USERTCA0CNTA = EVSYS_USER_CHANNEL0_gc;
+
+  TCA0_SINGLE_CMP0 = 0; /* 0=分周比2、1=分周比4... */
+  TCA0_SINGLE_EVCTRL = TCA_SINGLE_CNTAEI_bm | TCA_SINGLE_EVACTA_CNT_POSEDGE_gc;
+  TCA0_SINGLE_CTRLB = TCA_SINGLE_CMP0EN_bm  /* -> PA0 */
+                    | TCA_SINGLE_WGMODE_FRQ_gc;
+  TCA0_SINGLE_CTRLA = TCA_SINGLE_ENABLE_bm | TCA_SINGLE_CLKSEL_DIV1_gc;
+}
+
+void strobe (void) {
+  EVSYS_SWEVENTA = EVSYS_CH0_bm;
+}
+```
+
 ### TCB シングルショット・ディレイ
 
 `TCBn` が余っている場合は、`TCBn_WO` 出力を単発計時で駆動することができる。コードの汎用性・移植性は高く、基本中の基本だろう。しかし用途が広く希少な `TCBn` を占有するのが、最大の弱点。
