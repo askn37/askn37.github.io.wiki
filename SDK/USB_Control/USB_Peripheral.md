@@ -213,6 +213,7 @@ EP2_IN.MCNT     = 0;
 
 /* USB0周辺機能 制御開始 */
 USB0_ADDR = 0;
+USB0_CTRLB = USB_ATTACH_bm; /* D+線プルアップ許可：USBバス接続有効 */
 USB0_CTRLA = /* USB_FIFOEN_bm | USB_STFRNUM_bm | */ USB_ENABLE_bm | (USB_MAXEP - 1);
 ```
 
