@@ -24,24 +24,27 @@ AVR-DU系列の`USB0`周辺機能は、__XMEGA-AU__ 系列のそれとよく似�
 
 関連リンクにも掲示した [Microchip PIC & AVR Examples](https://github.com/microchip-pic-avr-examples) を参照すると、AVR-DU系統用には以下の VID:PID ペアが汎用的に使いまわされていることが見て取れる。AVR DU系統を必ず採用し、商用に使用せず、目的を逸脱しないかぎり、これらを流用するのは比較的安全だと考えられる。
 
-| idVendor | idProduct     | description                           |
-| -------- | ------------- | ------------------------------------- |
-| 0x04D8   |               | MCHP VID                              |
-|          | 0x0010-0x002F | reserved for testing/non-public demos |
-|          | 0x0B0A        | Vendor Class                          |
-|          | 0x0B12        | HID Class - keypad communication etc. |
-|          | 0x0B13        | HID Class - mouse communication etc.  |
-|          | 0x0B14        | reserved?                             |
-|          | 0x0B15        | CDC Class - serial communication etc. |
-|          | 0x0B16        | CDC Class - peripheral bridge etc.    |
-|          | 0x0F30-0x0F33 | Develop Driver Sample                 |
+| idVendor | idProduct     | description                            |
+| -------- | ------------- | -------------------------------------- |
+| 0x04D8   |               | MCHP VID                               |
+|          | 0x0010-0x002F | reserved for testing/non-public demos  |
+|          | 0x0B0A        | Vendor Class                           |
+|          | 0x0B12        | HID Class - keypad communication etc.  |
+|          | 0x0B13        | HID Class - mouse communication etc.   |
+|          | 0x0B14        | (Composite Class reserved?)            |
+|          | 0x0B15        | CDC Class - serial communication etc.  |
+|          | 0x0B16        | CDC Class - peripheral bridge etc.     |
+|          | 0x0F30-0x0F33 | Develop Driver Sample                  |
+| 0x03EB   |               | ATML VID                               |
+|          | 0x2175        | PKOBN JTAGICE3 (Curiosity Nano Series) |
 
 - `0x0010` から `0x002F` の範囲は、非公開社内利用用途の仮符号と思われ、故に非公開のサンプルコードやデモンストレーション用途以外では決して使用してはならない。
 - `0x0F30` から `0x0F33` の範囲は、OS用ドライバー開発用の設定ファイルサンプル中に見られるが、デバイスサンプルコードで使用されている形跡はない。
 
 なお、AVR DU系統 10製品については、2026年現在でも専用の DFU（Device Firmware Update）用 PID の専用割り当てはされていない。他の既知の Atmel USB対応 MPU製品全種には、全てに専用の VID:PID （`0x03EB`+`0x2Fxx`）が割り当てられており、公知である。
 
-- つまり Microchip 買収以後の AVR 製品には、DFU 公式対応製品が存在していない。 
+- つまり Microchip 買収以後の AVR 製品には、DFU 公式対応製品が存在していない。
+- 自ずから、Windows 8 未満用の Microchip/Atmel 公式 USBドライバには AVR DU系統専用項目が存在しないため、既知の VID:PID ペアを流用するか、Windows 8 以降の標準 USBドライバを想定しなければならない。
 - 参考：[dfu-programmer/arguments.c](https://github.com/dfu-programmer/dfu-programmer/blob/master/src/arguments.c)
 
 ## USB-CDC用 エンドポイントの設計
