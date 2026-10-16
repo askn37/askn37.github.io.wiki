@@ -212,8 +212,12 @@ EP2_IN.DATAPTR  = &EP2_IN_BUFF;
 EP2_IN.MCNT     = 0;
 
 /* USB0周辺機能 制御開始 */
-USB0_ADDR = 0;
-USB0_CTRLB = USB_ATTACH_bm; /* D+線プルアップ許可：USBバス接続有効 */
+
+// FUSE.SYSCFG1 = FUSE_USBSINK_bm;    /* ...であると仮定して */
+SYSCFG_VUSBCTRL = SYSCFG_USBVREG_bm;  /* 内蔵LDO による VUSB制御許可 */
+
+USB0_ADDR = 0;                        /* USB Address 未定義状態を確実にする */
+USB0_CTRLB = USB_ATTACH_bm;           /* D+線プルアップ許可：USBバス接続有効 */
 USB0_CTRLA = /* USB_FIFOEN_bm | USB_STFRNUM_bm | */ USB_ENABLE_bm | (USB_MAXEP - 1);
 ```
 
