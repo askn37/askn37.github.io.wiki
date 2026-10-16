@@ -120,6 +120,8 @@ __警告: Arduino互換APIは提供されない。__
   - [DCDCコンバーター](https://github.com/askn37/askn37.github.io/wiki/DCDC_Converter) :new:
   - [タイマー設定テンプレート](https://github.com/askn37/askn37.github.io/wiki/Timer_Template)
   - [USART 分数ボーレート発生器](https://github.com/askn37/askn37.github.io/wiki/USART_BAUD)
+  - **USB Control for AVR-DU**
+    - [AVR DU 系列の USB 周辺機能実装](https://github.com/askn37/askn37.github.io/wiki/USB_Peripheral) :new:
 - __Appendix__
   - [modernAVR 周辺機能比較一覧](https://github.com/askn37/askn37.github.io/wiki/Peripheral)
   - [ICSPコネクタ端子配列](https://github.com/askn37/askn37.github.io/wiki/ICSP_Connector)

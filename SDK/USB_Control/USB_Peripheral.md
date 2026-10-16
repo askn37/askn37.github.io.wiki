@@ -24,7 +24,7 @@ AVR-DU系列の`USB0`周辺機能は、__XMEGA-AU__ 系列のそれとよく似�
 
 関連リンクにも掲示した [Microchip PIC & AVR Examples](https://github.com/microchip-pic-avr-examples) を参照すると、AVR-DU系統用には以下の VID:PID ペアが汎用的に使いまわされていることが見て取れる。AVR DU系統を必ず採用し、商用に使用せず、目的を逸脱しないかぎり、これらを流用するのは比較的安全だと考えられる。
 
-| idVendor | idProduct     | discript                              |
+| idVendor | idProduct     | description                           |
 | -------- | ------------- | ------------------------------------- |
 | 0x04D8   |               | MCHP VID                              |
 |          | 0x0010-0x002F | reserved for testing/non-public demos |
@@ -337,8 +337,8 @@ void EP2_IN_flush (void) {
 ```cpp
 #define SEND_DELAY_MS 10
 volatile uint8_t SOFCNT = 0;
-void enable_interrupt_sof (void) { SOFCNT = SEND_DELAY_MS; USB0_INTCTRLA |= USB_SOF_bm; }
-void disable_interrupt_sof (void) { USB0_INTCTRLA &= ~USB_SOF_bm; }
+void enable_interrupt_sof (void) { SOFCNT = SEND_DELAY_MS; bit_set(USB0_INTCTRLA, USB_SOF_bp); }
+void disable_interrupt_sof (void) { bit_clear(USB0_INTCTRLA, USB_SOF_bp); }
 bool interrupt_sof_pending (void) { loop_until_bit_is_clear(USB0_INTCTRLA, USB_SOF_bp); }
 ```
 
@@ -348,7 +348,7 @@ ISR(USB0_BUSEVENT_vect) {
   if (bit_is_set(USB0_INTFLAGSA, USB_SOF_bp)) {
     if (0 == (--SOFCNT)) {
       if (SENDCNT > 0 && is_EP2_IN_underrun()) EP2_IN_flush();
-      disable_interrupt_sof();
+      disable_interrupt_sof();  /* 主処理の interrupt_sof_pending() を解除 */
     }
     USB0_INTFLAGSA |= USB_SOF_bm;
   }
