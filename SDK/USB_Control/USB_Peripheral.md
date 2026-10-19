@@ -1,10 +1,14 @@
-# AVR DU 系列の USB 周辺機能実装
+# AVR DU 系列の USB 2.0 周辺機能実装
+
+- [AVR DU 系列の USB 周辺機能実装](USB_Peripheral) *本記事*
+- [USB 2.0 制御エニュメレーション](USB_Enumeration)
+- [USB 記述子](USB_Descriptor)
 
 ## USB周辺機能の制御
 
 AVR-DU系列の`USB0`周辺機能は、__XMEGA-AU__ 系列のそれとよく似ている。エンドポイント構成テーブルの構成はほぼ同等だ。ただし随分と機能が整理され、理解しやすくなっている。
 
-- USB2.0 Full-Speed (12Mbps) 対応固定。ハードウェア的な Low-Speed 対応はなく、関連制御ビットもない。
+- USB2.0 Full-Speed (12Mbps) 対応固定。ハードウェア的な Low-Speed 対応はなく、関連制御ビットもない。装置記述子でソフトウェア的に USB 1.x を指定しても、物理層まではダウングレードされない。
 - Pull during Reset 機能はなく、関連制御ビットもない。
 - ATmega32U4 のように、D+/D-ポートを GPIO的に操作できる機能はない。
 - USB_CLK（48MHz）生成は 内蔵された PLL による完全自動制御である。キャリブレーションも自動で行われる。
@@ -167,6 +171,7 @@ union USB_WM_TABLE_t {
   Setup_Packet setup;
   union {
     Descriptor_Header header;
+    uint16_t wValue;
     uint8_t data[USB_DATA_BUFFER_SIZE];
     struct {
       uint8_t intr[USB_BULK_INTR_MAX];
@@ -184,11 +189,11 @@ volatile uint16_t SENDCNT = 0;
 
 /*　便利なショートカット */
 #define EP0_SETUP    (*(Setup_Packet*)&USB_BUFF.setup)
-#define EP0_IN_BUFF  (*(Descriptor_Header*)&USB_BUFF.header)
-#define EP0_OUT_BUFF (USB_BUFF.data)
-#define EP1_IN_BUFF  (USB_BUFF.intr)
-#define EP2_OUT_BUFF (USB_BUFF.recv)
-#define EP2_IN_BUFF  (USB_BUFF.send)
+#define EP0_OUT_BUFF (*(Descriptor_Header*)&USB_BUFF.header)
+#define EP0_IN_BUFF  USB_BUFF.data
+#define EP1_IN_BUFF  USB_BUFF.intr
+#define EP2_OUT_BUFF USB_BUFF.recv
+#define EP2_IN_BUFF  USB_BUFF.send
 
 /* その他の初期値 */
 EP0_OUT.STATUS  = 0;
@@ -404,10 +409,10 @@ ISR(USB0_TRNCOMPL_vect) {
   if (bit_is_set(EP0_OUT.STATUS, USB_EPSETUP_bp)) {
     /* EP0_OUT先頭バイトを読む */
     uint8_t bmRequestType = EP0_SETUP.bmRequestType;
-    /* DIRECTION属性が偽なら制御OUTなので wLength を確認 */
+    /* DIRECTION属性が偽なら制御OUT */
     if (bit_is_clear(bmRequestType, USB_REQTYPE_DIRECTION_bp)) {  /* bp=7 */
       EP0_OUT_flush();  /* EP0_OUTにDATAパケットを読む */
-      /* DATAが格納されるのは EP0_OUT_BUFFの位置：EP0_SETUPの 8byte目から */
+      /* DATAが格納されるのは EP0_OUT_BUFFの位置：EP0_SETUPの 後ろから */
     }
     /* REQTYPE属性をマスク抽出 */
     bmRequestType &= USB_REQTYPE_TYPE_gm;                 /* gm=0x60 */
@@ -420,7 +425,10 @@ ISR(USB0_TRNCOMPL_vect) {
       /* クラスリクエストを処理：例えばUSB-CDCに固有 */
       control_request_class();
     }
-    /* 必要ならここにベンダーリクエスト（gc=0x40）処理 */
+    else if (bmRequestType == USB_REQTYPE_VENDOR_gc) {    /* gc=0x40 */
+      /* 必要ならここにベンダー要求処理 */
+      control_request_vender();
+    }
   }
   /* ここに後述の 割込バルク転送 処理 */
 }
@@ -440,7 +448,7 @@ if (EP0_SETUP.bRequest == USB_REQ_GetDescriptor) { /* 0x06 */
 
 > ホスト側の実装によっては、まず構成ディスクリプタの先頭 2byteを要求し、そこに書かれた`bLength`項で示されるメモリ量を malloc確保してから、本番の構成ディスクリプタを取得する二段階の手順を踏む。
 
-> USB-DMA は（ハーバードアーキテクチャにおける）データバス空間にしかアクセスできないので、プログラムメモリ空間内で定数定義されたディスクリプタ構造体を直接読むことができない。故に通常は SRAMバッファに対して `memcpy` を行う。これは `EEPROM`、`BOOTROW` および `USERROW` 拡張メモリ空間をディスクリプタ定義領域とすれば、単なる参照ポインタ変更に置き換えることができる。
+> USB-DMA は（ハーバードアーキテクチャにおける）データバス空間にしかアクセスできないので、プログラムメモリ空間内で定数定義された構成記述子（ディスクリプタ）を直接読むことができない。故に通常は SRAMバッファに対して `memcpy` を行う。これは `EEPROM`、`BOOTROW` および `USERROW` 拡張メモリ空間をディスクリプタ定義領域とすれば、単なる参照ポインタ変更に置き換えることができる。
 
 標準制御の`SetAddress`指令の場合、デバイスに割り当てられた USBアドレスは`SETUP`パケット中の`wValue`項に届く。EP0_INで`ZLP`を "完全に" 送り終えたら（`BUSNAK`がセットされたら）、デバイスに与えられた 7bit幅の`USB0_ADDR`が変更できる。
 
@@ -470,7 +478,7 @@ if (EP0_SETUP.bRequest == CDC_REQ_SetLineEncoding) {
 
 ここまでの標準制御が実装できると、USB 制御エニュメレーションに進むことができる。このネゴシエートが完了するまでは他の制御通信が始まることはない。
 
-本項については別記事とする。
+本項については別項。*⇨* [*USB 2.0 制御エニュメレーション*](USB_Enumeration)
 
 ## 割込バルク転送 Bulk-IN interrupt transactions
 
