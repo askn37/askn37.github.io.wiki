@@ -198,7 +198,7 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 
 ### iManufacturer / iProduct / iSerialNumber
 
-いずれも特定の 文字列記述子を示す指標番号（Index）で、未使用なら 0x00 とする。採番は 0x00 以外は実装都合で良く、必ずしも連番である必要はない。
+いずれも特定の [文字列記述子](#文字列記述子-string-descriptor) を示す指標番号（Index）で、未使用なら 0x00 とする。採番は 0x00 以外は実装都合で良く、必ずしも連番である必要はない。
 
 ### bNumConfigurations
 
@@ -237,13 +237,13 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 
 ### bConfigurationValue
 
-この構成を特定する指標番号。採番は 0x00 以外は実装都合で良く、必ずしも連番である必要はない。
+この構成を特定する指標番号。採番は 0x00 以外は実装都合で良い。
 
 指標番号は必ずしも連番である必要はない。例えば [bDescriptorType](#bdescriptortype) や [bString](#bstring) で使用されない空番に指標番号を割り当てると、すべての記述子を単一のアドレス参照テーブルで列挙して管理（memcpyで複写等）することが容易になる。
 
 ### iConfiguration
 
-この構成を説明する識別記述を指す指標番号。実体は 文字列記述子 として取得される。
+この構成を説明する識別記述を指す指標番号（Index）で、未使用なら 0x00 とする。実体は [文字列記述子](#文字列記述子-string-descriptor) として取得される。
 
 ### bmAttributes
 
@@ -344,7 +344,7 @@ USB 2.0 までは、装置の バス給電での最大要求電流を 2mA 単位
 
 ### iInterface
 
-このインタフェース記述子を説明する識別記述を指す指標番号。0x00 なら未定義。そうでなければ 文字列記述子 として取得される。
+このインタフェース記述子を説明する識別記述を指す指標番号（Index）で、未使用なら 0x00 とする。実体は [文字列記述子](#文字列記述子-string-descriptor) として取得される。
 
 ## エンドポイント記述子 Endpoint Descriptor
 
@@ -456,7 +456,7 @@ USB 2.0 までは、装置の バス給電での最大要求電流を 2mA 単位
 
 - この構成修飾記述子は、*General Configuration Descriptor* 全体構成要求 に含めることができない。
 - 装置の [bcdUSB](#bcdusb) とホストの既定バージョンと合わないときは、1回は要求されるとみなして良い。
-- 実際の対応速度や実装は、[bNumConfigurations](#bnumconfigurations) で示される [構成記述子](#構成記述子-configuration-escriptor) 麾下の内容で決まる。
+- 実際の対応速度や実装は、[bNumConfigurations](#bnumconfigurations) で示される [構成記述子](#構成記述子-configuration-descriptor) 麾下の内容で決まる。
 
 ## 関連リンク
 
