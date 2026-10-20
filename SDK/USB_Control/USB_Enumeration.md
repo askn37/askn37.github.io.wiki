@@ -434,7 +434,7 @@ if (bRequest == USB_REQ_SynchFrame) {   /* 0x0C */
 
 ## SET_DESCRIPTOR
 
-この 装置指令は、`wIndex` と `wValue` で指定される構成記述（ディスクリプタ）を、`wLength` の長さを持つ Data で上書きすることを求める。しかし一般に構成記述は "読み出し専用" であるので、USB 規約上は存在する機能ではあるものの、使用される場面は稀、あるいは皆無である。仮に使用されても無視して `ZLP`応答で済ませればよい。
+この 装置指令は、`wIndex` と `wValue` で指定される構成記述（ディスクリプタ）を、`wLength` の長さを持つ `Data` で上書きすることを求める。用途としては、マウスの分解能変更や、キーボードの配列変更がありうる。構成記述が読み出し専用の装置では無視するしかないので、`ZLP`で応答する。
 
 ```cpp
 if (bRequest == USB_REQ_SetDescriptor) {  /* 0x07 */
@@ -442,8 +442,6 @@ if (bRequest == USB_REQ_SetDescriptor) {  /* 0x07 */
   EP0_IN_flush();
 }
 ```
-
-- 稀な用途としては、装置の 既定の 言語ID 変更や、シリアル番号文字列の書き換えがありうる。
 
 ## GET_DESCRIPTOR
 
