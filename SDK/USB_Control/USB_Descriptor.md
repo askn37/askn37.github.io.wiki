@@ -40,7 +40,7 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 
 | bDescriptorType | Type                                                            | bLength | Description             |
 | --------------- | --------------------------------------------------------------- | ------- | ----------------------- |
-| 0x01            | [DEVICE](#装置記述子-device-escriptor)                          | 18      | 必須                    |
+| 0x01            | [DEVICE](#装置記述子-device-descriptor)                         | 18      | 必須                    |
 | 0x02            | [CONFIGURATION](#構成記述子-configuration-descriptor)           | 9       | ひとつ以上必須          |
 | 0x03            | [STRING](#文字列記述子-string-descriptor)                       |         | 任意                    |
 | 0x04            | [INTERFACE](#インターフェース記述子-interface-descriptor)       | 9       | ひとつ以上必須          |
