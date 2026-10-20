@@ -502,6 +502,8 @@ if (bit_is_set(USB0_INTFLAGSB, USB_TRNCOMPL_bp)) {
 }
 ```
 
+> "任意の"というが、現実には ホストOSのドライバに依存した制限を受ける。おおむね 2の冪乗[ms] 以外の値は信用できない。詳細は [エンドポイント記述子/bInterval](USB_Peripheral#binterval) を参照。
+
 > USB-CDCの割込送信では`SerialState`を含む 10byteの定型フォーマットされた`CDC_REQ_SerialState`(`bRequest=0x20`)パケットを投げる。これは RS-232C の、TxD、RxD 以外のピン論理が変更されたことを ホストへ通知するために使われる。
 
 ## バルク送信 Bulk-In sending transactions
@@ -817,3 +819,8 @@ $ ls -1 /dev/cu.*
 - [USB CDC to USART Bridge using AVR® DU Microcontroller](https://github.com/microchip-pic-avr-examples/avr64du32-cnano-usb-cdc-to-usart-bridge-mplab-mcc) 2024/6/2
 - [USB CDC Virtual Serial Port using AVR® DU Microcontroller](https://github.com/microchip-pic-avr-examples/avr64du32-cnano-usb-cdc-virtual-serial-port-mplab-mcc) 2024/6/2
 - [USB Human Interface Device (HID) Communication Demo Using On-Board Button](https://github.com/microchip-pic-avr-examples/avr64du32-cnano-usb-hid-keyboard-mplab-mcc) 2024/6/12
+
+[Microchip PIC & AVR Solutions](https://github.com/microchip-pic-avr-solutions) / Github
+
+- [TinyUSB Integration Project With AVR® DU Microcontroller](https://github.com/microchip-pic-avr-solutions/avr_du_cnano_tinyusb)
+- [8-Bit Microchip Device Firmware Update (MDFU) Solution for the AVR64DU32 Curiosity Nano Evaluation Kit](https://github.com/microchip-pic-avr-solutions/avr64du32-cnano-8bit-mdfu-solution-mplab-mcc)

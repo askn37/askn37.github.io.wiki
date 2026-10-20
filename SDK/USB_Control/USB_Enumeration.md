@@ -168,16 +168,16 @@ void control_request_standard (void) {
 
 標準装置要求は、8種類ある。うち 一般的な（HID や CDC といった）装置実装では使用されない [SET_DESCRIPTOR](#set_descriptor) を除く 7種類はすべて実装され、応答できなくてはならない。
 
-| bmRequestType | bRequest                                     | wValue       | wIndex        | wLength | Data       |
-| ------------- | -------------------------------------------- | ------------ | ------------- | ------- | ---------- |
-| 1 00 00000    | 0x00 [GET_STATUS](#get_status)               | 0            | 0             | 2       | 装置状態値 |
-| 0 00 00000    | 0x01 [CLEAR_FEATURE](#clear_feature)         | 機能選択値   | 0             | 0       | -          |
-| 0 00 00000    | 0x03 [SET_FEATURE](#set_feature)             | 機能選択値   | 0             | 0       | -          |
-| 0 00 00000    | 0x05 [SET_ADDRESS](#set_address)             | 装置アドレス | 0             | 0       | -          |
-| 1 00 00000    | 0x06 [GET_DESCRIPTOR](#get_descriptor)       | 指標番号     | 0または言語ID | *       | 記述内容   |
-| 0 00 00000    | 0x07 [SET_DESCRIPTOR](#set_descriptor)       | 指標番号     | 0または言語ID | *       | 記述内容   |
-| 1 00 00000    | 0x08 [GET_CONFIGURATION](#get_configuration) | 0            | 0             | 1       | 構成番号   |
-| 0 00 00000    | 0x09 [SET_CONFIGURATION](#set_configuration) | 構成番号     | 0             | 0       | -          |
+| bmRequestType | bRequest                                     | wValue            | wIndex        | wLength | Data       |
+| ------------- | -------------------------------------------- | ----------------- | ------------- | ------- | ---------- |
+| 1 00 00000    | 0x00 [GET_STATUS](#get_status)               | 0                 | 0             | 2       | 装置状態値 |
+| 0 00 00000    | 0x01 [CLEAR_FEATURE](#clear_feature)         | 機能選択値        | 0             | 0       | -          |
+| 0 00 00000    | 0x03 [SET_FEATURE](#set_feature)             | 機能選択値        | 0             | 0       | -          |
+| 0 00 00000    | 0x05 [SET_ADDRESS](#set_address)             | 装置アドレス      | 0             | 0       | -          |
+| 1 00 00000    | 0x06 [GET_DESCRIPTOR](#get_descriptor)       | 記述子種別/指標番号 | 0または言語ID | *       | 記述内容   |
+| 0 00 00000    | 0x07 [SET_DESCRIPTOR](#set_descriptor)       | 記述子種別/指標番号 | 0または言語ID | *       | 記述内容   |
+| 1 00 00000    | 0x08 [GET_CONFIGURATION](#get_configuration) | 0                 | 0             | 1       | 構成番号   |
+| 0 00 00000    | 0x09 [SET_CONFIGURATION](#set_configuration) | 構成番号          | 0             | 0       | -          |
 
 ### 標準インターフェース要求 Standard Interface Request
 
@@ -193,10 +193,10 @@ void control_request_standard (void) {
 
 このときの `wIndex` は、上位バイトは予約値で、下位バイト（Bit[7-0]）だけが有効。番号`0`はホスト状態が未設定であることを表す。
 
-| Bit  | Selector             | Value | Description |
-| ---- | -------------------- | ----- | ----------- |
-| 15-8 | 予約                 | 0     |             |
-| 7-0  | インターフェース番号 | 0-15  |             |
+| Bit  | Selector             | Value     |
+| ---- | -------------------- | --------- |
+| 15-8 | 予約                 | 0         |
+| 7-0  | インターフェース番号 | 0x00-0xFF |
 
 ### 標準エンドポイント要求 Standard Endpoint Request
 
@@ -211,13 +211,13 @@ void control_request_standard (void) {
 
 このときの `wIndex` 指標値 は、エンドポイント番号と方向を指示する。
 
-| Bit  | Selector | Value | Description |
-| ---- | -------- | ----- | ----------- |
-| 15-8 | 予約     | 0     |             |
-| 7    | 転送方向 | 0     | ホスト⇨装置 |
-|      |          | 1     | 装置⇨ホスト |
-| 6-4  | 予約     | 0     |             |
-| 3-0  | EP番号   | 0-15  |             |
+| Bit  | Selector | Value | Description        |
+| ---- | -------- | ----- | ------------------ |
+| 15-8 | 予約     | 0     |                    |
+| 7    | 転送方向 | 0     | ホスト⇨装置（OUT） |
+|      |          | 1     | 装置⇨ホスト（IN）  |
+| 6-4  | 予約     | 0     |                    |
+| 3-0  | EP番号   | 0-15  |                    |
 
 ## GET_STATUS
 
@@ -251,9 +251,9 @@ if (bRequest == USB_REQ_GetStatus) {  /* 0x00 */
 
 この要求は将来用に予約されている。要求された場合は（要求インタフェース番号に関わらず）常に 2バイトの `0`を返せば良い。
 
-| Bit  | Selector | Value | Description |
-| ---- | -------- | ----- | ---- |
-| 15-0 | 予約     | 0     |      |
+| Bit  | Selector | Value |
+| ---- | -------- | ----- |
+| 15-0 | 予約     | 0     |
 
 ### エンドポイント要求での返値
 
@@ -281,7 +281,7 @@ if (bRequest == USB_REQ_SetAddress) {   /* 0x05 */
 
 ## CLEAR_FEATURE
 
-この指令の `wIndex` 指標値 は、以下のように解釈する。そして指定された機能区分を既定状態にリセットする。例えば ENDPOINT_HALT 指令ならば、当該エンドポイントの `STALED` や `NAK`応答状態を解除して再度正常応答可能にするということである。
+この指令の `wIndex` 指標値 は、以下のように解釈する。そして指定された機能区分を既定状態にリセットする。例えば `ENDPOINT_HALT` 指令ならば、当該エンドポイントの `STALED` や `NAK`応答状態を解除して再度正常応答可能にするということである。
 
 - 装置要求：常にゼロ - `wValue` のみを使用
 - インターフェース要求：インターフェース番号
@@ -316,7 +316,7 @@ if (bRequest == USB_REQ_ClearFeature) {   /* 0x01 */
 | 0x04        | Test_Packet       | 特定のテスト信号パターンを送信し続ける  |
 | 0x05        | Test_Force_Enable | 受信信号をそのまま送り返す（loopback）  |
 | 0x06-0x3F   | Reserved          | （標準テストセレクタ）                  |
-| 0x3F-0xBF   | Reserved          |                                         |
+| 0x3F-0xBF   | Reserved          | （未定義）                              |
 | 0xC0-0xFF   | Reserved          | （ベンダー定義テストセレクタ）          |
 
 - Low/Full-Speed USBデバイスに対してはこの規約はなく、コンプライアンス認証試験だけが要求されるので TEST_MODE の実装は必要ない。
@@ -357,13 +357,13 @@ if (bRequest == USB_REQ_GetConfiguration) {  /* 0x08 */
 }
 ```
 
-| Bit | Selector | Value     | Description |
-| --- | -------- | --------- | ----------- |
-| 7-0 | 構成番号 | 0x01-0xFF |             |
+| Bit | Selector | Result     |
+| --- | -------- | --------- |
+| 7-0 | 構成番号 | 0x01-0xFF |
 
 ## SET_CONFIGURATION
 
-この 装置指令 は、`0x00` 以外の 構成番号 が wValue の下位バイトに指定される。
+この 装置指令 は、`0x00` 以外の 構成番号 が `wValue` の下位バイトに指定される。`wIndex` には 常に `0` が指定される。
 
 ホストに対しては `ZLP` で応答する。
 
@@ -375,9 +375,9 @@ if (bRequest == USB_REQ_SetConfiguration) {  /* 0x09 */
 }
 ```
 
-| Bit | Selector | Value     | Description |
-| --- | -------- | --------- | ----------- |
-| 7-0 | 構成番号 | 0x01-0xFF |             |
+| Bit | Selector | wValue    |
+| --- | -------- | --------- |
+| 7-0 | 構成番号 | 0x01-0xFF |
 
 ## GET_INTERFACE
 
@@ -391,13 +391,13 @@ if (bRequest == USB_REQ_GetInterface) {   /* 0x0A */
 }
 ```
 
-| Bit | Selector             | Value     | Description |
-| --- | -------------------- | --------- | ----------- |
-| 7-0 | インターフェース番号 | 0x01-0xFF |             |
+| Bit | Selector             | wIndex    |
+| --- | -------------------- | --------- |
+| 7-0 | インターフェース番号 | 0x01-0xFF |
 
 ## SET_INTERFACE
 
-この インターフェース指令 は、インターフェース番号 が `wIndex` の下位バイトに、代替インタフェース番号が `wValue` の下位バイトに指定される。つまり現在ホスト側が選択している `wIndex`（これは `0` でありうる）で示すインタフェースを無効にし、代わりに `wValue` で指示する代替インタフェース を有効にせよ、という指令になる。 
+この インターフェース指令 は、`wIndex` の下位バイトに インターフェース番号 が、下位バイトに 代替インタフェース番号 が指定される。これらは インターフェース記述子の [bInterfaceNumber](#binterfacenumber) と [bAlternateSetting](#balternatesetting) を反映している。
 
 ホストに対しては `ZLP` で応答する。
 
@@ -409,9 +409,10 @@ if (bRequest == USB_REQ_SetInterface) {   /* 0x0B */
 }
 ```
 
-| Bit | Selector             | Value     | Description |
-| --- | -------------------- | --------- | ----------- |
-| 7-0 | インターフェース番号 | 0x01-0xFF |             |
+| Bit  | Selector                 | wIndex    |
+| ---- | ------------------------ | --------- |
+| 15-8 | 代替インターフェース番号 | 0x01-0xFF |
+| 7-0  | インターフェース番号     | 0x01-0xFF |
 
 ## SYNCH_FRAME
 
@@ -425,15 +426,15 @@ if (bRequest == USB_REQ_SynchFrame) {   /* 0x0C */
 }
 ```
 
-| Bit  | Selector     | Value         | Description |
-| ---- | ------------ | ------------- | ----------- |
-| 11-0 | フレーム番号 | 0x0000-0x07FF |             |
+| Bit  | Selector     | Result       |
+| ---- | ------------ | ----------- |
+| 11-0 | フレーム番号 | 0x000-0x7FF |
 
 実際には、エンドポイント毎に個別のフレーム番号があるわけではなく 装置全体で共通の通番であるから、`FRAMENUM` 仮想レジスタの値を返すだけで良い。ホスト側はこれを見て Isochronous 転送パケットの途中欠損（ホストが送ったのに装置が受け取れなかった）を知ることができる。
 
 ## SET_DESCRIPTOR
 
-この 装置指令は、`wIndex` と `wValue` で指定される構成記述（ディスクリプタ）を、wLength の長さを持つ Data で上書きすることを求める。しかし一般に構成記述は "読み出し専用" であるので、USB 規約上は存在する機能ではあるものの、使用される場面は稀、あるいは皆無である。仮に使用されても無視して `ZLP`応答で済ませればよい。
+この 装置指令は、`wIndex` と `wValue` で指定される構成記述（ディスクリプタ）を、`wLength` の長さを持つ Data で上書きすることを求める。しかし一般に構成記述は "読み出し専用" であるので、USB 規約上は存在する機能ではあるものの、使用される場面は稀、あるいは皆無である。仮に使用されても無視して `ZLP`応答で済ませればよい。
 
 ```cpp
 if (bRequest == USB_REQ_SetDescriptor) {  /* 0x07 */
@@ -446,25 +447,6 @@ if (bRequest == USB_REQ_SetDescriptor) {  /* 0x07 */
 
 ## GET_DESCRIPTOR
 
-この 装置要求は、さまざまな構成記述子（ディスクリプタ）の返答を要求する。USB エニュメレーションの根幹。`wValue` に指示指標番号、`wIndex` に 0または言語ID、`wLength` に返却すべき `DATA`長が格納されている。
+この 装置要求は、さまざまな構成記述子（ディスクリプタ）の返答を要求する。USB エニュメレーションの根幹。
 
-`wLength` は、実際の 装置構成記述子 の大きさも少ないことがありうる。その際は 装置構成記述子 の先頭から、指定された長さだけを返答しなければならない。
-
-```cpp
-if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
-  size_t _length = (size_t)memcpy_descriptor(&EP0_IN_BUFF, EP0_SETUP.wValue);
-  EP0_IN.CNT = EP0_SETUP.wLength < _length ? EP0_SETUP.wLength : _length;
-  EP0_IN_flush();
-}
-```
-
-記述子の先頭 2バイトは、常に以下の情報を持つ。故に wLength の最小値は 2である。ホストはこの bLength を読み取って、2回目の [GET_DESCRIPTOR](#get_descriptor) 要求で 記述子全体を求める。
-
-| Offset | Size | Field           | Type | Description  |
-| ------ | ---- | --------------- | ---- | ------------ |
-| 0      | 1    | bLength         | 数値 | 記述子全体長 |
-| 1      | 1    | bDescriptorType | 定数 | 記述子種別値 |
-
-- 装置記述子（Device Descriptor）については `bLength == 18` の固定長なので、[GET_DESCRIPTOR](#get_descriptor) 要求は 1回で求まる。それ以外は長さ不定なので、2回の [GET_DESCRIPTOR](#get_descriptor) 要求で求められる。
-
-USB記述子の詳細は別項。*⇨* [*USB 記述子*](USB_Descriptor)
+詳細は別項。*⇨* [*USB 記述子*](USB_Descriptor)
