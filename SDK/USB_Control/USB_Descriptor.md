@@ -813,6 +813,6 @@ C0        M End Collection
 ## 関連リンク
 
 - [USB-IF Defined Class Codes](https://www.usb.org/defined-class-codes)
-- [AVR329:USBファームウェア基本設計](https://avr.jp/user/AN/PDF/AVR329.pdf)
+- [AVR329:USBファームウェア基本設計](https://avr.jp/user/AN/PDF/AVR329.pdf) / PDF
 - [Microchip PIC & AVR Solutions](https://github.com/microchip-pic-avr-solutions) / Github
 - [HID 仕様書 (Device Class Definition for HID)](https://www.usb.org/sites/default/files/documents/hid1_11.pdf) / PDF
