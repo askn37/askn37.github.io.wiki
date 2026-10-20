@@ -40,12 +40,12 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 
 | bDescriptorType | Type                                                            | bLength | Description             |
 | --------------- | --------------------------------------------------------------- | ------- | ----------------------- |
-| 0x01            | [DEVICE](#装置記述子_device_escriptor)                          | 18      | 必須                    |
-| 0x02            | [CONFIGURATION](#構成記述子_configuration_descriptor)           | 9       | ひとつ以上必須          |
-| 0x03            | [STRING](#文字列記述子_string_descriptor)                       |         | 任意                    |
-| 0x04            | [INTERFACE](#インターフェース記述子_interface_descriptor)       | 9       | ひとつ以上必須          |
-| 0x05            | [ENDPOINT](#エンドポイント記述子_endpoint_descriptor)           | 7       | エンドポイント0以外必須 |
-| 0x06            | [DEVICE_QUALIFIER](#構成修飾記述子_device_qualifier_descriptor) |         | Hi-Speed (USB 2.0 のみ) |
+| 0x01            | [DEVICE](#装置記述子-device-escriptor)                          | 18      | 必須                    |
+| 0x02            | [CONFIGURATION](#構成記述子-configuration-descriptor)           | 9       | ひとつ以上必須          |
+| 0x03            | [STRING](#文字列記述子-string-descriptor)                       |         | 任意                    |
+| 0x04            | [INTERFACE](#インターフェース記述子-interface-descriptor)       | 9       | ひとつ以上必須          |
+| 0x05            | [ENDPOINT](#エンドポイント記述子-endpoint-descriptor)           | 7       | エンドポイント0以外必須 |
+| 0x06            | [DEVICE_QUALIFIER](#構成修飾記述子-device-qualifier-descriptor) |         | Hi-Speed (USB 2.0 のみ) |
 | 0x07            | OTHER_SPEED_CONFIGURATION                                       |         | Hi-Speed (USB 2.0 のみ) |
 | 0x08            | INTERFACE_POWER                                                 |         | (Deprecated)            |
 | 0x09            | OTG                                                             |         | OTG サポート            |
@@ -440,7 +440,7 @@ USB 2.0 までは、装置の バス給電での最大要求電流を 2mA 単位
 
 構成修飾記述子は、装置の通信速度を変更できるときに要求される。`bDescriptorType` は 0x06。全長`bLength`は 10バイト（0x0A）固定。
 
-現在選択されている速度そのままで通信を継続する（あるいは速度変更に対応しない）装置ではこれを無視して `ZLP`を返せば良い。記述子の内容は [装置記述子](#装置記述子_device_descriptor)に似ており、オフセット 8から 16の 9バイトが抜かれ、最後に予約バイトを付加している。
+現在選択されている速度そのままで通信を継続する（あるいは速度変更に対応しない）装置ではこれを無視して `ZLP`を返せば良い。記述子の内容は [装置記述子](#装置記述子-device-descriptor)に似ており、オフセット 8から 16の 9バイトが抜かれ、最後に予約バイトを付加している。
 
 | Ofs | Size | Field                                     | Type           | Description                          |
 | --- | ---- | ----------------------------------------- | -------------- | ------------------------------------ |
@@ -456,7 +456,7 @@ USB 2.0 までは、装置の バス給電での最大要求電流を 2mA 単位
 
 - この構成修飾記述子は、*General Configuration Descriptor* 全体構成要求 に含めることができない。
 - 装置の [bcdUSB](#bcdusb) とホストの既定バージョンと合わないときは、1回は要求されるとみなして良い。
-- 実際の対応速度や実装は、[bNumConfigurations](#bnumconfigurations) で示される [構成記述子](#構成記述子_configuration_escriptor) 麾下の内容で決まる。
+- 実際の対応速度や実装は、[bNumConfigurations](#bnumconfigurations) で示される [構成記述子](#構成記述子-configuration-escriptor) 麾下の内容で決まる。
 
 ## 関連リンク
 
