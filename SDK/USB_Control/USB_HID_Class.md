@@ -9,8 +9,9 @@
 標準要求で装置を初期化・認識し、HIDクラス要求 で入出力情報交換を行う。
 
 - 標準要求 Standard Request
-  - HID記述子 Human Interface Device Descriptor
-  - HID報告記述子 HID Report Descriptor
+  - [HID記述子 Human Interface Device Descriptor](#hid記述子-human-interface-device-descriptor)
+  - [HID報告記述子 HID Report Descriptor](#hid報告記述子-hid-report-descriptor)
+  - HID物性記述子 HID Physical Descriptor *滅多に使われない*
 - HIDクラス要求 HID Class Request
   - GET_REPORT
   - GET_IDLE
@@ -18,10 +19,13 @@
   - SET_REPORT
   - SET_IDLE
   - SET_PROTOCOL
+- [付録 HID報告記述子サンプル](#付録-HID報告記述子サンプル)
 
 ## HID記述子 Human Interface Device Descriptor
 
 この記述子は、HID 装置で必要な 複数の従属クラス記述子 をグループ化するために定義される。`bDescriptorType` は 0x21。`bLength`は 少なくとも 9バイト。
+
+<detailes>
 
 | Ofs | Size | Field                                             | Type           | Description                           |
 | --- | ---- | ------------------------------------------------- | -------------- | ------------------------------------- |
@@ -37,7 +41,7 @@
 
 ### bcdHID
 
-この項は BCD表現の HID版番号 を表す。規約では 1.11 しか知られていないので、慣習的に `0x0110` と書く。
+この項は BCD表現の HID版番号 を表す。規約では 1.11 しか知られていないので、慣習的に `0x0111` と書く。
 
 ### bCountryCode
 
@@ -69,9 +73,13 @@
 
 この項は従属クラス記述子の長さをバイト数で表す。`bDescriptorType` とペアで `bNumDescriptors` 回数ぶん繰り返すことができる。
 
+</detailes>
+
 ## HID報告記述子 HID Report Descriptor
 
 この記述子（HID_REPORT）は、[HID記述子](#HID記述子-human-interface-device-descriptor) の従属クラス記述子で、通常の記述子（Descriptor）とは全く様式が異なる。
+
+<detailes>
 
 - ヘッダが存在しない。全長と従属クラス符号（`0x22`）は [HID記述子](#HID記述子-human-interface-device-descriptor) で指定される。
 - この記述子内容は、まるごと HIDドライバで実装している "HIDレポートパーサー"に渡される。つまりスクリプト言語の一種。
@@ -267,57 +275,7 @@ Report Count : 8
 
 - `bLongitemTag`は定義されていないが、`0xF0-0xFF` はベンダーが定義できる。
 
-### HID_REPORT Sample - 3-button Mouse
-
-```
-05 01  G Usage Page (Generic Desktop), ;Use the Generic Desktop Usage Page
-09 02  L Usage (Mouse),  
-A1 01  M Collection (Application), ;Start Mouse collection
-09 01  L  Usage (Pointer),  
-A1 00  M  Collection (Physical), ;Start Pointer collection
-05 09  G   Usage Page (Buttons), 
-19 01  L   Usage Minimum (01), 
-29 03  L   Usage Maximum (03), ;3 Button
-15 00  G   Logical Minimum (0),  
-25 01  G   Logical Maximum (1), ;Fields return values from 0 to 1
-95 03  G   Report Count (3),  ;Create three 1 bit fields (button 1, 2, & 3)
-75 01  G   Report Size (1), 
-81 02  M   Input (Data, Variable, Absolute), ;3 button bits 
-95 01  G   Report Count (1), 
-75 05  G   Report Size (5), ;Create 5 bit constant field
-81 01  M   Input (Constant),   ;5 bit padding 
-05 01  G   Usage Page (Generic Desktop), 
-09 30  L   Usage (X),  
-09 31  L   Usage (Y), 
-15 81  G   Logical Minimum (-127),  
-25 7F  G   Logical Maximum (127),  ;Fields return values from -127 to 127
-75 08  G   Report Size (8),  
-95 02  G   Report Count (2),   ;Create two 8 bit fields (X & Y position)
-81 06  M   Input (Data, Variable, Relative), ;2 position bytes (X & Y) 
-C0     M  End Collection,  ;Close Pointer collection
-C0     M End Collection ;Close Mouse collection
-```
-
-### HID_REPORT Sample - EDBG (Full-Speed)
-
-```
-06 00 FF  G Usage Page (Generic Vendor-Specific),
-09 01     L Usage (1),
-A1 01     M Collection (Application), ;Start VS collection
-15 00     G  Logical Minimum (0),
-26 FF 00  G  Logical Maximum (255), ;Fields return values from 0 to 255
-75 08     G  Report Size (8), ;Create three 8 bit fields
-96 40 00  G  Report Count (64),
-09 01     L  Usage (1),
-81 02     M  Input (Variable), ;64 variables input report
-96 40 00  G  Report Count (64),
-09 01     L  Usage (1),
-91 02     M  Output (Variable), ;64 variables output report
-95 04     G  Report Count (4),
-09 01     L  Usage (1),
-B1 02     M  Feature (Variable), ;4 variables feature report
-C0        M End Collection
-```
+</detailes>
 
 ## HIDクラス記述子 HID Class Descriptor
 
@@ -331,6 +289,101 @@ C0        M End Collection
 | 0x09     | SET_REPORT   |
 | 0x0A     | SET_IDLE     |
 | 0x0B     | SET_PROTOCOL |
+
+## 付録 HID報告記述子サンプル
+
+<detailes>
+
+### 3-button Mouse
+
+```
+05 01  G Usage Page (Generic Desktop),        ;Use the Generic Desktop Usage Page
+09 02  L Usage (Mouse),  
+A1 01  M Collection (Application),            ;Start Mouse collection
+09 01  L  Usage (Pointer),  
+A1 00  M  Collection (Physical),              ;Start Pointer collection
+05 09  G   Usage Page (Buttons), 
+19 01  L   Usage Minimum (01), 
+29 03  L   Usage Maximum (03),                ;3 Button
+15 00  G   Logical Minimum (0),  
+25 01  G   Logical Maximum (1),               ;Fields return values from 0 to 1
+95 03  G   Report Count (3),                  ;Create three 1 bit fields (button 1, 2, & 3)
+75 01  G   Report Size (1), 
+81 02  M   Input (Data, Variable, Absolute),  ;3 button bits 
+95 01  G   Report Count (1), 
+75 05  G   Report Size (5),                   ;Create 5 bit constant field
+81 01  M   Input (Constant),                  ;5 bit padding 
+05 01  G   Usage Page (Generic Desktop), 
+09 30  L   Usage (X),  
+09 31  L   Usage (Y), 
+15 81  G   Logical Minimum (-127),  
+25 7F  G   Logical Maximum (127),             ;Fields return values from -127 to 127
+75 08  G   Report Size (8),  
+95 02  G   Report Count (2),                  ;Create two 8 bit fields (X & Y position)
+81 06  M   Input (Data, Variable, Relative),  ;2 position bytes (X & Y) 
+C0     M  End Collection,                     ;Close Pointer collection
+C0     M End Collection                       ;Close Mouse collection
+```
+
+### Keyboard
+
+```
+05 01  G Usage Page (Generic Desktop),
+09 06  L Usage (Keyboard),
+A1 01  M Collection (Application),            ;Start Keyboard collection
+05 07  G  Usage Page (Key Codes),
+19 E0  L  Usage Minimum (224),
+29 E7  L  Usage Maximum (231),                ;Fields return values from 224 to 231
+15 00  G  Logical Minimum (0),
+25 01  G  Logical Maximum (1),
+75 01  G  Report Size (1),                    ;Create three 1 bit fields
+95 08  G  Report Count (8),
+81 02  M  Input (Data, Variable, Absolute),   ;Modifier byte (8 bits)
+95 01  G  Report Count (1),
+75 08  G  Report Size (8),
+81 01  M  Input (Constant),                   ;Reserved byte (8 bits)
+95 05  G  Report Count (5),
+75 01  G  Report Size (1),
+05 08  G  Usage Page (Page# for LEDs),
+19 01  G  Usage Minimum (1),
+29 05  G  Usage Maximum (5),                  ;Fields return values from 1 to 5
+91 02  M  Output (Data, Variable, Absolute),  ;LED report (5 bits)
+95 01  G  Report Count (1),
+75 03  G  Report Size (3),
+91 01  M  Output (Constant),                  ;LED report padding (3 bits)
+95 06  G  Report Count (6),
+75 08  G  Report Size (8),
+15 00  G  Logical Minimum (0),
+25 65  G  Logical Maximum(101),               ;Fields return values from 0 to 101
+05 07  G  Usage Page (Key Codes),
+19 00  G  Usage Minimum (0),
+29 65  G  Usage Maximum (101),                ;Fields return values from 0 to 101
+81 00  M  Input (Data, Array),                ;Key arrays (6 bytes)
+C0     M End Collection                       ;Close Keyboard collection
+```
+
+### EDBG (Full-Speed)
+
+```
+06 00 FF  G Usage Page (Page# for Vendor-Specific),
+09 01     L Usage (1),
+A1 01     M Collection (Application),             ;Start collection
+15 00     G  Logical Minimum (0),
+26 FF 00  G  Logical Maximum (255),               ;Fields return values from 0 to 255
+75 08     G  Report Size (8),                     ;Create three 8 bit fields
+96 40 00  G  Report Count (64),
+09 01     L  Usage (1),
+81 02     M  Input (Data, Variable, Absolute),    ;64 bytes input report
+96 40 00  G  Report Count (64),
+09 01     L  Usage (1),
+91 02     M  Output (Data, Variable, Absolute),   ;64 bytes output report
+95 04     G  Report Count (4),
+09 01     L  Usage (1),
+B1 02     M  Feature (Data, Variable, Absolute),  ;4 bytes feature report
+C0        M End Collection                        ;Close collection
+```
+
+</detailes>
 
 ## 関連リンク
 
