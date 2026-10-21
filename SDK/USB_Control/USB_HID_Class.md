@@ -11,8 +11,8 @@
 - 標準要求 Standard Request
   - [HID記述子 Human Interface Device Descriptor](#hid記述子-human-interface-device-descriptor)
   - [HID報告記述子 HID Report Descriptor](#hid報告記述子-hid-report-descriptor)
-  - HID物性記述子 HID Physical Descriptor *滅多に使われない*
-- HIDクラス要求 HID Class Request
+  - HID物性記述子 HID Physical Descriptor *一般的ではない*
+- [HIDクラス要求記述子 HID Class Request Descriptor](#hidクラス要求記述子-hid-class-request-descriptor)
   - GET_REPORT
   - GET_IDLE
   - GET_PROTOCOL
@@ -48,7 +48,7 @@
 この項は 地域固有デバイスのための国識別番号 を表す。[wLANGID](USB_Descriptor#wlangid) とは別物。国際電話局番号でもない。通常は `0x00`（Not Supported）を書けば良い。
 
 - [HID 仕様書 (Device Class Definition for HID)](https://www.usb.org/sites/default/files/documents/hid1_11.pdf) / PDF
-- この項は現在では一般には使われておらず、OS側のキーマッピングが自動的に同調したりすることもない。せいぜい装置外装に何語が印字されているかをデバイスプロパティに示す程度である。
+- この項は現在では一般的ではなく、OS側のキーマッピングが自動的に同調したりすることもない。せいぜい装置外装に何語が印字されているかをデバイスプロパティに示す程度である。
 
 | bCountryCode | Description                         |
 | ------------ | ----------------------------------- |
@@ -82,7 +82,7 @@
 <details>
 
 - ヘッダが存在しない。全長と従属クラス符号（`0x22`）は [HID記述子](#HID記述子-human-interface-device-descriptor) で指定される。
-- この記述子内容は、まるごと HIDドライバで実装している "HIDレポートパーサー"に渡される。つまりスクリプト言語の一種。
+- この記述子内容は、HIDドライバで実装している "HIDレポートパーサー"に丸ごと渡される。つまりスクリプト言語の一種。
 - 複数の "アイテム" を列挙しただけの平坦な構造。最初はかならず "Usage Page" アイテムから始める。
 - "アイテム" は 1,2,3,5バイト長で、1バイト目（Prefix Byte）には `bTag`、`bType`、`bSize`（後続バイト数）を含んでいる。これを "Short Item" と言う。後続バイト数は char、int、long 型変数に対応する。リトルエンディアン。符号の有無はアイテムに依存する。
 - "Short Item" の `bType` は、0=Main、1=Global、2=Local 3=Reserved の区別。"Global Item" の効果は、それが打ち消されるまで有効。
@@ -90,7 +90,7 @@
 
 ### Prefix Byte
 
-"アイテム"の先頭バイトは、以下の みっつのビットフィールドを持つ。
+"アイテム"の先頭バイトは、以下の 4+2+2 ビットフィールドを持つ。
 
 | Bit[7-4] | [3,2] | [1,0] |
 | -------- | ----- | ----- |
@@ -132,16 +132,18 @@
 | 0    | 0     | Data             | 1     | Constant       | データ／定数値                      |
 | 1    | 0     | Array            | 1     | Variable       | 配列／変数                          |
 | 2    | 0     | Absolute         | 1     | Relative       | 絶対値／相対値                      |
+|      |       |                  |       |                |                                     |
 | 3    | 0     | No Wrap          | 1     | Wrap           | ラップアラウンドしない／する        |
 | 4    | 0     | Linear           | 1     | No Linear      | 線形性／非線形性                    |
 | 5    | 0     | Preferred State  | 1     | No Preferred   | 非操作時に規定値へ戻る／戻らない    |
 | 6    | 0     | No Null position | 1     | Null state     | 無意味な値を返さない／返す          |
 | 7    | 0     | Non Volatile     | 1     | Volatile       | 不揮発性／揮発性（Inputでは未定義） |
+|      |       |                  |       |                |                                     |
 | 8    | 0     | Bit Field        | 1     | Buffered Bytes | データはビット列／バイト列          |
 | 31-9 |       | Reserved         |       | Reserved       |                                     |
 
 - "Input"アイテムは後続データなしもありえる。
-- 省略されたデータの既定値は `0` と見做される。従って `80` と `83 00 00 00 00` はいずれも "Input : 0" であると解釈される。
+- 省略されたデータの既定値は `0` と見做される。従って `80` と `83 00 00 00 00` はいずれも "Input (0)" であると解釈される。
 
 #### Usage Collection Type
 
@@ -159,7 +161,7 @@
 | 0x07-0x7F | Reserved                      |                        |
 | 0x80-0xFF | Vendor-defined                |                        |
 
-- "Collection"アイテムは "End Collection"アイテムが出現するまでのアイテムを グループ化する。これは入れ子にすることができる。これは記述子内に少なくとも ひとつ以上定義される。
+- "Collection"アイテムは "End Collection"アイテムが出現するまでのアイテムを グループ化する。これは記述子内に少なくとも ひとつ以上定義される。入れ子で階層構造を作ることができる。
 - "End Collection" は後続バイトを持たない。
 
 ### Global Items
@@ -189,7 +191,7 @@
 
 "Logical / Physical"アイテムは、分解能を定義する。例えば温度装置から 0〜999 が送られ、これを応用記述が 32〜212華氏度として受け取るなら "Logical Min,Max = 0,999"、"Physical Min,Max = 32,212" と表現する。
 
-別の例：400dpi のマウスは、このように設定する。
+別の例：400dpi マウス
 
 | Item             | Value  |
 | ---------------- | ------ |
@@ -232,16 +234,16 @@ Resolution = (127-(-127)) / ((3175-(-3175)) * 10e-4) = 400 counts per inch
 
 ```c
 /* 例えば「同時に 3つのキーが押せる」「各フィールドが 1バイト」の場合 */
-Report Size  : 8
-Report Count : 3
+Report Size  (8),
+Report Count (3),
 ```
 
 可変ビットマップの場合、"Report Count" はレポートに含まれるコントロールの絶対数を決定する。
 
 ```c
 /* 例えば「8つのボタン」「各フィールドが 1ビット」の場合 */
-Report Size  : 1
-Report Count : 8
+Report Size  (1),
+Report Count (8),
 ```
 
 ### Local Items
@@ -259,6 +261,8 @@ Report Count : 8
 | 1001 | 10    | String Maximum     | 文字列記述終了指標番号                           |
 | 1010 | 10    | Delimiter          | ローカル項目の開始(0)または終了(1) |
 
+"Designator / String" はサブルーチンのように、複数箇所での記述流用を可能にする。
+
 ### Long Item
 
 "Prefix Byte" は必ず `0xFE`。
@@ -267,7 +271,7 @@ Report Count : 8
 | ---- | ----- | ----- | ---------------- |
 | 1111 | 11    | 10    | Long Item        |   
 
-そのあとに `bDataSize`、`bLongitemTag`、任意長（`bDataSize`）のデータバイトが続く。
+そのあとに `bDataSize`、`bLongitemTag`、任意長のデータバイトが続く。
 
 | 0           | 1         | 2            | 3-258           |
 | ----------- | --------- | ------------ | --------------- |
@@ -277,9 +281,9 @@ Report Count : 8
 
 </details>
 
-## HIDクラス記述子 HID Class Descriptor
+## HIDクラス要求記述子 HID Class Request Descriptor
 
-`bmRequestType == USB_REQTYPE_CLASS_gc` で使われる。
+`bmRequestType == USB_REQTYPE_CLASS_gc` 階層の下で、以下の記述子（Descriptor）が使われる。
 
 | bRequest | Descriptor   |
 | -------- | ------------ |
