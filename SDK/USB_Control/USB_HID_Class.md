@@ -25,7 +25,7 @@
 
 この記述子は、HID 装置で必要な 複数の従属クラス記述子 をグループ化するために定義される。`bDescriptorType` は 0x21。`bLength`は 少なくとも 9バイト。
 
-<detailes>
+<details>
 
 | Ofs | Size | Field                                             | Type           | Description                           |
 | --- | ---- | ------------------------------------------------- | -------------- | ------------------------------------- |
@@ -73,13 +73,13 @@
 
 この項は従属クラス記述子の長さをバイト数で表す。`bDescriptorType` とペアで `bNumDescriptors` 回数ぶん繰り返すことができる。
 
-</detailes>
+</details>
 
 ## HID報告記述子 HID Report Descriptor
 
 この記述子（HID_REPORT）は、[HID記述子](#HID記述子-human-interface-device-descriptor) の従属クラス記述子で、通常の記述子（Descriptor）とは全く様式が異なる。
 
-<detailes>
+<details>
 
 - ヘッダが存在しない。全長と従属クラス符号（`0x22`）は [HID記述子](#HID記述子-human-interface-device-descriptor) で指定される。
 - この記述子内容は、まるごと HIDドライバで実装している "HIDレポートパーサー"に渡される。つまりスクリプト言語の一種。
@@ -275,7 +275,7 @@ Report Count : 8
 
 - `bLongitemTag`は定義されていないが、`0xF0-0xFF` はベンダーが定義できる。
 
-</detailes>
+</details>
 
 ## HIDクラス記述子 HID Class Descriptor
 
@@ -292,7 +292,7 @@ Report Count : 8
 
 ## 付録 HID報告記述子サンプル
 
-<detailes>
+<details>
 
 ### 3-button Mouse
 
@@ -383,7 +383,7 @@ B1 02     M  Feature (Data, Variable, Absolute),  ;4 bytes feature report
 C0        M End Collection                        ;Close collection
 ```
 
-</detailes>
+</details>
 
 ## 関連リンク
 
