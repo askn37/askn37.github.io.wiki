@@ -4,7 +4,7 @@
 - [USB 2.0 制御エニュメレーション](USB_Enumeration)
 - [USB 記述子](USB_Descriptor) *本記事*
 - クラス別詳細
-  - [USB HIDクラス](USB_HID_Class)
+  - [USB HIDクラス記述子](USB_HID_Class)
 
 ## GET_DESCRIPTOR
 
@@ -137,9 +137,9 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 | 0x02         | Both       | Communication Device Class (CDC)                                  |
 | 0x03         | Interface  | Human Interface Device Class (HID)                                |
 | 0x05         | Interface  | Physical                                                          |
-| 0x06         | Interface  | Still Imaging                                                     |
+| 0x06         | Interface  | Still Imaging (camera, scanner)                                   |
 | 0x07         | Interface  | Printer                                                           |
-| 0x08         | Interface  | Mass Storage/SCSI Class (MDC)                                     |
+| 0x08         | Interface  | Mass Storage/SCSI Class (MSC)                                     |
 | 0x09         | Device     | HUB Class (HUB)                                                   |
 | 0x0A         | Interface  | Communications-Data (CDC)                                         |
 | 0x0B         | Interface  | Smart Card                                                        |

@@ -1,24 +1,18 @@
-# USB HIDクラス
+# USB HIDクラス記述子
 
 - [AVR DU 系列の USB 周辺機能実装](USB_Peripheral)
 - [USB 2.0 制御エニュメレーション](USB_Enumeration)
 - [USB 記述子](USB_Descriptor)
 - クラス別詳細
-  - [USB HIDクラス](USB_HID_Class) *本記事*
+  - [USB HIDクラス記述子](USB_HID_Class) *本記事*
 
 標準要求で装置を初期化・認識し、HIDクラス要求 で入出力情報交換を行う。
 
 - 標準要求 Standard Request
   - [HID記述子 Human Interface Device Descriptor](#hid記述子-human-interface-device-descriptor)
   - [HID報告記述子 HID Report Descriptor](#hid報告記述子-hid-report-descriptor)
-  - HID物性記述子 HID Physical Descriptor *一般的ではない*
+  - [HID物性記述子 HID Physical Descriptor](#hid物性記述子-hid-physical-descriptor)
 - [HIDクラス要求記述子 HID Class Request Descriptor](#hidクラス要求記述子-hid-class-request-descriptor)
-  - GET_REPORT
-  - GET_IDLE
-  - GET_PROTOCOL
-  - SET_REPORT
-  - SET_IDLE
-  - SET_PROTOCOL
 - [付録 HID報告記述子サンプル](#付録-HID報告記述子サンプル)
 
 ```
@@ -127,9 +121,11 @@ Configuration descriptor
 | 1011 | 00    | Feature        | Data     | 機能            |
 | 1100 | 00    | End Collection | Non-Data | グループ化終了  |
 
+- "Collection" と "End Collection" アイテムの組は、必ず（必然的に）記述されなければならない。
+- かつその中に "Input" または "Output" アイテムのいずれかひとつ以上は、必ず（必然的に）記述されなければならない。
 - "Input"アイテムは、キー入力や タッチパネル座標等を ホストに通知するデータ形式を定義する。
 - "Output"アイテムは、キーボードLED の点灯状態などを 装置に通知するデータ形式を定義する。
-- "Feature"アイテムは、装置に送信可能な装置設定に関するデータ形式を定義する。
+- "Feature"アイテムは、装置に送信可能な装置設定に関するデータ形式を定義する。使用は任意。
 
 #### Data Type Bit Fields
 
@@ -189,10 +185,11 @@ Configuration descriptor
 | 1010 | 01    | Push             | グローバルアイテム状態テーブルのコピーをスタックに積む       |
 | 1011 | 01    | Pop              | アイテム状態テーブルをスタックの最上位にある構造で置き換える |
 
-- "Usage Page"アイテム は、"Usage"アイテム で指定する "Usage ID"の、省略時の上位 16ビットを補完（連結）する。つまり `00 FF == 0xFF00:nnnn` はベンダー定義の "Usage ID" となる。ただし "Usage"アイテムで 32ビットの完全な "Usage ID"を指定した場合はそちらを優先。
+- "Usage Page" アイテムは、冒頭で必ず 1回記述しなければならない。
+- "Usage Page" アイテム は、"Usage" アイテム で指定する "Usage ID"の、省略時の上位 16ビットを補完（連結）する。つまり `00 FF == 0xFF00:nnnn` はベンダー定義の "Usage ID" となる。ただし "Usage"アイテムで 32ビットの完全な "Usage ID"を指定した場合はそちらを優先。
 - "Minimum / Maximum"アイテムの指定値は（以下の例外を除き）符号付き整数と見做される。なので `FF` は符号拡張されて -1、`FF 00` は符号拡張されずに +255 と解釈される。
 - "Minimum / Maximum"アイテムがいずれも 0以上の正数であるなら、符号なし整数と見做される。この場合 `FF` は符号拡張されずに +255 と解釈される。
-- "Report ID"アイテムは、レポートデータのその位置に 指定した値をプレフィクスとして挿入する。ビットフィールド途中であればバイト境界へ ゼロパディングされる。
+- "Report ID"アイテムは、レポートデータのその位置に 指定した値を前置子として挿入する。ビットフィールド途中であれば次のバイト境界へ ゼロパディングされる。
 - "Report ID"は ゼロであってはならない。
 
 #### 分解能換算
@@ -269,7 +266,8 @@ Report Count (8),
 | 1001 | 10    | String Maximum     | 文字列記述終了指標番号                           |
 | 1010 | 10    | Delimiter          | ローカル項目の開始(0)または終了(1) |
 
-"Designator / String" はサブルーチンのように、複数箇所での記述流用を可能にする。
+- "Usage"アイテムは、その項目の機能を説明する。指定する "Usage ID" は、補助クラス毎に決められている。単なる説明なので、使用は任意。
+- "Designator / String" はサブルーチンのように、複数箇所での記述流用を可能にする。
 
 ### Long Item
 
@@ -289,14 +287,25 @@ Report Count (8),
 
 </details>
 
+## HID物性記述子 HID Physical Descriptor
+
+この記述子（HID_PHYSICAL）は、[HID記述子](#HID記述子-human-interface-device-descriptor) の従属クラス記述子で、通常の記述子（Descriptor）とは全く様式が異なる。
+
+- ヘッダが存在しない。全長と従属クラス符号（`0x23`）は [HID記述子](#HID記述子-human-interface-device-descriptor) で指定される。
+- この記述子内容は、HIDドライバで実装している "HIDレポートパーサー"に丸ごと渡される。つまりスクリプト言語の一種。
+- 装置のどのセンサーが、人体のどの部位に関連付くかという情報を定義できる。正しく "人体入出力機器" らしい性質を与える。
+- この実装は完全に任意のため、滅多にお目にかかることがない。
+
 ## HIDクラス要求記述子 HID Class Request Descriptor
 
 HIDクラスは、以下の [標準インターフェース要求](USB_Enumeration#標準インターフェース要求-standard-interface-request) を拡張する。
 
-| bmRequestType | bRequest            | wValue              | wIndex                    | wLength | Data     |
-| ------------- | ------------------- | ------------------- | ------------------------- | ------- | -------- |
-| 1 00 00001    | 0x06 GET_DESCRIPTOR | 記述子種別/指標番号 | 0または言語IDまたはIF番号 | *       | 記述内容 |
-| 0 00 00001    | 0x07 SET_DESCRIPTOR | 記述子種別/指標番号 | 0または言語IDまたはIF番号 | *       | 記述内容 |
+<details>
+
+| bmRequestType | bRequest            | wValue              | wIndex             | wLength | Data     |
+| ------------- | ------------------- | ------------------- | ------------------ | ------- | -------- |
+| 1 00 00001    | 0x06 GET_DESCRIPTOR | 記述子種別/指標番号 | 言語IDまたはIF番号 | *       | 記述内容 |
+| 0 00 00001    | 0x07 SET_DESCRIPTOR | 記述子種別/指標番号 | 言語IDまたはIF番号 | *       | 記述内容 |
 
 - `bmRequestType`の受取先が インターフェース である以外は、基本的に [標準装置要求](USB_Enumeration#標準装置要求-standard-device-request) と同じ。
 - SET_DESCRIPTOR の実装は任意。
@@ -437,6 +446,8 @@ if (bRequest == USB_REQ_HID_GetReport) {  /* 0x01 */
 }
 ```
 
+</details>
+
 ## 付録 HID報告記述子サンプル
 
 <details>
@@ -474,13 +485,13 @@ C0     M End Collection                       ;Close Mouse collection
 
 *Input Report (3 byte)*
 
-| Byte | Bits | Description                |
-| ---- | ---- | -------------------------- |
-| 0    | 0    | Button 1                   |
-|      | 1    | Button 2                   |
-|      | 2    | Button 3                   |
-| 1    |      | X displacement             |
-| 2    |      | Y displacement             |
+| Byte | Bits | Description    |
+| ---- | ---- | -------------- |
+| 0    | 0    | Button 1       |
+|      | 1    | Button 2       |
+|      | 2    | Button 3       |
+| 1    |      | X displacement |
+| 2    |      | Y displacement |
 
 ### 101-Keyboard
 
@@ -567,5 +578,5 @@ C0        M End Collection                        ;Close collection
 
 ## 関連リンク
 
-- [USB-IF Defined Class Codes](https://www.usb.org/defined-class-codes)
-- [HID 仕様書 (Device Class Definition for HID)](https://www.usb.org/sites/default/files/documents/hid1_11.pdf) / PDF
+- [USB協会 Defined Class Codes](https://www.usb.org/defined-class-codes)
+- [USB協会 HID 仕様書 (Device Class Definition for HID)](https://www.usb.org/sites/default/files/documents/hid1_11.pdf) / PDF

@@ -4,7 +4,7 @@
 - [USB 2.0 制御エニュメレーション](USB_Enumeration) *本記事*
 - [USB 記述子](USB_Descriptor)
 - クラス別詳細
-  - [USB HIDクラス](USB_HID_Class)
+  - [USB HIDクラス記述子](USB_HID_Class)
 
 USB エニュメレーション（列挙）の流れ。USBホストから見て；
 
