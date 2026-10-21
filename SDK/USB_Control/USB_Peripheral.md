@@ -3,6 +3,8 @@
 - [AVR DU 系列の USB 周辺機能実装](USB_Peripheral) *本記事*
 - [USB 2.0 制御エニュメレーション](USB_Enumeration)
 - [USB 記述子](USB_Descriptor)
+- クラス別詳細
+  - [USB HIDクラス](USB_HID_Class)
 
 ## USB周辺機能の制御
 

@@ -10,36 +10,36 @@ avrdude を用いて対象MCUにアップロードするまでの作業フロー
 
 __警告: Arduino互換APIは提供されない。__
 
-- [__SDK紹介__](https://github.com/askn37/askn37.github.io/wiki/InformationSDK) -- 概要
+- [__SDK紹介__](InformationSDK) -- 概要
   - [__MultiX Zinnia Product SDK [megaAVR]__](https://github.com/askn37/multix-zinnia-sdk-megaAVR)
     - megaAVR-0 と tinyAVR-0/1/2 系統。（Atmelブランド世代）
   - [__MultiX Zinnia Product SDK [modernAVR]__](https://github.com/askn37/multix-zinnia-sdk-modernAVR)
     - AVR DA/DB/DD/EA 系統。（Microchipブランド世代）
   - [__MultiX Zinnia Product SDK [reduceAVR]__](https://github.com/askn37/multix-zinnia-sdk-reduceAVR)
     - 旧世代AVRのうち TPI方式に対応した系統。（Atmelブランド世代）
-- [__BuildOptions__](https://github.com/askn37/askn37.github.io/wiki/SDK_BuildOptions) -- IDEサブメニューで変更できるビルド設定 :up:
+- [__BuildOptions__](SDK_BuildOptions) -- IDEサブメニューで変更できるビルド設定 :up:
 - __[Core Modules](https://github.com/askn37/MacroMicroAPI_core) リファレンス__
-  - [Macro_API](https://github.com/askn37/askn37.github.io/wiki/Macro_API)
-  - [Micro_API](https://github.com/askn37/askn37.github.io/wiki/Micro_API)
-    - [糖衣構文](https://github.com/askn37/askn37.github.io/wiki/SyntaxSugar)
-    - [[reduceAVR] 補足](https://github.com/askn37/askn37.github.io/wiki/reduceAVR)
-  - [HarfUART](https://github.com/askn37/askn37.github.io/wiki/HarfUART) -- 割込を使わない半二重非同期UARTクラス
-  - [TWIM](https://github.com/askn37/askn37.github.io/wiki/TWIM) -- 割込を使わない二線式I2C主装置クラス
-  - [FreeStanding/CVT作成支援](https://github.com/askn37/askn37.github.io/wiki/CVT)
+  - [Macro_API](Macro_API)
+  - [Micro_API](Micro_API)
+    - [糖衣構文](SyntaxSugar)
+    - [[reduceAVR] 補足](reduceAVR)
+  - [HarfUART](HarfUART) -- 割込を使わない半二重非同期UARTクラス
+  - [TWIM](TWIM) -- 割込を使わない二線式I2C主装置クラス
+  - [FreeStanding/CVT作成支援](CVT)
 - __[Core Libraries](https://github.com/askn37/MacroMicroAPI_lib) リファレンス__ -- マイクロコントローラーデバイス応用開発支援
-  - [FlashNVM](https://github.com/askn37/askn37.github.io/wiki/FlashNVM) -- フラッシュメモリ自己書換および BOOTROW領域読み書き支援ツール
-  - [FontSets](https://github.com/askn37/askn37.github.io/wiki/FontSets) -- OLED/LCD用英数フォント
-  - [GPS_RMC](https://github.com/askn37/askn37.github.io/wiki/GPS_RMC) -- 簡易的GPS位置/時刻情報取得支援クラス
-  - [OLED_SSD1306](https://github.com/askn37/askn37.github.io/wiki/OLED_SSD1306) -- OLEDパネル(I2C)制御用疑似コンソールクラス
-  - [ReadUART](https://github.com/askn37/askn37.github.io/wiki/ReadUART) -- 受信割込を使う準全二重非同期UARTクラス
-  - [SoftwareUART](https://github.com/askn37/askn37.github.io/wiki/SoftwareUART) -- 割込を使わない半二重非同期UARTクラス（ソフトウェア動作）
-  - [TaskChanger](https://github.com/askn37/askn37.github.io/wiki/TaskChanger) -- 協調的マルチタスク支援ツール
-  - [TimeoutTimer](https://github.com/askn37/askn37.github.io/wiki/TimeoutTimer) -- タイムアウトタイマー支援ツール
-  - [UrowNVM](https://github.com/askn37/askn37.github.io/wiki/UrowNVM) -- USERROW領域書き換え支援ツール
-  - [XRTC_PCF85063A](https://github.com/askn37/askn37.github.io/wiki/XRTC_PCF85063A) -- I2CカレンダーICクラス
-  - [bcddatetime](https://github.com/askn37/askn37.github.io/wiki/bcddatetime) -- BCD時間表現とMJD通日可換支援
-  - [SerialUSB](https://github.com/askn37/askn37.github.io/wiki/SerialUSB) -- 基本的なUSBシリアル通信クラス（AVR-DU系列専用）
-  - [USB/CDC](https://github.com/askn37/askn37.github.io/wiki/USB_CDC) -- USB-CDC基本実装（AVR-DU系列専用）
+  - [FlashNVM](FlashNVM) -- フラッシュメモリ自己書換および BOOTROW領域読み書き支援ツール
+  - [FontSets](FontSets) -- OLED/LCD用英数フォント
+  - [GPS_RMC](GPS_RMC) -- 簡易的GPS位置/時刻情報取得支援クラス
+  - [OLED_SSD1306](OLED_SSD1306) -- OLEDパネル(I2C)制御用疑似コンソールクラス
+  - [ReadUART](ReadUART) -- 受信割込を使う準全二重非同期UARTクラス
+  - [SoftwareUART](SoftwareUART) -- 割込を使わない半二重非同期UARTクラス（ソフトウェア動作）
+  - [TaskChanger](TaskChanger) -- 協調的マルチタスク支援ツール
+  - [TimeoutTimer](TimeoutTimer) -- タイムアウトタイマー支援ツール
+  - [UrowNVM](UrowNVM) -- USERROW領域書き換え支援ツール
+  - [XRTC_PCF85063A](XRTC_PCF85063A) -- I2CカレンダーICクラス
+  - [bcddatetime](bcddatetime) -- BCD時間表現とMJD通日可換支援
+  - [SerialUSB](SerialUSB) -- 基本的なUSBシリアル通信クラス（AVR-DU系列専用）
+  - [USB/CDC](USB_CDC) -- USB-CDC基本実装（AVR-DU系列専用）
 - __[Core Libraries](https://github.com/askn37/MacroMicroAPI_lib) サンプルスケッチ__
   - 多彩な方法で「Lチカ」応用記述
     - [基本的な遅延ループで"Blink"実演](https://github.com/askn37/MacroMicroAPI_lib/tree/main/examples/Blink%20variations/Blink_01_Basic)
@@ -114,17 +114,21 @@ __警告: Arduino互換APIは提供されない。__
   - その他の応用記述
     - [[reduceAVR] “UPDI Reset Plus” Firmware](https://github.com/askn37/multix-zinnia-sdk-reduceAVR/tree/main/libraries/reduceAVR/examples/Miscellaneous/UPDI_Reset_Plus)
 - __FAQ and HACK__
-  - [AVR-LIBC ヘッダーファイル要約](https://github.com/askn37/askn37.github.io/wiki/AVR_LIBC_Header)
-  - [ADC 設定テンプレート](https://github.com/askn37/askn37.github.io/wiki/ADC_Template)
-  - [CCL注文論理回路応用例](https://github.com/askn37/askn37.github.io/wiki/CCL_LUT)
-  - [DCDCコンバーター](https://github.com/askn37/askn37.github.io/wiki/DCDC_Converter) :new:
-  - [タイマー設定テンプレート](https://github.com/askn37/askn37.github.io/wiki/Timer_Template)
-  - [USART 分数ボーレート発生器](https://github.com/askn37/askn37.github.io/wiki/USART_BAUD)
+  - [AVR-LIBC ヘッダーファイル要約](AVR_LIBC_Header)
+  - [ADC 設定テンプレート](ADC_Template)
+  - [CCL注文論理回路応用例](CCL_LUT)
+  - [DCDCコンバーター](DCDC_Converter) :new:
+  - [タイマー設定テンプレート](Timer_Template)
+  - [USART 分数ボーレート発生器](USART_BAUD)
   - **USB Control for AVR-DU**
-    - [AVR DU 系列の USB 周辺機能実装](https://github.com/askn37/askn37.github.io/wiki/USB_Peripheral) :new:
+    - [AVR DU 系列の USB 周辺機能実装](USB_Peripheral)
+    - [USB 2.0 制御エニュメレーション](USB_Enumeration)
+    - [USB 記述子](USB_Descriptor)
+    - クラス別詳細
+      - [USB HIDクラス](USB_HID_Class)
 - __Appendix__
-  - [modernAVR 周辺機能比較一覧](https://github.com/askn37/askn37.github.io/wiki/Peripheral)
-  - [ICSPコネクタ端子配列](https://github.com/askn37/askn37.github.io/wiki/ICSP_Connector)
+  - [modernAVR 周辺機能比較一覧](Peripheral)
+  - [ICSPコネクタ端子配列](ICSP_Connector)
   - [Bootloaders for modernAVR](https://github.com/askn37/multix-zinnia-sdk-modernAVR/tree/main/bootloaders) - AVR-Dx/Ex/Lx/Sx 系統用 Arduino 互換ブートローダー
   - [Bootloaders for megaAVR / tinyAVR](https://github.com/askn37/multix-zinnia-sdk-megaAVR/tree/main/bootloaders) - tinyAVR-0/1/2、megaAVR-0 系統用 Arduino 互換ブートローダー
   - [UPDI4AVR-USB](https://github.com/askn37/UPDI4AVR-USB/) - UPDI/PDI/TPI/ISP プログラムライター
