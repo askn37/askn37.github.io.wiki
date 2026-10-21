@@ -21,6 +21,14 @@
   - SET_PROTOCOL
 - [付録 HID報告記述子サンプル](#付録-HID報告記述子サンプル)
 
+```
+Configuration descriptor
+  Interface descriptor (specifying HID Class)
+    HID descriptor (associated with above Interface)
+      Endpoint descriptor (for HID Interrupt In Endpoint)
+      Optional Endpoint descriptor (for HID Interrupt Out Endpoint)
+```
+
 ## HID記述子 Human Interface Device Descriptor
 
 この記述子は、HID 装置で必要な 複数の従属クラス記述子 をグループ化するために定義される。`bDescriptorType` は 0x21。`bLength`は 少なくとも 9バイト。
@@ -82,7 +90,7 @@
 <details>
 
 - ヘッダが存在しない。全長と従属クラス符号（`0x22`）は [HID記述子](#HID記述子-human-interface-device-descriptor) で指定される。
-- この記述子内容は、HIDドライバで実装している "HIDレポートパーサー"に丸ごと渡される。つまりスクリプト言語の一種。
+- この記述子内容は、HIDドライバで実装している "HIDレポートパーサー"に丸ごと渡される。つまりスクリプト言語の一種。"Report Protocol"入出力（バイナリ）フォーマットを決定する。
 - 複数の "アイテム" を列挙しただけの平坦な構造。最初はかならず "Usage Page" アイテムから始める。
 - "アイテム" は 1,2,3,5バイト長で、1バイト目（Prefix Byte）には `bTag`、`bType`、`bSize`（後続バイト数）を含んでいる。これを "Short Item" と言う。後続バイト数は char、int、long 型変数に対応する。リトルエンディアン。符号の有無はアイテムに依存する。
 - "Short Item" の `bType` は、0=Main、1=Global、2=Local 3=Reserved の区別。"Global Item" の効果は、それが打ち消されるまで有効。
@@ -283,16 +291,151 @@ Report Count (8),
 
 ## HIDクラス要求記述子 HID Class Request Descriptor
 
-`bmRequestType == USB_REQTYPE_CLASS_gc` 階層の下で、以下の記述子（Descriptor）が使われる。
+HIDクラスは、以下の [標準インターフェース要求](USB_Enumeration#標準インターフェース要求-standard-interface-request) を拡張する。
 
-| bRequest | Descriptor   |
-| -------- | ------------ |
-| 0x01     | GET_REPORT   |
-| 0x02     | GET_IDLE     |
-| 0x03     | GET_PROTOCOL |
-| 0x09     | SET_REPORT   |
-| 0x0A     | SET_IDLE     |
-| 0x0B     | SET_PROTOCOL |
+| bmRequestType | bRequest            | wValue              | wIndex                    | wLength | Data     |
+| ------------- | ------------------- | ------------------- | ------------------------- | ------- | -------- |
+| 1 00 00001    | 0x06 GET_DESCRIPTOR | 記述子種別/指標番号 | 0または言語IDまたはIF番号 | *       | 記述内容 |
+| 0 00 00001    | 0x07 SET_DESCRIPTOR | 記述子種別/指標番号 | 0または言語IDまたはIF番号 | *       | 記述内容 |
+
+- `bmRequestType`の受取先が インターフェース である以外は、基本的に [標準装置要求](USB_Enumeration#標準装置要求-standard-device-request) と同じ。
+- SET_DESCRIPTOR の実装は任意。
+- `wValue` は上位バイトで 記述子種別 を、下位バイトで 指標番号 を指定する。
+- 記述子種別が HIDクラス要求符号の場合は インタフェース番号が指定される。それ以外の 標準要求符号 である場合は、`wIndex` には 言語ID が指定される。
+
+HIDクラスは、以下の HIDクラス固有要求（Class-Specific Requests）を拡張する。すべて インターフェース要求に属する。
+
+| bmRequestType | bRequest                            | wValue             | wIndex | wLength | Data        |
+| ------------- | ----------------------------------- | ------------------ | ------ | ------- | ----------- |
+| 1 01 00001    | 0x01 [GET_REPORT](#get_report)      | Report Type/ID     | IF番号 | *       | Report Data |
+| 1 01 00001    | 0x02 [GET_IDLE](#get_idle)          | 0/Report ID        | IF番号 | 1       | Idle Rate   |
+| 1 01 00001    | 0x03 [GET_PROTOCOL](#get_protocol)  | 0                  | IF番号 | 1       | Protocol    |
+| 0 01 00001    | 0x09 [SET_REPORT](#set_report)      | Report Type/ID     | IF番号 | *       | Report Data |
+| 0 01 00001    | 0x0A [SET_IDLE](#set_idle)          | Duration/Report ID | IF番号 | 0       | -           |
+| 0 01 00001    | 0x0B [SET_PROTOCOL](#set_prorotocl) | Protocol           | IF番号 | 0       | -           |
+
+基本的に `wValue`は上位バイトで "Report Type" を、下位バイトで "Report ID" を指定する。0 ならば指定なし。
+
+| wValue.high | Report Type |
+| ----------- | ----------- |
+| 0x01        | Input       |
+| 0x02        | Output      |
+| 0x03        | Future      |
+
+"Protocol" には "Boot Protocol" と "Report Protocol" の種別がある。
+
+| Value | Protocol |
+| ----- | -------- |
+| 0x00  | Boot     |
+| 0x01  | Report   |
+
+### SET_IDLE
+
+この指令は、新たなイベントが発生するか、あるいは指定された時間が経過するまで、割込入力パイプ上の特定のレポートを抑制（無効化）する。
+
+```cpp
+uint8_t bRequest = EP0_SETUP.bRequest;
+if (bRequest == USB_REQ_HID_SetIdle) {  /* 0x09 */
+  uint8_t bDuration = (uint8_t)(EP0_SETUP.wValue >> 8); /* LSB is 4ms */
+  uint8_t bReportID = (uint8_t) EP0_SETUP.wValue;
+  uint8_t bInterfaceNumber = (uint8_t) EP0_SETUP.wIndex;
+  hid_set_idle_duration(bInterfaceNumber, bReportID, bDuration);
+  EP0_IN.CNT = 0;
+  EP0_IN_flush();
+}
+```
+
+`wIndex` の下位バイトは、特定の "Report ID" を指定する。ゼロであれば インターフェース全体と解釈する。
+
+`wIndex` の上位バイト（Duration）は、0 の場合は無制限を表し、指定された "Report" は新たな変化が現れた場合のみ、その送信が許可される。"Duration" が 0 でなければ、LSB を 4ms の分解能と解釈した時間間隔で、"Report" を（情報が変化していなくても）送信する。
+
+"Report" を割込エンドポイントで実装している場合は、"Duration=0" かつ返すべき "Report" に変化がなければ、`NAK`で応答を拒否する。"Duration" が非ゼロなら、指定時間が経過していない間は、`NAK`で応答を拒否する。
+
+- 割込エンドポイントの既定の割込間隔は、装置要求段階でホストに通知する。それは SET_DESCRIPTOR や SET_INTERFACE でないと更新できないので、それらを実装しない場合は 既定の割り込み間隔を 4ms としおき、実装で割込発生回数をカウントして `ACK`／`NAK`応答を使い分けると良い。
+
+### GET_IDLE
+
+この要求には、特定の入力レポートの現在の "Duration" アイドル値を返却する。
+
+```cpp
+uint8_t bRequest = EP0_SETUP.bRequest;
+if (bRequest == USB_REQ_HID_GetIdle) {  /* 0x02 */
+  uint8_t bInterfaceNumber = (uint8_t) EP0_SETUP.wIndex;
+  uint8_t bReportID = (uint8_t) EP0_SETUP.wValue;
+  EP0_IN_BUFF[0] = (uint8_t) hid_get_idle_rate(bInterfaceNumber, bReportID);
+  EP0_IN.CNT = 1;
+  EP0_IN_flush();
+}
+```
+
+### SET_PROTOCOL
+
+この指令は、HID装置が "Report Protocol" と "Boot Protocol" どちらの補助クラス動作で動作すべきかを通知する。
+
+```cpp
+uint8_t bRequest = EP0_SETUP.bRequest;
+if (bRequest == USB_REQ_HID_SetProtocol) {  /* 0x0B */
+  uint8_t bInterfaceNumber = (uint8_t) EP0_SETUP.wIndex;
+  uint8_t bProtocol = (uint8_t) EP0_SETUP.wValue;
+  hid_change_protocol(bInterfaceNumber, bProtocol);
+  EP0_IN.CNT = 0;
+  EP0_IN_flush();
+}
+```
+
+- "Report Protocol" は 一般的な意味での 標準動作。
+- "Boot Protocol" は ホストPC 起動時の BIOS／UEFI 操作に対応した、いわゆるレガシーで制限のある挙動。DFU のような "Bootstrap Loader" 動作と混同しないこと。
+- "Boot Protocol" は エンドポイントペイロード長が 8バイト固定に制限される。このためキーボードの同時押しは 6個までしか対応できない。いわゆる "無制限Nキーロールオーバー" は "Report Protocol" が使用できなければならない。
+
+### GET_PROTOCOL
+
+この要求には、HID装置の現在の "Protocol" 動作モードを返却する。
+
+```cpp
+uint8_t bRequest = EP0_SETUP.bRequest;
+if (bRequest == USB_REQ_HID_GetProtocol) {  /* 0x03 */
+  uint8_t bInterfaceNumber = (uint8_t) EP0_SETUP.wIndex;
+  EP0_IN_BUFF[0] = (uint8_t) hid_current_protpcol(bInterfaceNumber);
+  EP0_IN.CNT = 1;
+  EP0_IN_flush();
+}
+```
+
+### SET_REPORT
+
+この指令は、ホストから HID装置へ *制御エンドポイント経由で* "Report" を送る。
+
+- HID装置用に 出力エンドポイント を指定していれば、そちらに直接 "Report Protocol" 形式でデータが送られる。
+- "Future Report" のような送受信頻度の少ないデータは、専用のエンドポイントを用意せずに、SET_REPORT を使うことができる。
+
+```cpp
+uint8_t bRequest = EP0_SETUP.bRequest;
+if (bRequest == USB_REQ_HID_SetReport) {  /* 0x09 */
+  uint8_t bReportType = (uint8_t)(EP0_SETUP.wValue >> 8);
+  uint8_t bReportID = (uint8_t) EP0_SETUP.wValue;
+  uint8_t bInterfaceNumber = (uint8_t) EP0_SETUP.wIndex;
+  EP0_IN.CNT = 0;
+  EP0_IN_flush();
+}
+```
+
+### GET_REPORT
+
+この要求には、HID装置から *制御エンドポイント経由で* "Report" を返却する。
+
+- HID装置用に 入力エンドポイント を指定していれば、そちらで直接 "Report Protocol" 形式のデータを送る。
+- "Future Report" のような送受信頻度の少ないデータは、専用のエンドポイントを用意せずに、GET_REPORT を使うことができる。
+
+```cpp
+uint8_t bRequest = EP0_SETUP.bRequest;
+if (bRequest == USB_REQ_HID_GetReport) {  /* 0x01 */
+  uint8_t bReportType = (uint8_t)(EP0_SETUP.wValue >> 8);
+  uint8_t bReportID = (uint8_t) EP0_SETUP.wValue;
+  uint8_t bInterfaceNumber = (uint8_t) EP0_SETUP.wIndex;
+  EP0_IN.CNT = (uint16_t)memcpy_report(&EP0_IN_BUFF, EP0_SETUP.wLength, bInterfaceNumber, bReportID, bReportType);
+  EP0_IN_flush();
+}
+```
 
 ## 付録 HID報告記述子サンプル
 
@@ -329,7 +472,17 @@ C0     M  End Collection,                     ;Close Pointer collection
 C0     M End Collection                       ;Close Mouse collection
 ```
 
-### Keyboard
+*Input Report (3 byte)*
+
+| Byte | Bits | Description                |
+| ---- | ---- | -------------------------- |
+| 0    | 0    | Button 1                   |
+|      | 1    | Button 2                   |
+|      | 2    | Button 3                   |
+| 1    |      | X displacement             |
+| 2    |      | Y displacement             |
+
+### 101-Keyboard
 
 ```
 05 01  G Usage Page (Generic Desktop),
@@ -337,9 +490,9 @@ C0     M End Collection                       ;Close Mouse collection
 A1 01  M Collection (Application),            ;Start Keyboard collection
 05 07  G  Usage Page (Key Codes),
 19 E0  L  Usage Minimum (224),
-29 E7  L  Usage Maximum (231),                ;Fields return values from 224 to 231
+29 E7  L  Usage Maximum (231),                ;Fields convert values from 224 to 231
 15 00  G  Logical Minimum (0),
-25 01  G  Logical Maximum (1),
+25 01  G  Logical Maximum (1),                ;Fields return values from 0 or 1
 75 01  G  Report Size (1),                    ;Create three 1 bit fields
 95 08  G  Report Count (8),
 81 02  M  Input (Data, Variable, Absolute),   ;Modifier byte (8 bits)
@@ -365,6 +518,29 @@ A1 01  M Collection (Application),            ;Start Keyboard collection
 81 00  M  Input (Data, Array),                ;Key arrays (6 bytes)
 C0     M End Collection                       ;Close Keyboard collection
 ```
+
+*Input Report (8 byte)*
+
+| Byte | Description   |
+| ---- | ------------- |
+| 0    | Modifier keys |
+| 1    | Reserved      |
+| 2    | Keycode 1     |
+| 3    | Keycode 2     |
+| 4    | Keycode 3     |
+| 5    | Keycode 4     |
+| 6    | Keycode 5     |
+| 7    | Keycode 6     |
+
+*Output Report (LED's 1 byte)*
+
+| Bit | Description |
+| --- | ----------- |
+| 0   | NUM LOCK    |
+| 1   | CAPS LOCK   |
+| 2   | SCROLL LOCK |
+| 3   | COMPOSE     |
+| 4   | KANA        |
 
 ### EDBG (Full-Speed)
 

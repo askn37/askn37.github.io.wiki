@@ -61,7 +61,7 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 - 例えば DFU（*Device Firmware Update*）プロトコルは エンドポイント0 だけで実装されるため、エンドポイント記述子を実装していない。
 - USB 2.0 の場合、Low/Full-Speed 装置であっても DEVICE_QUALIFIER 記述子は呼ばれるため、応答を返す必要がある。
 
-0x20 以降は クラス固有定義（Class-Specific）で、[bDeviceClass](#bdeviceclass) と組み合わせることで同じ種別値が使い回される。
+0x20 以降は クラス固有要求（Class-Specific Request）で、[bDeviceClass](#bdeviceclass) と組み合わせることで同じ種別値が使い回される。
 
 | Class | bDescriptorType | Type                                                             |
 | ----- | --------------- | ---------------------------------------------------------------- |
@@ -200,6 +200,11 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 
 いずれも 16ビット無符号整数。一般にこの組は、ベンダー固有ドライバの読み込み識別符号と認識される。
 
+- *Example のための 仮 Vender ID は定義されていない*。
+
+- [USB ID Database](https://the-sz.com/products/usbid/)
+- [USB協会 Vendor ID一覧](https://usb.org/sites/default/files/vendor_ids051920_0.pdf) / PDF
+
 ### bcdDevice
 
 任意の 2桁の BCD値。OS標準ドライバからは、OSの装置プロパティに表示する以上の役割はない。
@@ -286,13 +291,13 @@ USB 2.0 までは、装置の バス給電での最大要求電流を 2mA 単位
 
 言語識別ID カタログ（文字列記述子指標番号0）は、ひとつ以上の [wLANGID](#wlangid) を格納する。
 
-| Ofs  | Size | Field                               | Type       | Description                |
-| ---- | ---- | ----------------------------------- | ---------- | -------------------------- |
-| 0    | 1    | bLength                             | 数値       | 記述子全体長（2n+2）       |
-| 1    | 1    | [bDescriptorType](#bdescriptortype) | 定数       | 記述子種別値（0x03）STRING |
-| 2    | 2    | [wLANGID[0]](#wlangid)              | 言語識別ID | 支援する言語番号0の識別ID  |
-| ...  | ..   | ...                                 | ...        | ...                        |
-| 2n+2 | 2    | [wLANGID[n]](#wlangid)              | 言語識別ID | 支援する言語番号nの識別ID  |
+| Ofs | Size | Field                               | Type       | Description                |
+| --- | ---- | ----------------------------------- | ---------- | -------------------------- |
+| 0   | 1    | bLength                             | 数値       | 記述子全体長（2n+2）       |
+| 1   | 1    | [bDescriptorType](#bdescriptortype) | 定数       | 記述子種別値（0x03）STRING |
+|     |      |                                     |            |                            |
+| 2   | 2    | [wLANGID[0]](#wlangid)              | 言語識別ID | 支援する言語番号[0]の識別ID  |
+|     |      |                                     |            | （n回の繰り返し） |
 
 | wLANGID | Description       |
 | ------- | ----------------- |
@@ -544,6 +549,8 @@ USB 2.0 までは、装置の バス給電での最大要求電流を 2mA 単位
 
 ## 関連リンク
 
-- [USB-IF Defined Class Codes](https://www.usb.org/defined-class-codes)
+- [USB協会 Defined Class Codes](https://www.usb.org/defined-class-codes)
+- [USB協会 Vendor ID一覧](https://usb.org/sites/default/files/vendor_ids051920_0.pdf) / PDF
+- [USB ID Database](https://the-sz.com/products/usbid/)
 - [Microchip PIC & AVR Solutions](https://github.com/microchip-pic-avr-solutions) / Github
 - [HID 仕様書 (Device Class Definition for HID)](https://www.usb.org/sites/default/files/documents/hid1_11.pdf) / PDF
