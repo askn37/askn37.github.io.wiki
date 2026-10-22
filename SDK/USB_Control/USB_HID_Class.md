@@ -467,6 +467,8 @@ if (bRequest == USB_REQ_HID_GetReport) {  /* 0x01 */
 
 ## 付録 HID報告記述子サンプル
 
+こういうのは実例を見た方が早い。
+
 ### 3-button Mouse
 
 <details>
@@ -578,6 +580,8 @@ C0     M End Collection                       ;Close Keyboard collection
 
 ### EDBG (Full-Speed)
 
+HIDクラスベンダー固有定義の、非常に単純な HID_REPORT の例。
+
 <details>
 
 ```
@@ -597,7 +601,11 @@ C0        M End Collection                        ;Close collection
 
 *Input or Output Report is Binary Byte Array (64 byte)*
 
-*Feature Report  is Binary Byte Array (4 byte)*
+- High/Super-Speed 装置では、512バイトペイロード版の HID_REPORT を返す。（OTHER_SPEED_CONFIGURATION で速度を変更し、SET_FUTURE でインターフェースを切り返る）
+
+*Feature Report is Binary Byte Array (4 byte)*
+
+- OCD 割込で使われる。
 
 </details>
 
