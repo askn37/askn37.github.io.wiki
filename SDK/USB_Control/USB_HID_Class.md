@@ -137,7 +137,7 @@ Configuration descriptor
 | 1    | 0     | Array            | 1     | Variable       | 配列／変数                          |
 | 2    | 0     | Absolute         | 1     | Relative       | 絶対値／相対値                      |
 |      |       |                  |       |                |                                     |
-| 3    | 0     | No Wrap          | 1     | Wrap           | ラップアラウンドしない／する        |
+| 3    | 0     | No Wrap          | 1     | Wrap           | 循環しない／する                    |
 | 4    | 0     | Linear           | 1     | No Linear      | 線形性／非線形性                    |
 | 5    | 0     | Preferred State  | 1     | No Preferred   | 非操作時に規定値へ戻る／戻らない    |
 | 6    | 0     | No Null position | 1     | Null state     | 無意味な値を返さない／返す          |
@@ -146,8 +146,19 @@ Configuration descriptor
 | 8    | 0     | Bit Field        | 1     | Buffered Bytes | データはビット列／バイト列          |
 | 31-9 |       | Reserved         |       | Reserved       |                                     |
 
-- "Input"アイテムは後続データなしもありえる。
+- "Input"アイテムは後続データなしもありえる。また Bit7 は未定義となる。
 - 省略されたデータの既定値は `0` と見做される。従って `80` と `83 00 00 00 00` はいずれも "Input (0)" であると解釈される。
+- アイテムの属性は、基本的に最初の 3ビットで決まる。
+- "Constant" - 要素値は決して変化しない。予約ビット等。
+- "Array" - 1個のレポート単位に複数要素が詰まっている。
+- "Variable" - 1個のレポート単位は1個の変数。
+- "Relative" - 要素値は、前回の計測値からの相対変位。
+- "Wrap" - 要素値が循環する。回転ホイールの検出角度等。
+- "No Linear" - 要素値の変化が直線的ではない。目盛りがデシベル単位の音量ノブ等。
+- "Preferred" - 操作されていないセンサーが、既定値に自動で戻るか否か。アクセルペダルは戻る。変速レバーは戻らない。
+- "Null state" - センサー故障等で欠測なら、0（Null）等の無効値を返しうる。
+- "Volatile" - 要素値が揮発性。前回の計測結果を装置自体が保持できない。
+- "Buffered Bytes" - long 型を超える変数。
 
 #### Usage Collection Type
 
@@ -180,16 +191,16 @@ Configuration descriptor
 | 0101 | 01    | Unit Exponent    | 10を底とする単位指数                                         |
 | 0110 | 01    | Unit             | 単位定義                                                     |
 | 0111 | 01    | Report Size      | Report のビット粒度での大きさ（符号なし整数）                |
-| 1000 | 01    | Report ID        | Report ID（符号なし整数）                                    |
-| 1001 | 01    | Report Count     | データフィールド長を表す符号なし整数                         |
+| 1000 | 01    | Report ID        | Report ID（1バイトの符号なし整数）                           |
+| 1001 | 01    | Report Count     | データ項目長を表す符号なし整数                               |
 | 1010 | 01    | Push             | グローバルアイテム状態テーブルのコピーをスタックに積む       |
 | 1011 | 01    | Pop              | アイテム状態テーブルをスタックの最上位にある構造で置き換える |
 
 - "Usage Page" アイテムは、冒頭で必ず 1回記述しなければならない。
 - "Usage Page" アイテム は、"Usage" アイテム で指定する "Usage ID"の、省略時の上位 16ビットを補完（連結）する。つまり `00 FF == 0xFF00:nnnn` はベンダー定義の "Usage ID" となる。ただし "Usage"アイテムで 32ビットの完全な "Usage ID"を指定した場合はそちらを優先。
 - "Minimum / Maximum"アイテムの指定値は（以下の例外を除き）符号付き整数と見做される。なので `FF` は符号拡張されて -1、`FF 00` は符号拡張されずに +255 と解釈される。
-- "Minimum / Maximum"アイテムがいずれも 0以上の正数であるなら、符号なし整数と見做される。この場合 `FF` は符号拡張されずに +255 と解釈される。
-- "Report ID"アイテムは、レポートデータのその位置に 指定した値を前置子として挿入する。ビットフィールド途中であれば次のバイト境界へ ゼロパディングされる。
+- "Minimum / Maximum"アイテムがいずれも 0以上の正数であるなら（つまり `0 <= Minimum < Maximum` なら）符号なし整数と見做される。この場合 `FF` は符号拡張されずに +255 と解釈される。
+- "Report ID"アイテムは、指定した値を前置子として "Report" の前に挿入する。ビットフィールド途中であれば次のバイト境界へ ゼロパディングされる。
 - "Report ID"は ゼロであってはならない。
 
 #### 分解能換算
@@ -266,7 +277,9 @@ Report Count (8),
 | 1001 | 10    | String Maximum     | 文字列記述終了指標番号                           |
 | 1010 | 10    | Delimiter          | ローカル項目の開始(0)または終了(1) |
 
-- "Usage"アイテムは、その項目の機能を説明する。指定する "Usage ID" は、補助クラス毎に決められている。単なる説明なので、使用は任意。
+- "Local Items" の使用は、すべて任意。
+- "Usage"アイテムは、その項目の機能を説明する。指定する "Usage ID" は、補助クラス毎に決められている。
+- "Usage Minimum/Maximum" はデータ項目に番号の説明をつける。
 - "Designator / String" はサブルーチンのように、複数箇所での記述流用を可能にする。
 
 ### Long Item
@@ -291,10 +304,14 @@ Report Count (8),
 
 この記述子（HID_PHYSICAL）は、[HID記述子](#HID記述子-human-interface-device-descriptor) の従属クラス記述子で、通常の記述子（Descriptor）とは全く様式が異なる。
 
+<details>
+
 - ヘッダが存在しない。全長と従属クラス符号（`0x23`）は [HID記述子](#HID記述子-human-interface-device-descriptor) で指定される。
 - この記述子内容は、HIDドライバで実装している "HIDレポートパーサー"に丸ごと渡される。つまりスクリプト言語の一種。
 - 装置のどのセンサーが、人体のどの部位に関連付くかという情報を定義できる。正しく "人体入出力機器" らしい性質を与える。
 - この実装は完全に任意のため、滅多にお目にかかることがない。
+
+</details>
 
 ## HIDクラス要求記述子 HID Class Request Descriptor
 
@@ -310,7 +327,7 @@ HIDクラスは、以下の [標準インターフェース要求](USB_Enumerati
 - `bmRequestType`の受取先が インターフェース である以外は、基本的に [標準装置要求](USB_Enumeration#標準装置要求-standard-device-request) と同じ。
 - SET_DESCRIPTOR の実装は任意。
 - `wValue` は上位バイトで 記述子種別 を、下位バイトで 指標番号 を指定する。
-- 記述子種別が HIDクラス要求符号の場合は インタフェース番号が指定される。それ以外の 標準要求符号 である場合は、`wIndex` には 言語ID が指定される。
+- 記述子種別が HIDクラス要求符号の場合は インタフェース番号が指定される。それ以外の 標準要求符号 である場合は、`wIndex` には 言語ID（[wLANGID](USB_Descriptor#wlangid)）が指定される。
 
 HIDクラスは、以下の HIDクラス固有要求（Class-Specific Requests）を拡張する。すべて インターフェース要求に属する。
 
@@ -354,9 +371,9 @@ if (bRequest == USB_REQ_HID_SetIdle) {  /* 0x09 */
 }
 ```
 
-`wIndex` の下位バイトは、特定の "Report ID" を指定する。ゼロであれば インターフェース全体と解釈する。
+`wValue` の下位バイトは、特定の "Report ID" を指定する。ゼロであれば 全体設定と解釈する。
 
-`wIndex` の上位バイト（Duration）は、0 の場合は無制限を表し、指定された "Report" は新たな変化が現れた場合のみ、その送信が許可される。"Duration" が 0 でなければ、LSB を 4ms の分解能と解釈した時間間隔で、"Report" を（情報が変化していなくても）送信する。
+`wValue` の上位バイト（Duration）は、0 の場合は無制限を表し、指定された "Report" は新たな変化が現れた場合のみ、その送信が許可される。"Duration" が 0 でなければ、LSB を 4ms の分解能と解釈した時間間隔で、"Report" を（情報が変化していなくても）送信する。
 
 "Report" を割込エンドポイントで実装している場合は、"Duration=0" かつ返すべき "Report" に変化がなければ、`NAK`で応答を拒否する。"Duration" が非ゼロなら、指定時間が経過していない間は、`NAK`で応答を拒否する。
 
@@ -450,9 +467,9 @@ if (bRequest == USB_REQ_HID_GetReport) {  /* 0x01 */
 
 ## 付録 HID報告記述子サンプル
 
-<details>
-
 ### 3-button Mouse
+
+<details>
 
 ```
 05 01  G Usage Page (Generic Desktop),        ;Use the Generic Desktop Usage Page
@@ -461,8 +478,8 @@ A1 01  M Collection (Application),            ;Start Mouse collection
 09 01  L  Usage (Pointer),  
 A1 00  M  Collection (Physical),              ;Start Pointer collection
 05 09  G   Usage Page (Buttons), 
-19 01  L   Usage Minimum (01), 
-29 03  L   Usage Maximum (03),                ;3 Button
+19 01  L   Usage Minimum (1), 
+29 03  L   Usage Maximum (3),                 ;3 Button
 15 00  G   Logical Minimum (0),  
 25 01  G   Logical Maximum (1),               ;Fields return values from 0 to 1
 95 03  G   Report Count (3),                  ;Create three 1 bit fields (button 1, 2, & 3)
@@ -493,7 +510,11 @@ C0     M End Collection                       ;Close Mouse collection
 | 1    |      | X displacement |
 | 2    |      | Y displacement |
 
+</details>
+
 ### 101-Keyboard
+
+<details>
 
 ```
 05 01  G Usage Page (Generic Desktop),
@@ -553,26 +574,30 @@ C0     M End Collection                       ;Close Keyboard collection
 | 3   | COMPOSE     |
 | 4   | KANA        |
 
+</details>
+
 ### EDBG (Full-Speed)
+
+<details>
 
 ```
 06 00 FF  G Usage Page (Page# for Vendor-Specific),
-09 01     L Usage (1),
 A1 01     M Collection (Application),             ;Start collection
 15 00     G  Logical Minimum (0),
-26 FF 00  G  Logical Maximum (255),               ;Fields return values from 0 to 255
+25 FF     G  Logical Maximum (255),               ;Fields return values from 0 to 255
 75 08     G  Report Size (8),                     ;Create three 8 bit fields
-96 40 00  G  Report Count (64),
-09 01     L  Usage (1),
+95 40     G  Report Count (64),
 81 02     M  Input (Data, Variable, Absolute),    ;64 bytes input report
-96 40 00  G  Report Count (64),
-09 01     L  Usage (1),
+95 40     G  Report Count (64),
 91 02     M  Output (Data, Variable, Absolute),   ;64 bytes output report
 95 04     G  Report Count (4),
-09 01     L  Usage (1),
 B1 02     M  Feature (Data, Variable, Absolute),  ;4 bytes feature report
 C0        M End Collection                        ;Close collection
 ```
+
+*Input or Output Report is Binary Byte Array (64 byte)*
+
+*Feature Report  is Binary Byte Array (4 byte)*
 
 </details>
 
