@@ -15,6 +15,8 @@
 - [HIDクラス要求記述子 HID Class Request Descriptor](#hidクラス要求記述子-hid-class-request-descriptor)
 - [付録 HID報告記述子サンプル](#付録-HID報告記述子サンプル)
 
+*代表的な階層構造*
+
 ```
 Configuration descriptor
   Interface descriptor (specifying HID Class)
@@ -28,6 +30,14 @@ Configuration descriptor
 この記述子は、HID 装置で必要な 複数の従属クラス記述子 をグループ化するために定義される。`bDescriptorType` は 0x21。`bLength`は 少なくとも 9バイト。
 
 <details>
+
+*Device Request*
+
+| bmRequestType | bRequest                               | wValue              | wIndex        | wLength | Data       |
+| ------------- | -------------------------------------- | ------------------- | ------------- | ------- | ---------- |
+| 1 00 00000    | 0x06 [GET_DESCRIPTOR](#get_descriptor) | 記述子種別/指標番号 | 0または言語ID | *       | 以下を返却 |
+
+*Descriptor Format*
 
 | Ofs | Size | Field                                             | Type           | Description                           |
 | --- | ---- | ------------------------------------------------- | -------------- | ------------------------------------- |
@@ -89,10 +99,23 @@ Configuration descriptor
 - "アイテム" は 1,2,3,5バイト長で、1バイト目（Prefix Byte）には `bTag`、`bType`、`bSize`（後続バイト数）を含んでいる。これを "Short Item" と言う。後続バイト数は char、int、long 型変数に対応する。リトルエンディアン。符号の有無はアイテムに依存する。
 - "Short Item" の `bType` は、0=Main、1=Global、2=Local 3=Reserved の区別。"Global Item" の効果は、それが打ち消されるまで有効。
 - "Long Item" は 255バイトまでの ペイロードを持つことができる。
+- 最終的に生成される 入出力レポート（Report Protocolを構成する）は、固定長変数の集合となる。可変長変数は定義できない。
+
+*Interface Request*
+
+| bmRequestType | bRequest                               | wValue  | wIndex | wLength | Data       |
+| ------------- | -------------------------------------- | ------- | ------ | ------- | ---------- |
+| 1 00 00001    | 0x06 [GET_DESCRIPTOR](#get_descriptor) | 0x22:00 | 0      | *       | 以下を返却 |
+
+*Descriptor Format*
+
+| Item 0     | Item 1     |          | Item N         |
+| ---------- | ---------- | -------- | -------------- |
+| Usage Page | Collection | Items... | End Collection |
 
 ### Prefix Byte
 
-"アイテム"の先頭バイトは、以下の 4+2+2 ビットフィールドを持つ。
+"アイテム"の先頭バイト（Prefix Byte）は、以下の 4+2+2 ビットフィールドを持つ。
 
 | Bit[7-4] | [3,2] | [1,0] |
 | -------- | ----- | ----- |
@@ -158,7 +181,7 @@ Configuration descriptor
 - "Preferred" - 操作されていないセンサーが、既定値に自動で戻るか否か。アクセルペダルは戻る。変速レバーは戻らない。
 - "Null state" - センサー故障等で欠測なら、0（Null）等の無効値を返しうる。
 - "Volatile" - 要素値が揮発性。前回の計測結果を装置自体が保持できない。
-- "Buffered Bytes" - long 型を超える変数。
+- "Buffered Bytes" - とても大きなデータ型を示すが、"Report Size/Count" で十分表現できるので、ふつう宣言されない。
 
 #### Usage Collection Type
 
@@ -279,8 +302,9 @@ Report Count (8),
 
 - "Local Items" の使用は、すべて任意。
 - "Usage"アイテムは、その項目の機能を説明する。指定する "Usage ID" は、補助クラス毎に決められている。
-- "Usage Minimum/Maximum" はデータ項目に番号の説明をつける。
-- "Designator / String" はサブルーチンのように、複数箇所での記述流用を可能にする。
+- "Usage Minimum/Maximum" はデータ項目に番号の説明をつける。サンプルを参照。
+- "説明" は "HIDパーサー" のデバッグ出力で可読性を増すためにあるようなもの。
+- "Designator / String" はサブルーチンのようなもので、複数箇所での記述流用を支援する。しかし滅多に使われない。
 
 ### Long Item
 
@@ -471,6 +495,8 @@ if (bRequest == USB_REQ_HID_GetReport) {  /* 0x01 */
 
 ### 3-button Mouse
 
+標準HID装置なので、"Usage ID" が文字列でデバッグ表示されている。（なくてもよい）"Usage Minimum/Maximum" の用法に注目。
+
 <details>
 
 ```
@@ -516,6 +542,8 @@ C0     M End Collection                       ;Close Mouse collection
 
 ### 101-Keyboard
 
+標準HID装置なので、"Usage ID" が文字列でデバッグ表示されている。（なくてもよい）"Usage Minimum/Maximum" の用法に注目。
+
 <details>
 
 ```
@@ -555,16 +583,27 @@ C0     M End Collection                       ;Close Keyboard collection
 
 *Input Report (8 byte)*
 
-| Byte | Description   |
-| ---- | ------------- |
-| 0    | Modifier keys |
-| 1    | Reserved      |
-| 2    | Keycode 1     |
-| 3    | Keycode 2     |
-| 4    | Keycode 3     |
-| 5    | Keycode 4     |
-| 6    | Keycode 5     |
-| 7    | Keycode 6     |
+| Byte | Bits | Description   | Key Top Name    |
+| ---- | ---- | ------------- | --------------- |
+| 0    |      | Modifier keys |                 |
+|      | 0    | Key Code 224  | Left Control    |
+|      | 1    | Key Code 225  | Left Shift      |
+|      | 2    | Key Code 226  | Left Alternate  |
+|      | 3    | Key Code 227  | Left GUI        |
+|      | 4    | Key Code 228  | Right Control   |
+|      | 5    | Key Code 229  | Right Shift     |
+|      | 6    | Key Code 230  | Right Alternate |
+|      | 7    | Key Code 231  | Right GUI       |
+| 1    |      | Reserved      |                 |
+| 2    |      | Keycode 1     |                 |
+| 3    |      | Keycode 2     |                 |
+| 4    |      | Keycode 3     |                 |
+| 5    |      | Keycode 4     |                 |
+| 6    |      | Keycode 5     |                 |
+| 7    |      | Keycode 6     |                 |
+
+- *Alternate* - win/Alt, mac/Option
+- *GUI* - win/Windows, mac/Command
 
 *Output Report (LED's 1 byte)*
 
@@ -601,6 +640,7 @@ C0        M End Collection                        ;Close collection
 
 *Input or Output Report is Binary Byte Array (64 byte)*
 
+- 入出力とも 64バイトの固定長バイナリデータ。応用記述は冒頭に識別子とデータ長を書くことで、可変長データを編成する設計。
 - High/Super-Speed 装置では、512バイトペイロード版の HID_REPORT を返す。（OTHER_SPEED_CONFIGURATION で速度を変更し、SET_FUTURE でインターフェースを切り返る）
 
 *Feature Report is Binary Byte Array (4 byte)*
