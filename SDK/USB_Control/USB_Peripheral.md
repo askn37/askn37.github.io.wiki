@@ -794,6 +794,8 @@ $ ls -1 /dev/cu.*
 
 逆に言えばこういう OSの仕様なので、本来の意味のシリアル番号文字列を HEXフォーマットで記述するような場合は、その有効文字数も考えないと意図しなかった挙動を示すかもしれない。
 
+- Mass Storage 装置では省略禁止かつ 16進数（大文字）表記で 12桁以上が必要とされる。
+
 </details>
 
 ## まとめ／要点
@@ -832,7 +834,13 @@ $ ls -1 /dev/cu.*
 - [USB2.0概説](https://avr.jp/user/EC/PDF/USBspcs.pdf) - 日本語訳PDF / avr.jp
 - [XMEGA AU手引書](https://avr.jp/user/DS/PDF/xmegaAU.pdf) - 日本語訳PDF / avr.jp ：AVR-DUと同一ではないが USB周辺機能が似ている
 - [AVR® DU Product Family](https://www.microchip.com/en-us/products/microcontrollers-and-microprocessors/8-bit-mcus/avr-mcus/avr-du) - 製品情報 / microchip.com
-- [Class definitions for Communication Devices 1.2](https://www.usb.org/document-library/class-definitions-communication-devices-12) - USB-IF仕様書 / usb.org
+
+- USB協会
+  - [Class definitions for Communication Devices 1.2](https://www.usb.org/document-library/class-definitions-communication-devices-12)
+  - [Device Class Definition for HID 1.11](https://usb.org/document-library/device-class-definition-hid-111)
+  - [HID Descriptor Tool](https://usb.org/document-library/hid-descriptor-tool)
+  - [Printer Device Class Document 1.1](https://usb.org/document-library/printer-device-class-document-11)
+  - [Mass Storage Bulk Only 1.0](https://usb.org/document-library/mass-storage-bulk-only-10)
 
 成果物：以下は [MultiX Zinnia Product SDK [*AVR] for Arduino IDE](https://github.com/askn37/askn37.github.io/wiki/InformationSDK) ベアメタル開発環境の一部 / github.com
 

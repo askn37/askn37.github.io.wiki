@@ -59,7 +59,7 @@ Configuration descriptor
 
 この項は 地域固有デバイスのための国識別番号 を表す。[wLANGID](USB_Descriptor#wlangid) とは別物。国際電話局番号でもない。通常は `0x00`（Not Supported）を書けば良い。
 
-- [HID 仕様書 (Device Class Definition for HID)](https://www.usb.org/sites/default/files/documents/hid1_11.pdf) / PDF
+- [Device Class Definition for HID 1.11](https://usb.org/document-library/device-class-definition-hid-111)
 - この項は現在では一般的ではなく、OS側のキーマッピングが自動的に同調したりすることもない。せいぜい装置外装に何語が印字されているかをデバイスプロパティに示す程度である。
 
 | bCountryCode | Description                         |
@@ -100,6 +100,8 @@ Configuration descriptor
 - "Short Item" の `bType` は、0=Main、1=Global、2=Local 3=Reserved の区別。"Global Item" の効果は、それが打ち消されるまで有効。
 - "Long Item" は 255バイトまでの ペイロードを持つことができる。
 - 最終的に生成される 入出力レポート（Report Protocolを構成する）は、固定長変数の集合となる。可変長変数は定義できない。
+
+- [HID Descriptor Tool](https://usb.org/document-library/hid-descriptor-tool)
 
 *Interface Request*
 
@@ -652,4 +654,5 @@ C0        M End Collection                        ;Close collection
 ## 関連リンク
 
 - [USB協会 Defined Class Codes](https://www.usb.org/defined-class-codes)
-- [USB協会 HID 仕様書 (Device Class Definition for HID)](https://www.usb.org/sites/default/files/documents/hid1_11.pdf) / PDF
+- [Device Class Definition for HID 1.11](https://usb.org/document-library/device-class-definition-hid-111)
+- [HID Descriptor Tool](https://usb.org/document-library/hid-descriptor-tool)

@@ -101,6 +101,7 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 | 5   | 1    | [bDeviceSubClass](#bdevicesubclass)                    | 補助クラス符号 | USB協会で規約された補助クラス符号  |
 | 6   | 1    | [bDeviceProtocol](#bdeviceprotocol)                    | 規約符号       | USB協会で規約された規約符号        |
 | 7   | 1    | [bMaxPacketSize](#bmaxpacketsize)                      | 数値           | エンドポイント0のデータ長          |
+|     |      |                                                        |                |                                    |
 | 8   | 2    | [idVendor](#idvendor_idproduct)                        | 識別符号       | USB協会定義の供給者識別符号（VID） |
 | 10  | 2    | [idProduct](#idvendor_idproduct)                       | 識別符号       | 供給者定義の製品識別符号（PID）    |
 | 12  | 2    | [bcdDevice](#bcddevice)                                | BCD            | 装置版番号                         |
@@ -109,19 +110,22 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 | 16  | 1    | [iSerialNumber](#imanufacturer-iproduct-iserialnumber) | 指標番号       | 製品通版記述を指す指標番号         |
 | 17  | 1    | [bNumConfigurations](#bnumconfigurations)              | 数値           | 使用可能な構成記述数               |
 
+- 初回は装置の正体が不明なので、まず Low-Speed 互換で 先頭 8バイトを要求し、[bcdUSB](#bcdusb) と [bMaxPacketSize](#bmaxpacketsize) を確認して再度先頭から 18バイト全体を要求しなおす ホスト実装が一般的と見られる。
+
 ### bcdUSB
 
 4桁の BCD 値。リトルエンディアン。
 
-| Version | Value  | Description    |
-| ------- | ------ | -------------- |
-| USB 1.0 | 0x0100 | （新規非推奨） |
-| USB 1.1 | 0x0101 | 1.0 Minor Fix  |
-| USB 2.0 | 0x0200 |                |
-| USB 3.0 | 0x0300 |                |
+| Version  | Value  | Description    |
+| -------- | ------ | -------------- |
+| USB 1.0  | 0x0100 | （新規非推奨） |
+| USB 1.1  | 0x0101 | 1.0 Minor Fix  |
+| USB 2.0  | 0x0200 |                |
+| USB 2.10 | 0x0210 | 3.0 backport   |
+| USB 3.0  | 0x0300 |                |
 
 - USB 1.1 は、従前の曖昧な仕様の厳格化を図っただけなので、実質 1.0 と変わりがない。
-- USB 2.1 は、UVC 仕様の改善や Microsoft 独自拡張の公知を含んだりするが、版番号は 0x200 で変わらない。
+- USB 2.10（2.1ではない）は、公式規約としては実在しない。しかし USB 3.0 と互換性のある装置要求が可能な場合に表明するケースがある。実際に USB協会公式の [MSD 仕様書 (Mass Storage Bulk Only 1.0)](#https://usb.org/sites/default/files/usbmassbulk_10.pdf) で用例が見られる。いわば隠しバージョン。
 - AVR DU系統では USB 2.0 を名乗れば問題ない。ソフトウェア的に USB 1.1 を名乗っても構わないが、エンドポイントペイロード長 [wMaxPacketSize](#wmaxpacketsize) が制限される。
 
 ### bDeviceClass
@@ -139,7 +143,7 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 | 0x05         | Interface  | Physical                                                          |
 | 0x06         | Interface  | Still Imaging (camera, scanner)                                   |
 | 0x07         | Interface  | Printer                                                           |
-| 0x08         | Interface  | Mass Storage/SCSI Class (MSC)                                     |
+| 0x08         | Interface  | Mass Storage/SCSI Class (MSD)                                     |
 | 0x09         | Device     | HUB Class (HUB)                                                   |
 | 0x0A         | Interface  | Communications-Data (CDC)                                         |
 | 0x0B         | Interface  | Smart Card                                                        |
@@ -201,6 +205,8 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 いずれも 16ビット無符号整数。一般にこの組は、ベンダー固有ドライバの読み込み識別符号と認識される。
 
 - *Example のための 仮 Vender ID は定義されていない*。
+- おそらく `0x0000` は USB協会 が予約している。公式リストでは空欄。
+- `0xFFFF` はいちど発行されたが、後に OBSOLETE（廃止）を宣言された可能性がある。
 
 - [USB ID Database](https://the-sz.com/products/usbid/)
 - [USB協会 Vendor ID一覧](https://usb.org/sites/default/files/vendor_ids051920_0.pdf) / PDF
@@ -212,6 +218,10 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 ### iManufacturer / iProduct / iSerialNumber
 
 いずれも特定の [文字列記述子](#文字列記述子-string-descriptor) を示す指標番号（Index）で、未使用なら 0x00 とする。採番は 0x00 以外は実装都合で良く、必ずしも連番である必要はない。
+
+- `iManufacturer` 文字列はたいてい `®️` の意味を含む。
+- `iProduct` 文字列はたいてい `™️` の意味を含む。
+- `iSerialNumber` 文字列は Mass Storage 装置は省略禁止かつ少なくとも 16進数（大文字）表記で 12桁以上を返さなければならない。
 
 ### bNumConfigurations
 
@@ -554,3 +564,4 @@ USB 2.0 までは、装置の バス給電での最大要求電流を 2mA 単位
 - [USB ID Database](https://the-sz.com/products/usbid/)
 - [Microchip PIC & AVR Solutions](https://github.com/microchip-pic-avr-solutions) / Github
 - [HID 仕様書 (Device Class Definition for HID)](https://www.usb.org/sites/default/files/documents/hid1_11.pdf) / PDF
+- [MSD 仕様書 (Mass Storage Bulk Only 1.0)](#https://usb.org/sites/default/files/usbmassbulk_10.pdf) / PDF - 装置要求に USB 2.10 を名乗る例
