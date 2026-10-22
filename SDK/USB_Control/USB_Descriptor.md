@@ -224,7 +224,7 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 
 ### bNumConfigurations
 
-0x01 以上の、装置で支援される 構成記述子の数。普通は 0x00 ではありえない。
+0x01 以上の、装置で支援される 構成記述子の数。普通 0x00 ではありえない。
 
 </details>
 
@@ -255,7 +255,7 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 
 ### bNumInterfaces
 
-この構成に含まれるインターフェース記述子の数。普通は 0x00 ではありえない。
+この構成に含まれるインターフェース記述子の数。普通 0x00 ではありえない。
 
 ### bConfigurationValue
 
@@ -393,7 +393,7 @@ INTERFACE_ASSOCIATION や CS_INTERFACE といった クラス固有定義に関�
 
 ### bInterfaceNumber
 
-このインターフェース記述子の指標番号を表す。0x00 ではありえない。採番は必ずしも連番である必要はない。
+このインターフェース記述子の指標番号を表す。0x00 も許されるが好ましくない。採番は必ずしも連番である必要はない。
 
 ### bAlternateSetting
 
@@ -401,7 +401,7 @@ INTERFACE_ASSOCIATION や CS_INTERFACE といった クラス固有定義に関�
 
 ### bNumEndpoints
 
-このインタフェースで使用されるエンドポイントの数。普通は 0x00 ではありえないが、例外もある。
+このインタフェースで使用されるエンドポイントの数。普通 0x00 ではありえないが、例外もある。
 
 ### bInterfaceClass
 
