@@ -101,7 +101,7 @@ Configuration descriptor
 - "Long Item" は 255バイトまでの ペイロードを持つことができる。
 - 最終的に生成される 入出力レポート（Report Protocolを構成する）は、固定長変数の集合となる。可変長変数は定義できない。
 
-- [HID Descriptor Tool](https://usb.org/document-library/hid-descriptor-tool)
+- [Waratah](https://github.com/microsoft/hidtools) - New HID Descriptor Tool from Microsoft
 
 *Interface Request*
 
@@ -655,4 +655,5 @@ C0        M End Collection                        ;Close collection
 
 - [USB協会 Defined Class Codes](https://www.usb.org/defined-class-codes)
 - [Device Class Definition for HID 1.11](https://usb.org/document-library/device-class-definition-hid-111)
-- [HID Descriptor Tool](https://usb.org/document-library/hid-descriptor-tool)
+- [HID Descriptor Tool](https://usb.org/document-library/hid-descriptor-tool) - Legacy
+- [Waratah](https://github.com/microsoft/hidtools) - New HID Descriptor Tool from Microsoft
