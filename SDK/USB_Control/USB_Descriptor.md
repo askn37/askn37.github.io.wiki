@@ -116,16 +116,16 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 
 4桁の BCD 値。リトルエンディアン。
 
-| Version  | Value  | Description    |
-| -------- | ------ | -------------- |
-| USB 1.0  | 0x0100 | （新規非推奨） |
-| USB 1.1  | 0x0101 | 1.0 Minor Fix  |
-| USB 2.0  | 0x0200 |                |
-| USB 2.10 | 0x0210 | 3.0 backport   |
-| USB 3.0  | 0x0300 |                |
+| Version  | Value  | Description      |
+| -------- | ------ | ---------------- |
+| USB 1.0  | 0x0100 | （新規非推奨）   |
+| USB 1.1  | 0x0101 | 1.0 Minor Fix    |
+| USB 2.0  | 0x0200 |                  |
+| USB 2.10 | 0x0210 | （3.0 backport） |
+| USB 3.0  | 0x0300 |                  |
 
 - USB 1.1 は、従前の曖昧な仕様の厳格化を図っただけなので、実質 1.0 と変わりがない。
-- USB 2.10（2.1ではない）は、公式規約としては実在しない。しかし USB 3.0 と互換性のある装置要求が可能な場合に表明するケースがある。実際に USB協会公式の [MSD 仕様書 (Mass Storage Bulk Only 1.0)](#https://usb.org/sites/default/files/usbmassbulk_10.pdf) で用例が見られる。いわば隠しバージョン。
+- USB 2.10（2.1ではない）は、公式規約としては実在しない。しかし USB 3.0 と互換性のある装置要求が可能な場合に表明するケースがある。実際に USB協会公式の [Mass Storage Bulk Only 1.0](https://usb.org/document-library/mass-storage-bulk-only-10) で用例が見られる。いわば隠しバージョン。
 - AVR DU系統では USB 2.0 を名乗れば問題ない。ソフトウェア的に USB 1.1 を名乗っても構わないが、エンドポイントペイロード長 [wMaxPacketSize](#wmaxpacketsize) が制限される。
 
 ### bDeviceClass
@@ -209,7 +209,6 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 - `0xFFFF` はいちど発行されたが、後に OBSOLETE（廃止）を宣言された可能性がある。
 
 - [USB ID Database](https://the-sz.com/products/usbid/)
-- [USB協会 Vendor ID一覧](https://usb.org/sites/default/files/vendor_ids051920_0.pdf) / PDF
 
 ### bcdDevice
 
@@ -252,11 +251,7 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 
 ### wTotalLength
 
-この構成に含まれる全記述子の総バイト数。つまり *General Configuration Descriptor* 全体構成要求（GCD）で必要になるバイト長。これには 装置記述子 は含まれない。分からなければ 0を書く。
-
-この値が設定されている場合、*General Configuration Descriptor* 全体構成要求（GCD）が生じる場合がありうる。この場合この構成に含まれる（つまり装置記述子を除く）全ての インタフェース記述子、エンドポイント記述子を、構成記述子 の後方にまとめて連結して一回で転送することができ、エニュメレーションが効率化される。これに含まれない（文字列等の）記述子、あるいは GCD に含めても認識されなかった記述子は、あとから個別に要求されることになる。逆にこの要求でないとホストに通知できない種別の記述子もありうる。この GCD 要求は `bLength` に代えて `wTotalLength` が `EP0_SETUP.wLength` に示されていることで区別できる。（`bLength < wLength`）
-
-- つまり最大効率のエニュメレーションは、*Set Address* 指令、*Device Descriptor* 装置要求、*Configuration Descriptor* 構成の先頭 4バイト要求、*General Configuration Descriptor* 全体構成要求で完了する。
+この構成で定義されるすべての関連記述子の総バイト数。つまり [全般構成記述子](#全般構成記述子-general-configuration-descriptor)要求 で必要になるバイト長。これには（根となる）装置記述子 は含まれない。ゼロであるなら、全体構成要求 は発生しない。
 
 ### bNumInterfaces
 
@@ -288,6 +283,49 @@ USB 2.0 までは、装置の バス給電での最大要求電流を 2mA 単位
 
 - あくまでも要求値であって、ホストから確実にそこまで供給される保証はない。途中に USBハブが介在していればなおさらである。
 - USB 3.0 以降は 8mA 単位で指定するよう変更され、バス給電機器は 最大 900mA（0x70）まで要求可能。
+
+</details>
+
+## 全般構成記述子 General Configuration Descriptor
+
+<details>
+
+この特別な構成記述子要求は、[CONFIGURATION](#構成記述子-configuration-descriptor) の [wTotalLength](#wtotallength) がゼロでない場合、そのバイト長で 構成記述子を "呼び直す" 動作である。基本となる 構成記述子 の後には [INTERFACE_ASSOCIATION](#インターフェース関連記述子-interface-association-descriptor)（IAD）構成等がまとめて列挙できる。
+
+以下の例は CDCクラス装置 列挙の様子である。
+
+```
+RQ=00:05:0009:0000:0000           SET_ADDRESS (#9)
+
+RQ=80:06:0100:0000:0008           GET_DESCRIPTOR  DEVICE
+ D=12:01:0200:02:00:00:40          DEVICE (2.0)         ;Device Descriptor (Head)
+
+RQ=80:06:0100:0000:0012           GET_DESCRIPTOR  DEVICE
+ D=12:01:0200:02:00:00:40          DEVICE (2.0)         ;Device Descriptor (Full)
+   04D8:0B15:0010:01:02:03:01      USBID=04D8:0B15, v0.10
+
+RQ=80:06:0200:0000:0009           GET_DESCRIPTOR  CONFIGURATION (0)
+ D=09:02:0046:02:01:00:00:32        CONFIGURATION (0)   ;Configuration Descriptor
+         ^^^^      ____                                 ;wTotalLength (70)
+RQ=80:06:0200:0000:0046           GET_DESCRIPTOR  CONFIGURATION (0)
+ D=09:02:0046:02:01:00:00:32        CONFIGURATION (0)   ;Configuration Descriptor (General)
+   08:0B:01:02:02:02:01:00          INTERFACE_ASSOCIATION (CDC) ;in 2 Interface, First 1
+   09:04:01:00:01:02:02:01:00       INTERFACE (1)       ;CCI Interface Set
+   05:24:00:10:00                     CS_INTERFACE (0)  ;Header Functional Descriptor
+   04:24:02:06                        CS_INTERFACE (2)  ;ACM Functional Descriptor
+   05:24:06:00:01                     CS_INTERFACE (6)  ;Union Functional Descriptor
+   07:05:81:03:10:00:05               ENDPOINT #81 Intr ;Notification Endpoint
+   09:04:02:00:02:0A:00:00:00       INTERFACE (2)       ;DCI Interface Set
+   07:05:02:02:40:00:00               ENDPOINT #02 Bulk ;DataOut Endpoint
+   07:05:82:02:40:00:00               ENDPOINT #82 Bulk ;DataIn Endpoint
+```
+
+- CDC - *Communication Device Class*
+- ACM - *Abstract Control Model*
+- CCI - *Communications Class Interface*
+- DCI - *Data Class Interface*
+
+INTERFACE_ASSOCIATION や CS_INTERFACE といった クラス固有定義に関わる従属記述子は、標準要求で個別に取得されることはない。全般構成記述子要求でのみ、一括して取得される。
 
 </details>
 
@@ -497,7 +535,6 @@ USB 2.0 までは、装置の バス給電での最大要求電流を 2mA 単位
 | 8   | 1    | [bNumConfigurations](#bnumconfigurations) | 数値           | 使用可能な構成記述数                 |
 | 9   | 1    | Reserved                                  |                |                                      |
 
-- この記述子は、*General Configuration Descriptor* 全体構成要求 に含めても認識されない。
 - 装置の [bcdUSB](#bcdusb) とホストの既定バージョンと合わないときは、1回は要求されるとみなして良い。
 - 実際の対応速度や実装は、[bNumConfigurations](#bnumconfigurations) で示される [構成記述子](#構成記述子-configuration-descriptor) 麾下の内容で決まる。
 
@@ -529,7 +566,7 @@ USB 2.0 までは、装置の バス給電での最大要求電流を 2mA 単位
 | [bDeviceSubClass](#bdevicesubclass) | 0x02 (Common Class)  |
 | [bDeviceProtocol](#bdeviceprotocol) | 0x01 (IAD)           |
 
-- *General Configuration Descriptor* 全体構成要求 では、[構成記述子](#構成記述子-configuration-descriptor) の次、かつ内包する [インターフェース記述子](#インターフェース記述子-interface-descriptor) より前に配置されなければならない。
+- [全般構成記述子](#全般構成記述子-general-configuration-descriptor)要求 では、[構成記述子](#構成記述子-configuration-descriptor) の次、かつ内包する [インターフェース記述子](#インターフェース記述子-interface-descriptor) より前に配置されなければならない。
 
 ### bFirstInterface
 
@@ -559,9 +596,15 @@ USB 2.0 までは、装置の バス給電での最大要求電流を 2mA 単位
 
 ## 関連リンク
 
-- [USB協会 Defined Class Codes](https://www.usb.org/defined-class-codes)
-- [USB協会 Vendor ID一覧](https://usb.org/sites/default/files/vendor_ids051920_0.pdf) / PDF
 - [USB ID Database](https://the-sz.com/products/usbid/)
 - [Microchip PIC & AVR Solutions](https://github.com/microchip-pic-avr-solutions) / Github
-- [HID 仕様書 (Device Class Definition for HID)](https://www.usb.org/sites/default/files/documents/hid1_11.pdf) / PDF
-- [MSD 仕様書 (Mass Storage Bulk Only 1.0)](#https://usb.org/sites/default/files/usbmassbulk_10.pdf) / PDF - 装置要求に USB 2.10 を名乗る例
+
+- [USB協会](https://usb.org/)
+  - [Defined Class Codes](https://www.usb.org/defined-class-codes)
+  - [Vendor ID一覧](https://usb.org/sites/default/files/vendor_ids051920_0.pdf) / PDF
+  - [Class definitions for Communication Devices 1.2](https://www.usb.org/document-library/class-definitions-communication-devices-12)
+  - [Device Class Definition for HID 1.11](https://usb.org/document-library/device-class-definition-hid-111)
+  - [HID Descriptor Tool](https://usb.org/document-library/hid-descriptor-tool)
+  - [Printer Device Class Document 1.1](https://usb.org/document-library/printer-device-class-document-11)
+  - [Mass Storage Bulk Only 1.0](https://usb.org/document-library/mass-storage-bulk-only-10)
+  - [Class definitions for Communication Devices 1.2](https://usb.org/document-library/class-definitions-communication-devices-12)
