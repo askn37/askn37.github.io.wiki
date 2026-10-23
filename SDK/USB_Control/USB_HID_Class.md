@@ -13,7 +13,7 @@
   - [HID報告記述子 HID Report Descriptor](#hid報告記述子-hid-report-descriptor)
   - [HID物性記述子 HID Physical Descriptor](#hid物性記述子-hid-physical-descriptor)
 - [HIDクラス要求記述子 HID Class Request Descriptor](#hidクラス要求記述子-hid-class-request-descriptor)
-- [付録 HID報告記述子サンプル](#付録-HID報告記述子サンプル)
+- [付録A:HID報告記述子サンプル](#付録A-HID報告記述子サンプル)
 
 *代表的な階層構造*
 
@@ -27,7 +27,7 @@ Configuration descriptor
 
 ## HID記述子 Human Interface Device Descriptor
 
-この記述子は、HID 装置で必要な 複数の従属クラス記述子 をグループ化するために定義される。`bDescriptorType` は 0x21。`bLength`は 少なくとも 9バイト。
+この記述子は、HID 装置で必要な 複数の従属クラス記述子 をグループ化するために定義される。`bDescriptorType` は `0x21`。`bLength`は 少なくとも 9バイト。
 
 <details>
 
@@ -54,6 +54,8 @@ Configuration descriptor
 ### bcdHID
 
 この項は BCD表現の HID版番号 を表す。規約では 1.11 しか知られていないので、慣習的に `0x0111` と書く。
+
+- "Boot(Legacy) Protocol" HID装置では最大の互換性を得るために `0x0100` と書くべきかもしれない。
 
 ### bCountryCode
 
@@ -341,9 +343,9 @@ Report Count (8),
 
 ## HIDクラス要求記述子 HID Class Request Descriptor
 
-HIDクラスは、以下の [標準インターフェース要求](USB_Enumeration#標準インターフェース要求-standard-interface-request) を拡張する。
-
 <details>
+
+HIDクラスは、以下の [標準インターフェース要求](USB_Enumeration#標準インターフェース要求-standard-interface-request) を拡張する。
 
 | bmRequestType | bRequest            | wValue              | wIndex             | wLength | Data     |
 | ------------- | ------------------- | ------------------- | ------------------ | ------- | -------- |
@@ -351,9 +353,10 @@ HIDクラスは、以下の [標準インターフェース要求](USB_Enumerati
 | 0 00 00001    | 0x07 SET_DESCRIPTOR | 記述子種別/指標番号 | 言語IDまたはIF番号 | *       | 記述内容 |
 
 - `bmRequestType`の受取先が インターフェース である以外は、基本的に [標準装置要求](USB_Enumeration#標準装置要求-standard-device-request) と同じ。
+- 本来この要求種別はクラス（`01`）であるべきだったようだがそうなっていない。USB 1.0 では規約が曖昧だったため、USB 1.1 で現状追認されたようす。
 - SET_DESCRIPTOR の実装は任意。
 - `wValue` は上位バイトで 記述子種別 を、下位バイトで 指標番号 を指定する。
-- 記述子種別が HIDクラス要求符号の場合は インタフェース番号が指定される。それ以外の 標準要求符号 である場合は、`wIndex` には 言語ID（[wLANGID](USB_Descriptor#wlangid)）が指定される。
+- 記述子種別が HIDクラス要求符号の場合は インタフェース番号が指定される。それ以外の 標準要求符号 である場合は、`wIndex` に 言語ID（[wLANGID](USB_Descriptor#wlangid)）が指定される。
 
 HIDクラスは、以下の HIDクラス固有要求（Class-Specific Requests）を拡張する。すべて インターフェース要求に属する。
 
@@ -366,7 +369,7 @@ HIDクラスは、以下の HIDクラス固有要求（Class-Specific Requests�
 | 0 01 00001    | 0x0A [SET_IDLE](#set_idle)          | Duration/Report ID | IF番号 | 0       | -           |
 | 0 01 00001    | 0x0B [SET_PROTOCOL](#set_prorotocl) | Protocol           | IF番号 | 0       | -           |
 
-基本的に `wValue`は上位バイトで "Report Type" を、下位バイトで "Report ID" を指定する。0 ならば指定なし。
+基本的に `wValue`は上位バイトで "Report Type" を、下位バイトで "Report ID" を指定する。`0` ならば指定なし。
 
 | wValue.high | Report Type |
 | ----------- | ----------- |
@@ -374,7 +377,7 @@ HIDクラスは、以下の HIDクラス固有要求（Class-Specific Requests�
 | 0x02        | Output      |
 | 0x03        | Future      |
 
-"Protocol" には "Boot Protocol" と "Report Protocol" の種別がある。
+"Protocol" には "Boot(Legacy) Protocol" と "Report Protocol" の種別がある。
 
 | Value | Protocol |
 | ----- | -------- |
@@ -399,7 +402,7 @@ if (bRequest == USB_REQ_HID_SetIdle) {  /* 0x09 */
 
 `wValue` の下位バイトは、特定の "Report ID" を指定する。ゼロであれば 全体設定と解釈する。
 
-`wValue` の上位バイト（Duration）は、0 の場合は無制限を表し、指定された "Report" は新たな変化が現れた場合のみ、その送信が許可される。"Duration" が 0 でなければ、LSB を 4ms の分解能と解釈した時間間隔で、"Report" を（情報が変化していなくても）送信する。
+`wValue` の上位バイト（Duration）は、0 の場合は無制限を表し、指定された "Report" は新たな変化が現れた場合のみ、その送信が許可される。"Duration" が `0` でなければ、LSB を 4ms の分解能と解釈した時間間隔で、"Report" を（情報が変化していなくても）送信する。いわゆるキーリピートの実現。
 
 "Report" を割込エンドポイントで実装している場合は、"Duration=0" かつ返すべき "Report" に変化がなければ、`NAK`で応答を拒否する。"Duration" が非ゼロなら、指定時間が経過していない間は、`NAK`で応答を拒否する。
 
@@ -435,7 +438,7 @@ if (bRequest == USB_REQ_HID_SetProtocol) {  /* 0x0B */
 }
 ```
 
-- "Report Protocol" は 一般的な意味での 標準動作。
+- "Report Protocol" は 一般的な意味での 標準動作。"Boot Protocol" HID装置は、この SET_PROTOCOL を必ず実装しなければならない。
 - "Boot Protocol" は ホストPC 起動時の BIOS／UEFI 操作に対応した、いわゆるレガシーで制限のある挙動。DFU のような "Bootstrap Loader" 動作と混同しないこと。
 - "Boot Protocol" は エンドポイントペイロード長が 8バイト固定に制限される。このためキーボードの同時押しは 6個までしか対応できない。いわゆる "無制限Nキーロールオーバー" は "Report Protocol" が使用できなければならない。
 
@@ -453,12 +456,14 @@ if (bRequest == USB_REQ_HID_GetProtocol) {  /* 0x03 */
 }
 ```
 
+- "Boot Protocol" HID装置は、この GET_PROTOCOL を必ず実装しなければならない。
+
 ### SET_REPORT
 
-この指令は、ホストから HID装置へ *制御エンドポイント経由で* "Report" を送る。
+この指令は、ホストから HID装置へ *制御エンドポイント経由で* "Output/Future Report" を送る。
 
 - HID装置用に 出力エンドポイント を指定していれば、そちらに直接 "Report Protocol" 形式でデータが送られる。
-- "Future Report" のような送受信頻度の少ないデータは、専用のエンドポイントを用意せずに、SET_REPORT を使うことができる。
+- Low-Speed 専用の低速 HID装置は、SET_REPORT で "Ouput Report" を受信する実装が多い。
 
 ```cpp
 uint8_t bRequest = EP0_SETUP.bRequest;
@@ -473,10 +478,11 @@ if (bRequest == USB_REQ_HID_SetReport) {  /* 0x09 */
 
 ### GET_REPORT
 
-この要求には、HID装置から *制御エンドポイント経由で* "Report" を返却する。
+この要求には、HID装置から *制御エンドポイント経由で* "Input Report" を返却する。
 
 - HID装置用に 入力エンドポイント を指定していれば、そちらで直接 "Report Protocol" 形式のデータを送る。
 - "Future Report" のような送受信頻度の少ないデータは、専用のエンドポイントを用意せずに、GET_REPORT を使うことができる。
+- Low-Speed 専用の低速 HID装置は、GET_REPORT で "Input Report" を送信する実装が多い。
 
 ```cpp
 uint8_t bRequest = EP0_SETUP.bRequest;
@@ -491,7 +497,7 @@ if (bRequest == USB_REQ_HID_GetReport) {  /* 0x01 */
 
 </details>
 
-## 付録 HID報告記述子サンプル
+## 付録A:HID報告記述子サンプル
 
 こういうのは実例を見た方が早い。
 
