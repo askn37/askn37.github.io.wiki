@@ -563,7 +563,7 @@ A1 01  M Collection (Application),            ;Start Keyboard collection
 29 E7  L  Usage Maximum (231),                ;Fields convert values from 224 to 231
 15 00  G  Logical Minimum (0),
 25 01  G  Logical Maximum (1),                ;Fields return values from 0 or 1
-75 01  G  Report Size (1),                    ;Create three 1 bit fields
+75 01  G  Report Size (1),                    ;Create eight 1 bit fields
 95 08  G  Report Count (8),
 81 02  M  Input (Data, Variable, Absolute),   ;Modifier byte (8 bits)
 95 01  G  Report Count (1),
@@ -636,7 +636,7 @@ HIDクラスベンダー固有定義の、非常に単純な HID_REPORT の例�
 A1 01     M Collection (Application),             ;Start collection
 15 00     G  Logical Minimum (0),
 25 FF     G  Logical Maximum (255),               ;Fields return values from 0 to 255
-75 08     G  Report Size (8),                     ;Create three 8 bit fields
+75 08     G  Report Size (8),                     ;Create 8 bit fields
 95 40     G  Report Count (64),
 81 02     M  Input (Data, Variable, Absolute),    ;64 bytes input report
 95 40     G  Report Count (64),
