@@ -6,13 +6,13 @@
 - クラス別詳細
   - [USB HIDクラス記述子](USB_HID_Class)
 
-USB エニュメレーション（列挙）の流れ。USBホストから見て；
+初期化時制御エニュメレーション（列挙）の流れ。USBホストから見て；
 
 1. 接続検知と物理バス速度判定。*USB 周辺機能が自動で行う*
 2. USBアドレスの提供。*⇨* [*SET_ADDRESS*](#set_address)
 3. デバイス（装置）記述子の取得。*⇨* [*GET_DESCRIPTOR*](#get_descriptor)
 4. 構成・インタフェース記述子の取得。*⇨* [*GET_DESCRIPTOR*](#get_descriptor)
-5. 構成・インタフェースの選択と有効化。*⇨* [*SET_CONFIGURATION*](#set_configuration)、[*SET_INTERFACE*](#set_interface)
+5. 構成・インタフェースの選択と有効化。*⇨* [*SET_CONFIGURATION*](#set_configuration)
 6. OSドライバの読み込み・有効化。
 
 ホスト-装置 トランザクションは 制御専用（Control）エンドポイント＝EP0 を通じて行う。
@@ -202,10 +202,10 @@ void control_request_standard (void) {
 | bmRequestType | bRequest                             | wValue     | wIndex | wLength | Data     |
 | ------------- | ------------------------------------ | ---------- | ------ | ------- | -------- |
 | 1 00 00001    | 0x00 [GET_STATUS](#get_status)       | 0          | IF番号 | 2       | IF状態値 |
-| 0 00 00001    | 0x01 [CLEAR_FEATURE](#clear_feature) | 機能選択値 | IF番号 | 0       | -        |
-| 0 00 00001    | 0x03 [SET_FEATURE](#set_feature)     | 機能選択値 | IF番号 | 0       | -        |
+| 0 00 00001    | 0x01 [CLEAR_FEATURE](#clear_feature) | 0          | IF番号 | 0       | -        |
+| 0 00 00001    | 0x03 [SET_FEATURE](#set_feature)     | 0          | IF番号 | 0       | -        |
 | 1 00 00001    | 0x0A [GET_INTERFACE](#get_interface) | 0          | IF番号 | 1       | 代替IF値 |
-| 0 00 00001    | 0x11 [SET_INTERFACE](#set_interface) | 代替設定値 | IF番号 | 0       | -        |
+| 0 00 00001    | 0x11 [SET_INTERFACE](#set_interface) | 代替IF番号 | IF番号 | 0       | -        |
 
 このときの `wIndex` は、上位バイトは予約値で、下位バイト（Bit[7-0]）だけが有効。番号`0`はホスト状態が未設定であることを表す。
 
@@ -229,11 +229,10 @@ void control_request_standard (void) {
 | 0 00 00010    | 0x03 [SET_FEATURE](#set_feature)     | 機能選択値 | エンドポイント番号 | 0       | -                    |
 | 1 00 00010    | 0x12 [SYNCH_FRAME](#synch_frame)     | 0          | エンドポイント番号 | 2       | フレーム番号         |
 
-このときの `wIndex` 指標値 は、エンドポイント番号と方向を指示する。
+このときの `wIndex` 指標値 の下位バイトは、エンドポイント番号と方向を指示する。
 
 | Bit  | Selector | Value | Description        |
 | ---- | -------- | ----- | ------------------ |
-| 15-8 | 予約     | 0     |                    |
 | 7    | 転送方向 | 0     | ホスト⇨装置（OUT） |
 |      |          | 1     | 装置⇨ホスト（IN）  |
 | 6-4  | 予約     | 0     |                    |
@@ -257,6 +256,10 @@ if (bRequest == USB_REQ_GetStatus) {  /* 0x00 */
 
 ### 装置要求での返値
 
+| bmRequestType | bRequest                       | wValue | wIndex | wLength | Data       |
+| ------------- | ------------------------------ | ------ | ------ | ------- | ---------- |
+| 1 00 00000    | 0x00 [GET_STATUS](#get_status) | 0      | 0      | 2       | 装置状態値 |
+
 この要求での返値は、以下のビットフィールドからなる。
 
 | Bit  | Selector      | Value | Description  |
@@ -273,6 +276,10 @@ if (bRequest == USB_REQ_GetStatus) {  /* 0x00 */
 
 ### インターフェース要求での返値
 
+| bmRequestType | bRequest                       | wValue | wIndex | wLength | Data     |
+| ------------- | ------------------------------ | ------ | ------ | ------- | -------- |
+| 1 00 00001    | 0x00 [GET_STATUS](#get_status) | 0      | IF番号 | 2       | IF状態値 |
+
 この要求は将来用に予約されている。要求された場合は（要求インタフェース番号に関わらず）常に 2バイトの `0`を返せば良い。
 
 | Bit  | Selector | Value |
@@ -280,6 +287,10 @@ if (bRequest == USB_REQ_GetStatus) {  /* 0x00 */
 | 15-0 | 予約     | 0     |
 
 ### エンドポイント要求での返値
+
+| bmRequestType | bRequest                       | wValue | wIndex             | wLength | Data                 |
+| ------------- | ------------------------------ | ------ | ------------------ | ------- | -------------------- |
+| 1 00 00010    | 0x00 [GET_STATUS](#get_status) | 0      | エンドポイント番号 | 2       | エンドポイント状態値 |
 
 この要求には、要求されたエンドポイントの活動状態を 最下位 1ビットで返却する。
 
@@ -293,9 +304,13 @@ if (bRequest == USB_REQ_GetStatus) {  /* 0x00 */
 
 ## SET_ADDRESS
 
-この指令は USB装置に 7ビットの USBアドレスを供給する。指示された USBアドレスは次回の（SOFから始まる）通信フレームから使用可能になるため、これを設定反映する前に `ZLP`応答を完遂しなければならない。
+この指令は USB装置に 7ビットの USBアドレスを供給する。指示された USBアドレスは次回の（SOFから始まる）通信フレームから使用可能になるため、これを設定反映する前に `ZLP`応答を完遂しなければならない。初期化時制御エニュメレーションの最初に実行される。
 
 <details>
+
+| bmRequestType | bRequest                         | wValue       | wIndex | wLength | Data |
+| ------------- | -------------------------------- | ------------ | ------ | ------- | ---- |
+| 0 00 00000    | 0x05 [SET_ADDRESS](#set_address) | 装置アドレス | 0      | 0       | -    |
 
 ```cpp
 if (bRequest == USB_REQ_SetAddress) {   /* 0x05 */
@@ -311,13 +326,19 @@ if (bRequest == USB_REQ_SetAddress) {   /* 0x05 */
 
 ## CLEAR_FEATURE
 
-この指令の `wIndex` 指標値 は、以下のように解釈する。そして指定された機能区分を既定状態にリセットする。例えば `ENDPOINT_HALT` 指令ならば、当該エンドポイントの `STALED` や `NAK`応答状態を解除して再度正常応答可能にするということである。
+この指令の `wIndex` 指標値 は、以下のように解釈する。そして指定された機能区分を既定状態にリセットする。例えば `ENDPOINT_HALT` 指令ならば、当該エンドポイントの `STALED` や `NAK`応答状態を解除して再度正常応答可能にするということである。初期化時制御エニュメレーションでは使用されない。
 
 <details>
 
-- 装置要求：常にゼロ - `wValue` のみを使用
-- インターフェース要求：インターフェース番号
-- エンドポイント要求：エンドポイント番号
+| bmRequestType | bRequest                             | wValue     | wIndex             | wLength | Data |
+| ------------- | ------------------------------------ | ---------- | ------------------ | ------- | ---- |
+| 0 00 00000    | 0x01 [CLEAR_FEATURE](#clear_feature) | 機能選択値 | 0                  | 0       | -    |
+| 0 00 00001    | 0x01 [CLEAR_FEATURE](#clear_feature) | 0          | IF番号             | 0       | -    |
+| 0 00 00010    | 0x01 [CLEAR_FEATURE](#clear_feature) | 機能選択値 | エンドポイント番号 | 0       | -    |
+
+- 0x00 - 装置指令：常にゼロ - `wValue` のみを使用
+- 0x01 - インターフェース指令：インターフェース番号
+- 0x02 - エンドポイント指令：エンドポイント番号
 
 ホストに対しては `ZLP` で応答する。
 
@@ -329,15 +350,15 @@ if (bRequest == USB_REQ_ClearFeature) {   /* 0x01 */
 }
 ```
 
-この指令の `wValue` 機能選択値 は、下位バイトを以下のように解釈する。インターフェース要求に対しては常に `0`であるはずだ。
+この指令の `wValue` 機能選択値 は、下位バイトを以下のように解釈する。インターフェース指令に対しては常に `0`であるはずだ。
 
 | wValue.low | Selector             | Target             |
 | ---------- | -------------------- | ------------------ |
-| 0          | ENDPOINT_HALT        | エンドポイント要求 |
-| 1          | DEVICE_REMORE_WAKEUP | 装置要求       |
-| 2          | TEST_MODE            | 装置要求       |
+| 0          | ENDPOINT_HALT        | エンドポイント指令 |
+| 1          | DEVICE_REMORE_WAKEUP | 装置指令           |
+| 2          | TEST_MODE            | 装置指令           |
 
-装置要求での TEST_MODE は、`wValue` 機能選択値 の上位バイトを以下のように解釈する。TEST_MODE は High-Speed 以上の USBデバイス認証試験を行うために、実装が必要とされる。
+装置指令での TEST_MODE は、`wValue` 機能選択値 の上位バイトを以下のように解釈する。TEST_MODE は High-Speed 以上の USBデバイス認証試験を行うために、実装が必要とされる。
 
 | wValue.high | Selector          | Description                             |
 | ----------- | ----------------- | --------------------------------------- |
@@ -361,9 +382,15 @@ if (bRequest == USB_REQ_ClearFeature) {   /* 0x01 */
 
 ## SET_FEATURE
 
-この指令は [CLEAR_FEATURE](#clear_feature) とは逆に、指定の機能区分をそうあるように変更することが期待される。`wIndex` 指標値 と `wValue` 機能選択値 の様式は CLEAR_FEATURE と同じ。
+この指令は [CLEAR_FEATURE](#clear_feature) とは逆に、指定の機能区分をそうあるように変更することが期待される。`wIndex` 指標値 と `wValue` 機能選択値 の様式は CLEAR_FEATURE と同じ。初期化時制御エニュメレーションでは使用されない。
 
 <details>
+
+| bmRequestType | bRequest                         | wValue     | wIndex             | wLength | Data |
+| ------------- | -------------------------------- | ---------- | ------------------ | ------- | ---- |
+| 0 00 00000    | 0x03 [SET_FEATURE](#set_feature) | 機能選択値 | 0                  | 0       | -    |
+| 0 00 00001    | 0x03 [SET_FEATURE](#set_feature) | 0          | IF番号             | 0       | -    |
+| 0 00 00010    | 0x03 [SET_FEATURE](#set_feature) | 機能選択値 | エンドポイント番号 | 0       | -    |
 
 ホストに対しては `ZLP` で応答する。
 
@@ -375,19 +402,23 @@ if (bRequest == USB_REQ_SetFeature) {   /* 0x03 */
 }
 ```
 
-- インターフェース要求に対する指令は、当該インターフェース番号を新たな既定値として有効にすることを求める。現在選択されている当該インタフェース状態は インターフェース要求の [GET_STATUS](#get_status) で取得される。これは前述のように普通は常に `0` である。
-- エンドポイント要求に対する ENDPOINT_HALT 指令は、[CLEAR_FEATURE](#clear_feature) 指令がなされるまで、当該エンドポイントを通信不可（停止）に維持すべきだ。現在の当該エンドポイント状態は エンドポイント要求の [GET_STATUS](#get_status) で取得される。実際には停止状態のエンドポイントに対して ホスト側は何もしてこなくなるので、装置側は何の対応もしなくても問題はない。
-- 装置要求に対する DEVICE_REMORE_WAKEUP 指令は、装置の遠隔起動機能を有効にする。現在の装置状態は 装置要求の [GET_STATUS](#get_status) で取得される。実際には（装置側が REMORE_WAKEUP に対応していてもいなくても）何の対応もしなくても実害はない。
-- 装置要求に対する TEST_MODE 指令は、[CLEAR_FEATURE](#clear_feature) 指令が指示されるまで（あるいは別の TEST_MODE 状態に変更されるまで）装置を指示された状態で維持すべきだ。これは前述したように Low/Full-Speed 装置では実装されていなくても支障はなく、単に無視してよい。
-- 装置要求に対する [CLEAR_FEATURE](#clear_feature) 指令の `wValue == 0` セレクタは、TEST_MODE 終了と解釈してよい。
+- インターフェース指令は、当該インターフェース番号を新たな既定値として有効にすることを求める。現在選択されている当該インタフェース状態は インターフェース要求の [GET_STATUS](#get_status) で取得される。これは前述のように普通は常に `0` である。
+- エンドポイント指令に対する ENDPOINT_HALT 機能選択は、[CLEAR_FEATURE](#clear_feature) 指令がなされるまで、当該エンドポイントを通信不可（停止）に維持すべきだ。現在の当該エンドポイント状態は エンドポイント要求の [GET_STATUS](#get_status) で取得される。実際には停止状態のエンドポイントに対して ホスト側は何もしてこなくなるので、装置側は何の対応もしなくても問題はない。
+- 装置指令に対する DEVICE_REMORE_WAKEUP 機能選択は、装置の遠隔起動機能を有効にする。現在の装置状態は 装置要求の [GET_STATUS](#get_status) で取得される。実際には（装置側が REMORE_WAKEUP に対応していてもいなくても）何の対応もしなくても実害はない。
+- 装置指令に対する TEST_MODE 機能選択は、[CLEAR_FEATURE](#clear_feature) 指令が指示されるまで（あるいは別の TEST_MODE 状態に変更されるまで）装置を指示された状態で維持すべきだ。これは前述したように Low/Full-Speed 装置では実装されていなくても支障はなく、単に無視してよい。
+- 装置指令に対する [CLEAR_FEATURE](#clear_feature) 指令の `wValue == 0` セレクタは、TEST_MODE 終了と見做してよい。
 
 </details>
 
 ## GET_CONFIGURATION
 
-この 装置要求 には、`0x00` 以外の 現在選択されている 構成番号 を 1バイトで返さなければならない。
+この 装置要求 には、`0x00` 以外の 現在選択されている 構成番号 を 1バイトで返さなければならない。初期化時制御エニュメレーションでは使用されない。
 
 <details>
+
+| bmRequestType | bRequest                                     | wValue | wIndex | wLength | Data     |
+| ------------- | -------------------------------------------- | ------ | ------ | ------- | -------- |
+| 1 00 00000    | 0x08 [GET_CONFIGURATION](#get_configuration) | 0      | 0      | 1       | 構成番号 |
 
 ```cpp
 if (bRequest == USB_REQ_GetConfiguration) {  /* 0x08 */
@@ -401,20 +432,26 @@ if (bRequest == USB_REQ_GetConfiguration) {  /* 0x08 */
 | --- | -------- | --------- |
 | 7-0 | 構成番号 | 0x01-0xFF |
 
+- 構成番号（Index）`0x00` は有効な値だが、採番として好ましくはない。
+
 </details>
 
 ## SET_CONFIGURATION
 
-この 装置指令 は、`0x00` 以外の 構成番号 が `wValue` の下位バイトに指定される。`wIndex` には 常に `0` が指定される。
+この 装置指令 は、`0x00` 以外の 構成番号 が `wValue` の下位バイトに指定される。`wIndex` には 常に `0` が指定される。初期化時制御エニュメレーション手順の最後で、必ず 1回実行される。
 
 <details>
+
+| bmRequestType | bRequest                                     | wValue   | wIndex | wLength | Data |
+| ------------- | -------------------------------------------- | -------- | ------ | ------- | ---- |
+| 0 00 00000    | 0x09 [SET_CONFIGURATION](#set_configuration) | 構成番号 | 0      | 0       | -    |
 
 ホストに対しては `ZLP` で応答する。
 
 ```cpp
 if (bRequest == USB_REQ_SetConfiguration) {  /* 0x09 */
   EP0_IN.CNT = 0;
-  set_configuration((uint8_t)EP0_SETUP.wValue);
+  change_configuration((uint8_t)EP0_SETUP.wValue);
   EP0_IN_flush();
 }
 ```
@@ -427,9 +464,13 @@ if (bRequest == USB_REQ_SetConfiguration) {  /* 0x09 */
 
 ## GET_INTERFACE
 
-この インターフェース要求 には、`0x00` 以外の（現在有効である）インターフェース番号 を 1バイトで返さなければならない。`wValue` には 常に `0` が指定される。
+この インターフェース要求 には、`0x00` 以外の（現在有効である）インターフェース番号 を 1バイトで返さなければならない。`wValue` には 常に `0` が指定される。初期化時制御エニュメレーションでは使用されない。
 
 <details>
+
+| bmRequestType | bRequest                             | wValue | wIndex | wLength | Data     |
+| ------------- | ------------------------------------ | ------ | ------ | ------- | -------- |
+| 1 00 00001    | 0x0A [GET_INTERFACE](#get_interface) | 0      | IF番号 | 1       | 代替IF値 |
 
 ```cpp
 if (bRequest == USB_REQ_GetInterface) {   /* 0x0A */
@@ -439,40 +480,54 @@ if (bRequest == USB_REQ_GetInterface) {   /* 0x0A */
 }
 ```
 
-| Bit | Selector             | wIndex    |
+| Bit | Selector             | Data      |
 | --- | -------------------- | --------- |
 | 7-0 | インターフェース番号 | 0x01-0xFF |
+
+インターフェース番号（Index）`0x00` は有効な値だが、採番として好ましくはない。
 
 </details>
 
 ## SET_INTERFACE
 
-この インターフェース指令 は、`wIndex` の下位バイトに インターフェース番号 が、下位バイトに 代替インタフェース番号 が指定される。これらは インターフェース記述子の [bInterfaceNumber](#binterfacenumber) と [bAlternateSetting](#balternatesetting) を反映している。
+この インターフェース指令 は、`wIndex` の下位バイトには インターフェース番号 が、`wValue`の下位バイトには 代替インタフェース番号 が指定される。これらは インターフェース記述子の [bInterfaceNumber](#binterfacenumber) と [bAlternateSetting](#balternatesetting) を反映している。初期化時制御エニュメレーションでは使用されない。
 
 <details>
+
+| bmRequestType | bRequest                             | wValue     | wIndex | wLength | Data |
+| ------------- | ------------------------------------ | ---------- | ------ | ------- | ---- |
+| 0 00 00001    | 0x11 [SET_INTERFACE](#set_interface) | 代替IF番号 | IF番号 | 0       | -    |
+
+| Bit | Selector             | Data      |
+| --- | -------------------- | --------- |
+| 7-0 | インターフェース番号 | 0x01-0xFF |
 
 ホストに対しては `ZLP` で応答する。
 
 ```cpp
 if (bRequest == USB_REQ_SetInterface) {   /* 0x0B */
   EP0_IN.CNT = 0;
-  set_interface((uint8_t)EP0_SETUP.wIndex, (uint8_t)EP0_SETUP.wValue);
+  change_interface((uint8_t)EP0_SETUP.wIndex, (uint8_t)EP0_SETUP.wValue);
   EP0_IN_flush();
 }
 ```
 
-| Bit  | Selector                 | wIndex    |
-| ---- | ------------------------ | --------- |
-| 15-8 | 代替インターフェース番号 | 0x01-0xFF |
-| 7-0  | インターフェース番号     | 0x01-0xFF |
+期待される動作は、`wIndex` で指定されたインターフェースを、`wValue` で指定されたインターフェースへ切り替えることである。
+
+- ふたつの インターフェース記述子 `A`、`B` の設定が、それぞれ `A:B`、`B:A` であるなら、交互切替ができることになる。これが一般的。
+- みっつ以上の インターフェース記述子で `A:B`、`B:C`、`C:A` 等と設定すると、循環切り替えもできる。 
 
 </details>
 
 ## SYNCH_FRAME
 
-この エンドポイント要求 は、Isochronous 転送形態でのみ実装する必要がある。`wIndex` で示されるエンドポイントの、最新のフレーム番号（実際は 12ビットのみ有効）を 2バイトで返さなければならない。
+この エンドポイント要求 は、Isochronous 転送形態でのみ実装する必要がある。`wIndex` で示されるエンドポイントの、最新のフレーム番号（実際は 12ビットのみ有効）を 2バイトで返さなければならない。初期化時制御エニュメレーションでは使用されない。
 
 <details>
+
+| bmRequestType | bRequest                         | wValue | wIndex             | wLength | Data         |
+| ------------- | -------------------------------- | ------ | ------------------ | ------- | ------------ |
+| 1 00 00010    | 0x12 [SYNCH_FRAME](#synch_frame) | 0      | エンドポイント番号 | 2       | フレーム番号 |
 
 ```cpp
 if (bRequest == USB_REQ_SynchFrame) {   /* 0x0C */
@@ -492,9 +547,15 @@ if (bRequest == USB_REQ_SynchFrame) {   /* 0x0C */
 
 ## SET_DESCRIPTOR
 
-この 装置指令は、`wIndex` と `wValue` で指定される構成記述（ディスクリプタ）を、`wLength` の長さを持つ `Data` で上書きすることを求める。用途としては、マウスの分解能変更や、キーボードの配列変更がありうる。構成記述が読み出し専用の装置では無視するしかないので、`ZLP`で応答する。
+この 装置指令は、`wIndex` と `wValue` で指定される構成記述（ディスクリプタ）を、`wLength` の長さを持つ `Data` で上書きすることを求める。用途としては、マウスの分解能変更や、キーボードの配列変更がありうる。初期化時制御エニュメレーションでは使用されない。
 
 <details>
+
+| bmRequestType | bRequest                               | wValue              | wIndex        | wLength | Data     |
+| ------------- | -------------------------------------- | ------------------- | ------------- | ------- | -------- |
+| 0 00 00000    | 0x07 [SET_DESCRIPTOR](#set_descriptor) | 記述子種別/指標番号 | 0または言語ID | *       | 記述内容 |
+
+構成記述が読み出し専用の装置では無視するしかないので、`ZLP`で応答する。
 
 ```cpp
 if (bRequest == USB_REQ_SetDescriptor) {  /* 0x07 */
@@ -507,6 +568,10 @@ if (bRequest == USB_REQ_SetDescriptor) {  /* 0x07 */
 
 ## GET_DESCRIPTOR
 
-この 装置要求は、さまざまな構成記述子（ディスクリプタ）の返答を要求する。USB エニュメレーションの根幹。
+この 装置要求は、さまざまな構成記述子（ディスクリプタ）の返答を要求する。制御エニュメレーションの根幹。
+
+| bmRequestType | bRequest                               | wValue              | wIndex        | wLength | Data     |
+| ------------- | -------------------------------------- | ------------------- | ------------- | ------- | -------- |
+| 1 00 00000    | 0x06 [GET_DESCRIPTOR](#get_descriptor) | 記述子種別/指標番号 | 0または言語ID | *       | 記述内容 |
 
 詳細は別項。*⇨* [*USB 記述子*](USB_Descriptor)

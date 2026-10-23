@@ -12,6 +12,10 @@
 
 <details>
 
+| bmRequestType | bRequest                               | wValue              | wIndex        | wLength | Data     |
+| ------------- | -------------------------------------- | ------------------- | ------------- | ------- | -------- |
+| 1 00 00000    | 0x06 [GET_DESCRIPTOR](#get_descriptor) | 記述子種別/指標番号 | 0または言語ID | *       | 記述内容 |
+
 `wLength` は、実際の 装置構成記述子 の大きさも少ないことがありうる。その際は 装置構成記述子 の先頭から、指定された長さだけを返答しなければならない。
 
 ```cpp
@@ -259,7 +263,7 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 
 ### bConfigurationValue
 
-この構成を特定する指標番号。採番は 0x00 以外は実装都合で良い。
+この構成を特定する指標番号。採番は 0x00 以外の実装都合で良い。
 
 指標番号は必ずしも連番である必要はない。例えば [bDescriptorType](#bdescriptortype) や [bString](#bstring) で使用されない空番に指標番号を割り当てると、すべての記述子を単一のアドレス参照テーブルで列挙して管理（memcpyで複写等）することが容易になる。
 
@@ -295,7 +299,7 @@ USB 2.0 までは、装置の バス給電での最大要求電流を 2mA 単位
 以下の例は CDCクラス装置 列挙の様子である。
 
 ```
-RQ=00:05:0009:0000:0000           SET_ADDRESS (#9)
+RQ=00:05:0009:0000:0000           SET_ADDRESS (#9)      ;Start Enumeration
 
 RQ=80:06:0100:0000:0008           GET_DESCRIPTOR  DEVICE
  D=12:01:0200:02:00:00:40          DEVICE (2.0)         ;Device Descriptor (Head)
@@ -305,10 +309,10 @@ RQ=80:06:0100:0000:0012           GET_DESCRIPTOR  DEVICE
    04D8:0B15:0010:01:02:03:01      USBID=04D8:0B15, v0.10
 
 RQ=80:06:0200:0000:0009           GET_DESCRIPTOR  CONFIGURATION (0)
- D=09:02:0046:02:01:00:00:32        CONFIGURATION (0)   ;Configuration Descriptor
+ D=09:02:0046:02:01:00:00:32        CONFIGURATION (1)   ;Configuration Descriptor
          ^^^^      ____                                 ;wTotalLength (70)
 RQ=80:06:0200:0000:0046           GET_DESCRIPTOR  CONFIGURATION (0)
- D=09:02:0046:02:01:00:00:32        CONFIGURATION (0)   ;Configuration Descriptor (General)
+ D=09:02:0046:02:01:00:00:32        CONFIGURATION (1)   ;Configuration Descriptor (General)
    08:0B:01:02:02:02:01:00          INTERFACE_ASSOCIATION (CDC) ;in 2 Interface, First 1
    09:04:01:00:01:02:02:01:00       INTERFACE (1)       ;CCI Interface Set
    05:24:00:10:00                     CS_INTERFACE (0)  ;Header Functional Descriptor
@@ -318,6 +322,8 @@ RQ=80:06:0200:0000:0046           GET_DESCRIPTOR  CONFIGURATION (0)
    09:04:02:00:02:0A:00:00:00       INTERFACE (2)       ;DCI Interface Set
    07:05:02:02:40:00:00               ENDPOINT #02 Bulk ;DataOut Endpoint
    07:05:82:02:40:00:00               ENDPOINT #82 Bulk ;DataIn Endpoint
+
+RQ=00:09:0001:0000:0000           SET_CONFIGURATION (1) ;End Enumeration
 ```
 
 - CDC - *Communication Device Class*
