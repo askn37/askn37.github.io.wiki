@@ -5,6 +5,7 @@
 - [USB 記述子](USB_Descriptor)
 - クラス別詳細
   - [USB HIDクラス記述子](USB_HID_Class)
+  - [USB CDC-ACM記述子](USB_CDC_ACM_Class)
 
 ## USB周辺機能の制御
 
@@ -834,11 +835,11 @@ $ ls -1 /dev/cu.*
 - [USB2.0概説](https://avr.jp/user/EC/PDF/USBspcs.pdf) - 日本語訳PDF / avr.jp
 - [XMEGA AU手引書](https://avr.jp/user/DS/PDF/xmegaAU.pdf) - 日本語訳PDF / avr.jp ：AVR-DUと同一ではないが USB周辺機能が似ている
 - [AVR® DU Product Family](https://www.microchip.com/en-us/products/microcontrollers-and-microprocessors/8-bit-mcus/avr-mcus/avr-du) - 製品情報 / microchip.com
+- [Microchip PIC & AVR Solutions](https://github.com/microchip-pic-avr-solutions) / Github
 
-- USB協会
+- [USB協会](https://usb.org/)
   - [Class definitions for Communication Devices 1.2](https://www.usb.org/document-library/class-definitions-communication-devices-12)
   - [Device Class Definition for HID 1.11](https://usb.org/document-library/device-class-definition-hid-111)
-  - [HID Descriptor Tool](https://usb.org/document-library/hid-descriptor-tool)
   - [Printer Device Class Document 1.1](https://usb.org/document-library/printer-device-class-document-11)
   - [Mass Storage Bulk Only 1.0](https://usb.org/document-library/mass-storage-bulk-only-10)
 

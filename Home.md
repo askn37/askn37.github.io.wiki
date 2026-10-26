@@ -117,7 +117,7 @@ __警告: Arduino互換APIは提供されない。__
   - [AVR-LIBC ヘッダーファイル要約](AVR_LIBC_Header)
   - [ADC 設定テンプレート](ADC_Template)
   - [CCL注文論理回路応用例](CCL_LUT)
-  - [DCDCコンバーター](DCDC_Converter) :new:
+  - [DCDCコンバーター](DCDC_Converter)
   - [タイマー設定テンプレート](Timer_Template)
   - [USART 分数ボーレート発生器](USART_BAUD)
   - **USB Control for AVR-DU**
@@ -126,6 +126,7 @@ __警告: Arduino互換APIは提供されない。__
     - [USB 記述子](USB_Descriptor)
     - クラス別詳細
       - [USB HIDクラス](USB_HID_Class)
+      - [USB CDC-ACM記述子](USB_CDC_ACM_Class) :new:
 - __Appendix__
   - [modernAVR 周辺機能比較一覧](Peripheral)
   - [ICSPコネクタ端子配列](ICSP_Connector)

@@ -5,6 +5,7 @@
 - [USB 記述子](USB_Descriptor)
 - クラス別詳細
   - [USB HIDクラス記述子](USB_HID_Class)
+  - [USB CDC-ACM記述子](USB_CDC_ACM_Class)
 
 初期化時制御エニュメレーション（列挙）の流れ。USBホストから見て；
 
@@ -41,19 +42,19 @@ typedef struct {
 
 `bmRequestType` 要求種別 は 1+2+5 ビットのフィールドからなる。
 
-| Bit | Selector | Value                        | Description     |
-| --- | -------- | ---------------------------- | --------------- |
-| 7   | 転送方向 | 0                            | ホスト⇨装置指令 |
-|     |          | 1 USB_REQTYPE_DIRECTION_bm   | 装置⇨ホスト要求 |
-| 6,5 | 種別     | 0 USB_REQTYPE_STANDARD_gc    | Standard        |
-|     |          | 1 USB_REQTYPE_CLASS_gc       | Class           |
-|     |          | 2 USB_REQTYPE_VENDOR_gc      | Vendor          |
-|     |          | 3                            | 予約            |
-| 4-0 | 受取先   | 0 USB_RECIPIENT_DEVICE_gc    | Device          |
-|     |          | 1 USB_RECIPIENT_INTERFACE_gc | Interface       |
-|     |          | 2 USB_RECIPIENT_ENDPOINT_gc  | Endpoint        |
-|     |          | 3 USB_RECIPIENT_OTHER_gc     | Other           |
-|     |          | 4-31                         | 予約            |
+| Bit | Selector | Value | Symbol                     | Description     |
+| --- | -------- | ----- | -------------------------- | --------------- |
+| 7   | 転送方向 | 0     |                            | ホスト⇨装置指令 |
+|     |          | 1     | USB_REQTYPE_DIRECTION_bm   | 装置⇨ホスト要求 |
+| 6,5 | 種別     | 0     | USB_REQTYPE_STANDARD_gc    | Standard        |
+|     |          | 1     | USB_REQTYPE_CLASS_gc       | Class           |
+|     |          | 2     | USB_REQTYPE_VENDOR_gc      | Vendor          |
+|     |          | 3     |                            | 予約            |
+| 4-0 | 受取先   | 0     | USB_RECIPIENT_DEVICE_gc    | Device          |
+|     |          | 1     | USB_RECIPIENT_INTERFACE_gc | Interface       |
+|     |          | 2     | USB_RECIPIENT_ENDPOINT_gc  | Endpoint        |
+|     |          | 3     | USB_RECIPIENT_OTHER_gc     | Other           |
+|     |          | 4-31  |                            | 予約            |
 
 転送方向が `1`であれば、`wLength` で示されたバイト数の `DATA`応答を、ホストに返さなければならない。そうでなければ `ZLP`（ゼロ長応答）を返すことで 1パケットのトランザクションを完了する。
 
@@ -180,16 +181,16 @@ void control_request_standard (void) {
 
 <details>
 
-| bmRequestType | bRequest                                     | wValue            | wIndex        | wLength | Data       |
-| ------------- | -------------------------------------------- | ----------------- | ------------- | ------- | ---------- |
-| 1 00 00000    | 0x00 [GET_STATUS](#get_status)               | 0                 | 0             | 2       | 装置状態値 |
-| 0 00 00000    | 0x01 [CLEAR_FEATURE](#clear_feature)         | 機能選択値        | 0             | 0       | -          |
-| 0 00 00000    | 0x03 [SET_FEATURE](#set_feature)             | 機能選択値        | 0             | 0       | -          |
-| 0 00 00000    | 0x05 [SET_ADDRESS](#set_address)             | 装置アドレス      | 0             | 0       | -          |
-| 1 00 00000    | 0x06 [GET_DESCRIPTOR](#get_descriptor)       | 記述子種別/指標番号 | 0または言語ID | *       | 記述内容   |
-| 0 00 00000    | 0x07 [SET_DESCRIPTOR](#set_descriptor)       | 記述子種別/指標番号 | 0または言語ID | *       | 記述内容   |
-| 1 00 00000    | 0x08 [GET_CONFIGURATION](#get_configuration) | 0                 | 0             | 1       | 構成番号   |
-| 0 00 00000    | 0x09 [SET_CONFIGURATION](#set_configuration) | 構成番号          | 0             | 0       | -          |
+| Device Request                          | bmRequestType | bRequest | wValue              | wIndex        | wLength | Data       |
+| --------------------------------------- | ------------- | -------- | ------------------- | ------------- | ------- | ---------- |
+| [GET_STATUS](#get_status)               | 1 00 00000    | 0x00     | 0                   | 0             | 2       | 装置状態値 |
+| [CLEAR_FEATURE](#clear_feature)         | 0 00 00000    | 0x01     | 機能選択値          | 0             | 0       | -          |
+| [SET_FEATURE](#set_feature)             | 0 00 00000    | 0x03     | 機能選択値          | 0             | 0       | -          |
+| [SET_ADDRESS](#set_address)             | 0 00 00000    | 0x05     | 装置アドレス        | 0             | 0       | -          |
+| [GET_DESCRIPTOR](#get_descriptor)       | 1 00 00000    | 0x06     | 記述子種別/指標番号 | 0または言語ID | *       | 記述内容   |
+| [SET_DESCRIPTOR](#set_descriptor)       | 0 00 00000    | 0x07     | 記述子種別/指標番号 | 0または言語ID | *       | 記述内容   |
+| [GET_CONFIGURATION](#get_configuration) | 1 00 00000    | 0x08     | 0                   | 0             | 1       | 構成番号   |
+| [SET_CONFIGURATION](#set_configuration) | 0 00 00000    | 0x09     | 構成番号            | 0             | 0       | -          |
 
 </details>
 
@@ -199,13 +200,13 @@ void control_request_standard (void) {
 
 <details>
 
-| bmRequestType | bRequest                             | wValue     | wIndex | wLength | Data     |
-| ------------- | ------------------------------------ | ---------- | ------ | ------- | -------- |
-| 1 00 00001    | 0x00 [GET_STATUS](#get_status)       | 0          | IF番号 | 2       | IF状態値 |
-| 0 00 00001    | 0x01 [CLEAR_FEATURE](#clear_feature) | 0          | IF番号 | 0       | -        |
-| 0 00 00001    | 0x03 [SET_FEATURE](#set_feature)     | 0          | IF番号 | 0       | -        |
-| 1 00 00001    | 0x0A [GET_INTERFACE](#get_interface) | 0          | IF番号 | 1       | 代替IF値 |
-| 0 00 00001    | 0x11 [SET_INTERFACE](#set_interface) | 代替IF番号 | IF番号 | 0       | -        |
+| Interface Request               | bmRequestType | bRequest | wValue     | wIndex | wLength | Data     |
+| ------------------------------- | ------------- | -------- | ---------- | ------ | ------- | -------- |
+| [GET_STATUS](#get_status)       | 1 00 00001    | 0x00     | 0          | IF番号 | 2       | IF状態値 |
+| [CLEAR_FEATURE](#clear_feature) | 0 00 00001    | 0x01     | 0          | IF番号 | 0       | -        |
+| [SET_FEATURE](#set_feature)     | 0 00 00001    | 0x03     | 0          | IF番号 | 0       | -        |
+| [GET_INTERFACE](#get_interface) | 1 00 00001    | 0x0A     | 0          | IF番号 | 1       | 代替IF値 |
+| [SET_INTERFACE](#set_interface) | 0 00 00001    | 0x11     | 代替IF番号 | IF番号 | 0       | -        |
 
 このときの `wIndex` は、上位バイトは予約値で、下位バイト（Bit[7-0]）だけが有効。番号`0`はホスト状態が未設定であることを表す。
 
@@ -222,12 +223,12 @@ void control_request_standard (void) {
 
 <details>
 
-| bmRequestType | bRequest                             | wValue     | wIndex             | wLength | Data                 |
-| ------------- | ------------------------------------ | ---------- | ------------------ | ------- | -------------------- |
-| 1 00 00010    | 0x00 [GET_STATUS](#get_status)       | 0          | エンドポイント番号 | 2       | エンドポイント状態値 |
-| 0 00 00010    | 0x01 [CLEAR_FEATURE](#clear_feature) | 機能選択値 | エンドポイント番号 | 0       | -                    |
-| 0 00 00010    | 0x03 [SET_FEATURE](#set_feature)     | 機能選択値 | エンドポイント番号 | 0       | -                    |
-| 1 00 00010    | 0x12 [SYNCH_FRAME](#synch_frame)     | 0          | エンドポイント番号 | 2       | フレーム番号         |
+| Endpoint Request                | bmRequestType | bRequest | wValue     | wIndex | wLength | Data                 |
+| ------------------------------- | ------------- | -------- | ---------- | ------ | ------- | -------------------- |
+| [GET_STATUS](#get_status)       | 1 00 00010    | 0x00     | 0          | EP番号 | 2       | エンドポイント状態値 |
+| [CLEAR_FEATURE](#clear_feature) | 0 00 00010    | 0x01     | 機能選択値 | EP番号 | 0       | -                    |
+| [SET_FEATURE](#set_feature)     | 0 00 00010    | 0x03     | 機能選択値 | EP番号 | 0       | -                    |
+| [SYNCH_FRAME](#synch_frame)     | 1 00 00010    | 0x12     | 0          | EP番号 | 2       | フレーム番号         |
 
 このときの `wIndex` 指標値 の下位バイトは、エンドポイント番号と方向を指示する。
 
@@ -256,9 +257,9 @@ if (bRequest == USB_REQ_GetStatus) {  /* 0x00 */
 
 ### 装置要求での返値
 
-| bmRequestType | bRequest                       | wValue | wIndex | wLength | Data       |
-| ------------- | ------------------------------ | ------ | ------ | ------- | ---------- |
-| 1 00 00000    | 0x00 [GET_STATUS](#get_status) | 0      | 0      | 2       | 装置状態値 |
+| Device Request            | bmRequestType | bRequest | wValue | wIndex | wLength | Data       |
+| ------------------------- | ------------- | -------- | ------ | ------ | ------- | ---------- |
+| [GET_STATUS](#get_status) | 1 00 00000    | 0x00     | 0      | 0      | 2       | 装置状態値 |
 
 この要求での返値は、以下のビットフィールドからなる。
 
@@ -276,9 +277,9 @@ if (bRequest == USB_REQ_GetStatus) {  /* 0x00 */
 
 ### インターフェース要求での返値
 
-| bmRequestType | bRequest                       | wValue | wIndex | wLength | Data     |
-| ------------- | ------------------------------ | ------ | ------ | ------- | -------- |
-| 1 00 00001    | 0x00 [GET_STATUS](#get_status) | 0      | IF番号 | 2       | IF状態値 |
+| Interface Request         | bmRequestType | bRequest | wValue | wIndex | wLength | Data     |
+| ------------------------- | ------------- | -------- | ------ | ------ | ------- | -------- |
+| [GET_STATUS](#get_status) | 1 00 00001    | 0x00     | 0      | IF番号 | 2       | IF状態値 |
 
 この要求は将来用に予約されている。要求された場合は（要求インタフェース番号に関わらず）常に 2バイトの `0`を返せば良い。
 
@@ -288,9 +289,9 @@ if (bRequest == USB_REQ_GetStatus) {  /* 0x00 */
 
 ### エンドポイント要求での返値
 
-| bmRequestType | bRequest                       | wValue | wIndex             | wLength | Data                 |
-| ------------- | ------------------------------ | ------ | ------------------ | ------- | -------------------- |
-| 1 00 00010    | 0x00 [GET_STATUS](#get_status) | 0      | エンドポイント番号 | 2       | エンドポイント状態値 |
+| Endpoint Request          | bmRequestType | bRequest | wValue | wIndex | wLength | Data                 |
+| ------------------------- | ------------- | -------- | ------ | ------ | ------- | -------------------- |
+| [GET_STATUS](#get_status) | 1 00 00010    | 0x00     | 0      | EP番号 | 2       | エンドポイント状態値 |
 
 この要求には、要求されたエンドポイントの活動状態を 最下位 1ビットで返却する。
 
@@ -308,9 +309,9 @@ if (bRequest == USB_REQ_GetStatus) {  /* 0x00 */
 
 <details>
 
-| bmRequestType | bRequest                         | wValue       | wIndex | wLength | Data |
-| ------------- | -------------------------------- | ------------ | ------ | ------- | ---- |
-| 0 00 00000    | 0x05 [SET_ADDRESS](#set_address) | 装置アドレス | 0      | 0       | -    |
+| Device Request              | bmRequestType | bRequest | wValue       | wIndex | wLength | Data |
+| --------------------------- | ------------- | -------- | ------------ | ------ | ------- | ---- |
+| [SET_ADDRESS](#set_address) | 0 00 00000    | 0x05     | 装置アドレス | 0      | 0       | -    |
 
 ```cpp
 if (bRequest == USB_REQ_SetAddress) {   /* 0x05 */
@@ -330,11 +331,11 @@ if (bRequest == USB_REQ_SetAddress) {   /* 0x05 */
 
 <details>
 
-| bmRequestType | bRequest                             | wValue     | wIndex             | wLength | Data |
-| ------------- | ------------------------------------ | ---------- | ------------------ | ------- | ---- |
-| 0 00 00000    | 0x01 [CLEAR_FEATURE](#clear_feature) | 機能選択値 | 0                  | 0       | -    |
-| 0 00 00001    | 0x01 [CLEAR_FEATURE](#clear_feature) | 0          | IF番号             | 0       | -    |
-| 0 00 00010    | 0x01 [CLEAR_FEATURE](#clear_feature) | 機能選択値 | エンドポイント番号 | 0       | -    |
+| Request                         | bmRequestType | bRequest | wValue     | wIndex | wLength | Data |
+| ------------------------------- | ------------- | -------- | ---------- | ------ | ------- | ---- |
+| [CLEAR_FEATURE](#clear_feature) | 0 00 00000    | 0x01     | 機能選択値 | 0      | 0       | -    |
+| [CLEAR_FEATURE](#clear_feature) | 0 00 00001    | 0x01     | 0          | IF番号 | 0       | -    |
+| [CLEAR_FEATURE](#clear_feature) | 0 00 00010    | 0x01     | 機能選択値 | EP番号 | 0       | -    |
 
 - 0x00 - 装置指令：常にゼロ - `wValue` のみを使用
 - 0x01 - インターフェース指令：インターフェース番号
@@ -386,11 +387,11 @@ if (bRequest == USB_REQ_ClearFeature) {   /* 0x01 */
 
 <details>
 
-| bmRequestType | bRequest                         | wValue     | wIndex             | wLength | Data |
-| ------------- | -------------------------------- | ---------- | ------------------ | ------- | ---- |
-| 0 00 00000    | 0x03 [SET_FEATURE](#set_feature) | 機能選択値 | 0                  | 0       | -    |
-| 0 00 00001    | 0x03 [SET_FEATURE](#set_feature) | 0          | IF番号             | 0       | -    |
-| 0 00 00010    | 0x03 [SET_FEATURE](#set_feature) | 機能選択値 | エンドポイント番号 | 0       | -    |
+| Request                     | bmRequestType | bRequest | wValue     | wIndex | wLength | Data |
+| --------------------------- | ------------- | -------- | ---------- | ------ | ------- | ---- |
+| [SET_FEATURE](#set_feature) | 0 00 00000    | 0x03     | 機能選択値 | 0      | 0       | -    |
+| [SET_FEATURE](#set_feature) | 0 00 00001    | 0x03     | 0          | IF番号 | 0       | -    |
+| [SET_FEATURE](#set_feature) | 0 00 00010    | 0x03     | 機能選択値 | EP番号 | 0       | -    |
 
 ホストに対しては `ZLP` で応答する。
 
@@ -416,9 +417,9 @@ if (bRequest == USB_REQ_SetFeature) {   /* 0x03 */
 
 <details>
 
-| bmRequestType | bRequest                                     | wValue | wIndex | wLength | Data     |
-| ------------- | -------------------------------------------- | ------ | ------ | ------- | -------- |
-| 1 00 00000    | 0x08 [GET_CONFIGURATION](#get_configuration) | 0      | 0      | 1       | 構成番号 |
+| Device Request                          | bmRequestType | bRequest | wValue | wIndex | wLength | Data     |
+| --------------------------------------- | ------------- | -------- | ------ | ------ | ------- | -------- |
+| [GET_CONFIGURATION](#get_configuration) | 1 00 00000    | 0x08     | 0      | 0      | 1       | 構成番号 |
 
 ```cpp
 if (bRequest == USB_REQ_GetConfiguration) {  /* 0x08 */
@@ -442,9 +443,9 @@ if (bRequest == USB_REQ_GetConfiguration) {  /* 0x08 */
 
 <details>
 
-| bmRequestType | bRequest                                     | wValue   | wIndex | wLength | Data |
-| ------------- | -------------------------------------------- | -------- | ------ | ------- | ---- |
-| 0 00 00000    | 0x09 [SET_CONFIGURATION](#set_configuration) | 構成番号 | 0      | 0       | -    |
+| Device Request                          | bmRequestType | bRequest | wValue   | wIndex | wLength | Data |
+| --------------------------------------- | ------------- | -------- | -------- | ------ | ------- | ---- |
+| [SET_CONFIGURATION](#set_configuration) | 0 00 00000    | 0x09     | 構成番号 | 0      | 0       | -    |
 
 ホストに対しては `ZLP` で応答する。
 
@@ -468,9 +469,9 @@ if (bRequest == USB_REQ_SetConfiguration) {  /* 0x09 */
 
 <details>
 
-| bmRequestType | bRequest                             | wValue | wIndex | wLength | Data     |
-| ------------- | ------------------------------------ | ------ | ------ | ------- | -------- |
-| 1 00 00001    | 0x0A [GET_INTERFACE](#get_interface) | 0      | IF番号 | 1       | 代替IF値 |
+| Interface Request               | bmRequestType | bRequest | wValue | wIndex | wLength | Data     |
+| ------------------------------- | ------------- | -------- | ------ | ------ | ------- | -------- |
+| [GET_INTERFACE](#get_interface) | 1 00 00001    | 0x0A     | 0      | IF番号 | 1       | 代替IF値 |
 
 ```cpp
 if (bRequest == USB_REQ_GetInterface) {   /* 0x0A */
@@ -494,9 +495,9 @@ if (bRequest == USB_REQ_GetInterface) {   /* 0x0A */
 
 <details>
 
-| bmRequestType | bRequest                             | wValue     | wIndex | wLength | Data |
-| ------------- | ------------------------------------ | ---------- | ------ | ------- | ---- |
-| 0 00 00001    | 0x11 [SET_INTERFACE](#set_interface) | 代替IF番号 | IF番号 | 0       | -    |
+| Interface Request               | bmRequestType | bRequest | wValue     | wIndex | wLength | Data |
+| ------------------------------- | ------------- | -------- | ---------- | ------ | ------- | ---- |
+| [SET_INTERFACE](#set_interface) | 0 00 00001    | 0x11     | 代替IF番号 | IF番号 | 0       | -    |
 
 | Bit | Selector             | Data      |
 | --- | -------------------- | --------- |
@@ -525,9 +526,9 @@ if (bRequest == USB_REQ_SetInterface) {   /* 0x0B */
 
 <details>
 
-| bmRequestType | bRequest                         | wValue | wIndex             | wLength | Data         |
-| ------------- | -------------------------------- | ------ | ------------------ | ------- | ------------ |
-| 1 00 00010    | 0x12 [SYNCH_FRAME](#synch_frame) | 0      | エンドポイント番号 | 2       | フレーム番号 |
+| Endpoint Request            | bmRequestType | bRequest | wValue | wIndex | wLength | Data         |
+| --------------------------- | ------------- | -------- | ------ | ------ | ------- | ------------ |
+| [SYNCH_FRAME](#synch_frame) | 1 00 00010    | 0x12     | 0      | EP番号 | 2       | フレーム番号 |
 
 ```cpp
 if (bRequest == USB_REQ_SynchFrame) {   /* 0x0C */
@@ -551,9 +552,9 @@ if (bRequest == USB_REQ_SynchFrame) {   /* 0x0C */
 
 <details>
 
-| bmRequestType | bRequest                               | wValue              | wIndex        | wLength | Data     |
-| ------------- | -------------------------------------- | ------------------- | ------------- | ------- | -------- |
-| 0 00 00000    | 0x07 [SET_DESCRIPTOR](#set_descriptor) | 記述子種別/指標番号 | 0または言語ID | *       | 記述内容 |
+| Device Request                    | bmRequestType | bRequest | wValue              | wIndex        | wLength | Data     |
+| --------------------------------- | ------------- | -------- | ------------------- | ------------- | ------- | -------- |
+| [SET_DESCRIPTOR](#set_descriptor) | 0 00 00000    | 0x07     | 記述子種別/指標番号 | 0または言語ID | *       | 記述内容 |
 
 構成記述が読み出し専用の装置では無視するしかないので、`ZLP`で応答する。
 
@@ -570,8 +571,19 @@ if (bRequest == USB_REQ_SetDescriptor) {  /* 0x07 */
 
 この 装置要求は、さまざまな構成記述子（ディスクリプタ）の返答を要求する。制御エニュメレーションの根幹。
 
-| bmRequestType | bRequest                               | wValue              | wIndex        | wLength | Data     |
-| ------------- | -------------------------------------- | ------------------- | ------------- | ------- | -------- |
-| 1 00 00000    | 0x06 [GET_DESCRIPTOR](#get_descriptor) | 記述子種別/指標番号 | 0または言語ID | *       | 記述内容 |
+| Device Request                    | bmRequestType | bRequest | wValue              | wIndex        | wLength | Data     |
+| --------------------------------- | ------------- | -------- | ------------------- | ------------- | ------- | -------- |
+| [GET_DESCRIPTOR](#get_descriptor) | 1 00 00000    | 0x06     | 記述子種別/指標番号 | 0または言語ID | *       | 記述内容 |
 
 詳細は別項。*⇨* [*USB 記述子*](USB_Descriptor)
+
+## 関連リンク
+
+- [USB2.0概説](https://avr.jp/user/EC/PDF/USBspcs.pdf) - 日本語訳PDF / avr.jp
+- [Microchip PIC & AVR Solutions](https://github.com/microchip-pic-avr-solutions) / Github
+
+- [USB協会](https://usb.org/)
+  - [Class definitions for Communication Devices 1.2](https://www.usb.org/document-library/class-definitions-communication-devices-12)
+  - [Device Class Definition for HID 1.11](https://usb.org/document-library/device-class-definition-hid-111)
+  - [Printer Device Class Document 1.1](https://usb.org/document-library/printer-device-class-document-11)
+  - [Mass Storage Bulk Only 1.0](https://usb.org/document-library/mass-storage-bulk-only-10)

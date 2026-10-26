@@ -5,6 +5,7 @@
 - [USB 記述子](USB_Descriptor) *本記事*
 - クラス別詳細
   - [USB HIDクラス記述子](USB_HID_Class)
+  - [USB CDC-ACM記述子](USB_CDC_ACM_Class)
 
 ## GET_DESCRIPTOR
 
@@ -12,9 +13,9 @@
 
 <details>
 
-| bmRequestType | bRequest                               | wValue              | wIndex        | wLength | Data     |
-| ------------- | -------------------------------------- | ------------------- | ------------- | ------- | -------- |
-| 1 00 00000    | 0x06 [GET_DESCRIPTOR](#get_descriptor) | 記述子種別/指標番号 | 0または言語ID | *       | 記述内容 |
+| Device Request                    | bmRequestType | bRequest | wValue              | wIndex        | wLength | Data     |
+| --------------------------------- | ------------- | -------- | ------------------- | ------------- | ------- | -------- |
+| [GET_DESCRIPTOR](#get_descriptor) | 1 00 00000    | 0x06     | 記述子種別/指標番号 | 0または言語ID | *       | 記述内容 |
 
 `wLength` は、実際の 装置構成記述子 の大きさも少ないことがありうる。その際は 装置構成記述子 の先頭から、指定された長さだけを返答しなければならない。
 
@@ -46,7 +47,7 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 
 記述子種別値 には以下の種類がある。一般に 0x01,0x02,0x04,0x05 の対応は必須。
 
-| bDescriptorType | Type                                                                                  | bLength | Description             |
+| bDescriptorType | Descriptor                                                                            | bLength | Description             |
 | --------------- | ------------------------------------------------------------------------------------- | ------- | ----------------------- |
 | 0x01            | [DEVICE](#装置記述子-device-descriptor)                                               | 18      | 必須                    |
 | 0x02            | [CONFIGURATION](#構成記述子-configuration-descriptor)                                 | 9       | ひとつ以上必須          |
@@ -67,7 +68,7 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 
 0x20 以降は クラス固有要求（Class-Specific Request）で、[bDeviceClass](#bdeviceclass) と組み合わせることで同じ種別値が使い回される。
 
-| Class | bDescriptorType | Type                                                             |
+| Class | bDescriptorType | Class-Specific Request                                           |
 | ----- | --------------- | ---------------------------------------------------------------- |
 | HID   | 0x21            | [HID](USB_HID_Class#HID記述子-human-interface-device-descriptor) |
 |       | 0x22            | [HID_REPORT](USB_HID_Class#HID報告記述子-hid-report-descriptor)  |
@@ -138,33 +139,33 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 
 基本クラス符号／補助クラス符号／規約符号の組み合わせは [USB-IF Defined Class Codes](https://www.usb.org/defined-class-codes) を参照。
 
-| bDeviceClass | Descriptor | Description                                                       |
-| ------------ | ---------- | ----------------------------------------------------------------- |
-| 0x00         | Device     | インタフェース記述子の [bInterfaceClass](#binterfaceclass) に依存 |
-| 0x01         | Interface  | USB Audio Class (UAC)                                             |
-| 0x02         | Both       | Communication Device Class (CDC)                                  |
-| 0x03         | Interface  | Human Interface Device Class (HID)                                |
-| 0x05         | Interface  | Physical                                                          |
-| 0x06         | Interface  | Still Imaging (camera, scanner)                                   |
-| 0x07         | Interface  | Printer                                                           |
-| 0x08         | Interface  | Mass Storage/SCSI Class (MSD)                                     |
-| 0x09         | Device     | HUB Class (HUB)                                                   |
-| 0x0A         | Interface  | Communications-Data (CDC)                                         |
-| 0x0B         | Interface  | Smart Card                                                        |
-| 0x0D         | Interface  | Content Security                                                  |
-| 0x0E         | Interface  | USB Video Class (UVC)                                             |
-| 0x0F         | Interface  | Personal Healthcare                                               |
-| 0x10         | Intreface  | Audio/Video Devices                                               |
-| 0x11         | Device     | Billboard Device Class (BDC)                                      |
-| 0x12         | Intreface  | USB Type-C Bridge Class                                           |
-| 0x13         | Intreface  | USB Bulk Display Protocol Device Class                            |
-| 0x14         | Intreface  | MCTP over USB Protocol Endpoint Device Class                      |
-| 0x3C         | Intreface  | I3C Device Class                                                  |
-| 0xDC         | Both       | Diagnostic Device                                                 |
-| 0xE0         | Intreface  | Wireless Controller                                               |
-| 0xEF         | Both       | Miscellaneous                                                     |
-| 0xFE         | Intreface  | Application Specific (DFU etc)                                    |
-| 0xFF         | Both       | ベンダー固有クラス符号                                            |
+| bDeviceClass | Target    | Description                                                       |
+| ------------ | --------- | ----------------------------------------------------------------- |
+| 0x00         | Device    | インタフェース記述子の [bInterfaceClass](#binterfaceclass) に依存 |
+| 0x01         | Interface | USB Audio Class (UAC)                                             |
+| 0x02         | Both      | Communication Device Class (CDC)                                  |
+| 0x03         | Interface | Human Interface Device Class (HID)                                |
+| 0x05         | Interface | Physical                                                          |
+| 0x06         | Interface | Still Imaging (camera, scanner)                                   |
+| 0x07         | Interface | Printer                                                           |
+| 0x08         | Interface | Mass Storage/SCSI Class (MSD)                                     |
+| 0x09         | Device    | HUB Class (HUB)                                                   |
+| 0x0A         | Interface | Communications-Data (CDC)                                         |
+| 0x0B         | Interface | Smart Card                                                        |
+| 0x0D         | Interface | Content Security                                                  |
+| 0x0E         | Interface | USB Video Class (UVC)                                             |
+| 0x0F         | Interface | Personal Healthcare                                               |
+| 0x10         | Intreface | Audio/Video Devices                                               |
+| 0x11         | Device    | Billboard Device Class (BDC)                                      |
+| 0x12         | Intreface | USB Type-C Bridge Class                                           |
+| 0x13         | Intreface | USB Bulk Display Protocol Device Class                            |
+| 0x14         | Intreface | MCTP over USB Protocol Endpoint Device Class                      |
+| 0x3C         | Intreface | I3C Device Class                                                  |
+| 0xDC         | Both      | Diagnostic Device                                                 |
+| 0xE0         | Intreface | Wireless Controller                                               |
+| 0xEF         | Both      | Miscellaneous                                                     |
+| 0xFE         | Intreface | Application Specific (DFU etc)                                    |
+| 0xFF         | Both      | ベンダー固有クラス符号                                            |
 
 - クラス符号 0x00 は、インタフェース記述子の [bInterfaceClass](#binterfaceclass) を参照することを指定する。
 - クラス符号 0xFF は、ベンダー固有クラス符号であって、専用のドライバによって制御されることを示す。
@@ -300,31 +301,31 @@ USB 2.0 までは、装置の バス給電での最大要求電流を 2mA 単位
 以下の例は CDCクラス装置 列挙の様子である。
 
 ```
-RQ=00:05:0009:0000:0000           SET_ADDRESS (#9)      ;Start Enumeration
+RQ=00:05:0009:0000:0000           SET_ADDRESS (#9)        ;Start Enumeration
 
-RQ=80:06:0100:0000:0008           GET_DESCRIPTOR  DEVICE
- D=12:01:0200:02:00:00:40          DEVICE (2.0)         ;Device Descriptor (Head)
+RQ=80:06:0100:0000:0008           GET_DESCRIPTOR DEVICE
+ D=12:01:0200:02:00:00:40          DEVICE (2.0)           ;Device Descriptor (Head)
 
-RQ=80:06:0100:0000:0012           GET_DESCRIPTOR  DEVICE
- D=12:01:0200:02:00:00:40          DEVICE (2.0)         ;Device Descriptor (Full)
-   04D8:0B15:0010:01:02:03:01      USBID=04D8:0B15, v0.10
+RQ=80:06:0100:0000:0012           GET_DESCRIPTOR DEVICE
+ D=12:01:0200:02:00:00:40          DEVICE (2.0)           ;Device Descriptor (Full)
+   04D8:0B15:0010:01:02:03:01      USBID=04D8:0B15 (0.10)
 
-RQ=80:06:0200:0000:0009           GET_DESCRIPTOR  CONFIGURATION (0)
- D=09:02:0046:02:01:00:00:32        CONFIGURATION (1)   ;Configuration Descriptor
-         ^^^^      ____                                 ;wTotalLength (70)
-RQ=80:06:0200:0000:0046           GET_DESCRIPTOR  CONFIGURATION (0)
- D=09:02:0046:02:01:00:00:32        CONFIGURATION (1)   ;Configuration Descriptor (General)
+RQ=80:06:0200:0000:0009           GET_DESCRIPTOR CONFIGURATION (#current)
+ D=09:02:0046:02:01:00:00:32        CONFIGURATION (#1)    ;Configuration Descriptor
+         ^^^^      ____                                   ;wTotalLength (70)
+RQ=80:06:0200:0000:0046           GET_DESCRIPTOR CONFIGURATION (#current)
+ D=09:02:0046:02:01:00:00:32        CONFIGURATION (#1)    ;Configuration Descriptor General
    08:0B:01:02:02:02:01:00          INTERFACE_ASSOCIATION (CDC) ;in 2 Interface, First 1
-   09:04:01:00:01:02:02:01:00       INTERFACE (1)       ;CCI Interface Set
-   05:24:00:10:00                     CS_INTERFACE (0)  ;Header Functional Descriptor
-   04:24:02:06                        CS_INTERFACE (2)  ;ACM Functional Descriptor
-   05:24:06:00:01                     CS_INTERFACE (6)  ;Union Functional Descriptor
-   07:05:81:03:10:00:05               ENDPOINT #81 Intr ;Notification Endpoint
-   09:04:02:00:02:0A:00:00:00       INTERFACE (2)       ;DCI Interface Set
-   07:05:02:02:40:00:00               ENDPOINT #02 Bulk ;DataOut Endpoint
-   07:05:82:02:40:00:00               ENDPOINT #82 Bulk ;DataIn Endpoint
+   09:04:01:00:01:02:02:01:00       INTERFACE (#1)        ;CIC Interface Set
+     05:24:00:10:00                   CS_INTERFACE (0)    ;Header Functional Descriptor (CDC 0.10)
+     04:24:02:06                      CS_INTERFACE (2)    ;ACM Functional Descriptor
+     05:24:06:01:02                   CS_INTERFACE (6)    ;Union Functional Descriptor (#1,#2)
+     07:05:81:03:10:00:05             ENDPOINT (#81) Intr ;Notification Endpoint
+   09:04:02:00:02:0A:00:00:00       INTERFACE (#2)        ;DIC Interface Set
+     07:05:02:02:40:00:00             ENDPOINT (#02) Bulk ;DataOut Endpoint
+     07:05:82:02:40:00:00             ENDPOINT (#82) Bulk ;DataIn Endpoint
 
-RQ=00:09:0001:0000:0000           SET_CONFIGURATION (1) ;End Enumeration
+RQ=00:09:0001:0000:0000           SET_CONFIGURATION (#1)  ;End Enumeration
 ```
 
 - CDC - *Communication Device Class*
@@ -573,7 +574,7 @@ INTERFACE_ASSOCIATION や CS_INTERFACE といった クラス固有定義に関�
 | [bDeviceSubClass](#bdevicesubclass) | 0x02 (Common Class)  |
 | [bDeviceProtocol](#bdeviceprotocol) | 0x01 (IAD)           |
 
-- [全般構成記述子](#全般構成記述子-general-configuration-descriptor)要求 では、[構成記述子](#構成記述子-configuration-descriptor) の次、かつ内包する [インターフェース記述子](#インターフェース記述子-interface-descriptor) より前に配置されなければならない。
+- [全般構成記述子](#全般構成記述子-general-configuration-descriptor)要求 では、[構成記述子](#構成記述子-configuration-descriptor) の次、かつ内包する [インターフェース記述子](#インターフェース記述子-interface-descriptor) より前に配置する。
 
 ### bFirstInterface
 

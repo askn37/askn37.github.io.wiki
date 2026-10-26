@@ -5,6 +5,7 @@
 - [USB 記述子](USB_Descriptor)
 - クラス別詳細
   - [USB HIDクラス記述子](USB_HID_Class) *本記事*
+  - [USB CDC-ACM記述子](USB_CDC_ACM_Class)
 
 標準要求で装置を初期化・認識し、HIDクラス要求 で入出力情報交換を行う。
 
@@ -33,9 +34,9 @@ Configuration descriptor
 
 *Device Request*
 
-| bmRequestType | bRequest                               | wValue              | wIndex        | wLength | Data       |
-| ------------- | -------------------------------------- | ------------------- | ------------- | ------- | ---------- |
-| 1 00 00000    | 0x06 [GET_DESCRIPTOR](#get_descriptor) | 記述子種別/指標番号 | 0または言語ID | *       | 以下を返却 |
+| Device Request                    | bmRequestType | bRequest | wValue              | wIndex        | wLength | Data       |
+| --------------------------------- | ------------- | -------- | ------------------- | ------------- | ------- | ---------- |
+| [GET_DESCRIPTOR](#get_descriptor) | 1 00 00000    | 0x06     | 記述子種別/指標番号 | 0または言語ID | *       | 以下を返却 |
 
 *Descriptor Format*
 
@@ -107,9 +108,9 @@ Configuration descriptor
 
 *Interface Request*
 
-| bmRequestType | bRequest                               | wValue  | wIndex | wLength | Data       |
-| ------------- | -------------------------------------- | ------- | ------ | ------- | ---------- |
-| 1 00 00001    | 0x06 [GET_DESCRIPTOR](#get_descriptor) | 0x22:00 | 0      | *       | 以下を返却 |
+| Intreface Request                 | bmRequestType | bRequest | wValue  | wIndex | wLength | Data       |
+| --------------------------------- | ------------- | -------- | ------- | ------ | ------- | ---------- |
+| [GET_DESCRIPTOR](#get_descriptor) | 1 00 00001    | 0x06     | 0x22:00 | 0      | *       | 以下を返却 |
 
 *Descriptor Format*
 
@@ -347,10 +348,10 @@ Report Count (8),
 
 HIDクラスは、以下の [標準インターフェース要求](USB_Enumeration#標準インターフェース要求-standard-interface-request) を拡張する。
 
-| bmRequestType | bRequest            | wValue              | wIndex             | wLength | Data     |
-| ------------- | ------------------- | ------------------- | ------------------ | ------- | -------- |
-| 1 00 00001    | 0x06 GET_DESCRIPTOR | 記述子種別/指標番号 | 言語IDまたはIF番号 | *       | 記述内容 |
-| 0 00 00001    | 0x07 SET_DESCRIPTOR | 記述子種別/指標番号 | 言語IDまたはIF番号 | *       | 記述内容 |
+| Intreface Request | bmRequestType | bRequest | wValue              | wIndex             | wLength | Data     |
+| ----------------- | ------------- | -------- | ------------------- | ------------------ | ------- | -------- |
+| GET_DESCRIPTOR    | 1 00 00001    | 0x06     | 記述子種別/指標番号 | 言語IDまたはIF番号 | *       | 記述内容 |
+| SET_DESCRIPTOR    | 0 00 00001    | 0x07     | 記述子種別/指標番号 | 言語IDまたはIF番号 | *       | 記述内容 |
 
 - `bmRequestType`の受取先が インターフェース である以外は、基本的に [標準装置要求](USB_Enumeration#標準装置要求-standard-device-request) と同じ。
 - 本来この要求種別はクラス（`01`）であるべきだったようだがそうなっていない。USB 1.0 では規約が曖昧だったため、USB 1.1 で現状追認されたようす。
@@ -360,14 +361,14 @@ HIDクラスは、以下の [標準インターフェース要求](USB_Enumerati
 
 HIDクラスは、以下の HIDクラス固有要求（Class-Specific Requests）を拡張する。すべて インターフェース要求に属する。
 
-| bmRequestType | bRequest                            | wValue             | wIndex | wLength | Data        |
-| ------------- | ----------------------------------- | ------------------ | ------ | ------- | ----------- |
-| 1 01 00001    | 0x01 [GET_REPORT](#get_report)      | Report Type/ID     | IF番号 | *       | Report Data |
-| 1 01 00001    | 0x02 [GET_IDLE](#get_idle)          | 0/Report ID        | IF番号 | 1       | Idle Rate   |
-| 1 01 00001    | 0x03 [GET_PROTOCOL](#get_protocol)  | 0                  | IF番号 | 1       | Protocol    |
-| 0 01 00001    | 0x09 [SET_REPORT](#set_report)      | Report Type/ID     | IF番号 | *       | Report Data |
-| 0 01 00001    | 0x0A [SET_IDLE](#set_idle)          | Duration/Report ID | IF番号 | 0       | -           |
-| 0 01 00001    | 0x0B [SET_PROTOCOL](#set_prorotocl) | Protocol           | IF番号 | 0       | -           |
+| Interface Request              | bmRequestType | bRequest | wValue             | wIndex | wLength | Data        |
+| ------------------------------ | ------------- | -------- | ------------------ | ------ | ------- | ----------- |
+| [GET_REPORT](#get_report)      | 1 01 00001    | 0x01     | Report Type/ID     | IF番号 | *       | Report Data |
+| [GET_IDLE](#get_idle)          | 1 01 00001    | 0x02     | 0/Report ID        | IF番号 | 1       | Idle Rate   |
+| [GET_PROTOCOL](#get_protocol)  | 1 01 00001    | 0x03     | 0                  | IF番号 | 1       | Protocol    |
+| [SET_REPORT](#set_report)      | 0 01 00001    | 0x09     | Report Type/ID     | IF番号 | *       | Report Data |
+| [SET_IDLE](#set_idle)          | 0 01 00001    | 0x0A     | Duration/Report ID | IF番号 | 0       | -           |
+| [SET_PROTOCOL](#set_prorotocl) | 0 01 00001    | 0x0B     | Protocol           | IF番号 | 0       | -           |
 
 基本的に `wValue`は上位バイトで "Report Type" を、下位バイトで "Report ID" を指定する。`0` ならば指定なし。
 
@@ -634,7 +635,7 @@ HIDクラスベンダー固有定義の、非常に単純な HID_REPORT の例�
 ```
 06 00 FF  G Usage Page (Page# for Vendor-Specific),
 A1 01     M Collection (Application),             ;Start collection
-15 00     G  Logical Minimum (0),
+14        G  Logical Minimum (0),
 25 FF     G  Logical Maximum (255),               ;Fields return values from 0 to 255
 75 08     G  Report Size (8),                     ;Create 8 bit fields
 95 40     G  Report Count (64),
@@ -653,13 +654,14 @@ C0        M End Collection                        ;Close collection
 
 *Feature Report is Binary Byte Array (4 byte)*
 
-- OCD 割込で使われる。
+- OCD 割込等で使われる。
 
 </details>
 
 ## 関連リンク
 
-- [USB協会 Defined Class Codes](https://www.usb.org/defined-class-codes)
-- [Device Class Definition for HID 1.11](https://usb.org/document-library/device-class-definition-hid-111)
-- [HID Descriptor Tool](https://usb.org/document-library/hid-descriptor-tool) - Legacy
-- [Waratah](https://github.com/microsoft/hidtools) - New HID Descriptor Tool from Microsoft
+- [USB協会](https://usb.org/)
+  - [USB協会 Defined Class Codes](https://www.usb.org/defined-class-codes)
+  - [Device Class Definition for HID 1.11](https://usb.org/document-library/device-class-definition-hid-111)
+  - [HID Descriptor Tool](https://usb.org/document-library/hid-descriptor-tool) - Legacy
+  - [Waratah](https://github.com/microsoft/hidtools) - New HID Descriptor Tool from Microsoft
