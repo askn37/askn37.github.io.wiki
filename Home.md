@@ -126,7 +126,7 @@ __警告: Arduino互換APIは提供されない。__
     - [USB 記述子](USB_Descriptor)
     - クラス別詳細
       - [USB HIDクラス](USB_HID_Class)
-      - [USB CDC-ACM記述子](USB_CDC_ACM_Class) :new:
+      - [USB CDC-ACM記述子](USB_CDC_ACM) :new:
 - __Appendix__
   - [modernAVR 周辺機能比較一覧](Peripheral)
   - [ICSPコネクタ端子配列](ICSP_Connector)

@@ -5,7 +5,7 @@
 - [USB 記述子](USB_Descriptor)
 - クラス別詳細
   - [USB HIDクラス記述子](USB_HID_Class)
-  - [USB CDC-ACM記述子](USB_CDC_ACM_Class) *本記事*
+  - [USB CDC-ACM記述子](USB_CDC_ACM) *本記事*
 
 ホストOS から USB装置を シリアル通信ポート（RS-232C 相当）として認識させるには、*CDC PSDN Subclass* の *Abstract Control Model* 規約に準拠して、*Serial Emulation* を行うことで実現できる。階層構造は次のようになる。
 

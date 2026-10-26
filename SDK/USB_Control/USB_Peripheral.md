@@ -5,7 +5,7 @@
 - [USB 記述子](USB_Descriptor)
 - クラス別詳細
   - [USB HIDクラス記述子](USB_HID_Class)
-  - [USB CDC-ACM記述子](USB_CDC_ACM_Class)
+  - [USB CDC-ACM記述子](USB_CDC_ACM)
 
 ## USB周辺機能の制御
 

@@ -5,7 +5,7 @@
 - [USB 記述子](USB_Descriptor)
 - クラス別詳細
   - [USB HIDクラス記述子](USB_HID_Class) *本記事*
-  - [USB CDC-ACM記述子](USB_CDC_ACM_Class)
+  - [USB CDC-ACM記述子](USB_CDC_ACM)
 
 標準要求で装置を初期化・認識し、HIDクラス要求 で入出力情報交換を行う。
 
