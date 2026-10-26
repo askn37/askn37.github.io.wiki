@@ -345,12 +345,6 @@ SET_CONTROL_LINE_STATE の `wValue` 値。半二重モデムハードウェア�
 
 ## Abstract Control Model Notifications
 
-| bmRequestType | bRequest                 | wValue | wIndex | wLength | Data |
-| ------------- | ------------------------ | ------ | ------ | ------- | ---- |
-|               | 0x00 NETWORK_CONNECTION  |        |        |         |      |
-|               | 0x01 RESPONSE_AVAILABLE  |        |        |         |      |
-|               | 0x20 SERIAL_STATE        |        |        |         |      |
-
 ACM補助クラスの 制御インターフェース（割込エンドポイント）では、以下の通知をホストに送ることができる。
 
 | Class Requests     | bmRequestType | bRequest | wValue         | wIndex | wLength | Data                                      |
