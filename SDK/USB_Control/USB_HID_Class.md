@@ -626,7 +626,7 @@ C0     M End Collection                       ;Close Keyboard collection
 
 </details>
 
-### EDBG (Full-Speed)
+### CMSIS-DAP/EDBG (Full-Speed)
 
 HIDクラスベンダー固有定義の、非常に単純な HID_REPORT の例。
 
@@ -634,18 +634,24 @@ HIDクラスベンダー固有定義の、非常に単純な HID_REPORT の例�
 
 ```
 06 00 FF  G Usage Page (Page# for Vendor-Specific),
+09 01     L Usage (1),
 A1 01     M Collection (Application),             ;Start collection
-14        G  Logical Minimum (0),
+15 00     G  Logical Minimum (0),
 25 FF     G  Logical Maximum (255),               ;Fields return values from 0 to 255
 75 08     G  Report Size (8),                     ;Create 8 bit fields
 95 40     G  Report Count (64),
+09 01     L  Usage (1),
 81 02     M  Input (Data, Variable, Absolute),    ;64 bytes input report
-95 40     G  Report Count (64),
+09 01     L  Usage (1),
 91 02     M  Output (Data, Variable, Absolute),   ;64 bytes output report
-95 04     G  Report Count (4),
-B1 02     M  Feature (Data, Variable, Absolute),  ;4 bytes feature report
+95 04     G  Report Count (4),                    ;(optional)
+09 01     L  Usage (1),                           ;(optional)
+B1 02     M  Feature (Data, Variable, Absolute),  ;(optional) 4 bytes feature report
 C0        M End Collection                        ;Close collection
 ```
+
+- 4回出てくる "Usage"アイテムは、（Local Itemなので）macosでは省略できるが、Windowsでは省略できないようだ。
+- "Logical Minimum"アイテムは、引数が 0なので `14`とだけ書くこともできる。
 
 *Input or Output Report is Binary Byte Array (64 byte)*
 
@@ -654,7 +660,7 @@ C0        M End Collection                        ;Close collection
 
 *Feature Report is Binary Byte Array (4 byte)*
 
-- OCD 割込等で使われる。
+- OCD 割込等で使われる。使わないならこの3個のアイテムは省略できる。
 
 </details>
 
