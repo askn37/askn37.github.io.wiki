@@ -229,7 +229,7 @@ Configuration descriptor
 - "Minimum / Maximum"アイテムの指定値は（以下の例外を除き）符号付き整数と見做される。なので `FF` は符号拡張されて -1、`FF 00` は符号拡張されずに +255 と解釈される。
 - "Minimum / Maximum"アイテムがいずれも 0以上の正数であるなら（つまり `0 <= Minimum < Maximum` なら）符号なし整数と見做される。この場合 `FF` は符号拡張されずに +255 と解釈される。
 - "Report ID"アイテムは、指定した値を前置子として "Report" の前に挿入する。ビットフィールド途中であれば次のバイト境界へ ゼロパディングされる。
-- "Report ID"は ゼロであってはならない。
+- "Report ID"は、未定義と、ゼロ指定は区別される。未定義なら "Report ID"バイト項（つまり定数）は生成されない。
 
 #### 分解能換算
 
@@ -634,23 +634,23 @@ HIDクラスベンダー固有定義の、非常に単純な HID_REPORT の例�
 
 ```
 06 00 FF  G Usage Page (Page# for Vendor-Specific),
-09 01     L Usage (1),
+09 01     L Usage (unknown),
 A1 01     M Collection (Application),             ;Start collection
 15 00     G  Logical Minimum (0),
 25 FF     G  Logical Maximum (255),               ;Fields return values from 0 to 255
 75 08     G  Report Size (8),                     ;Create 8 bit fields
 95 40     G  Report Count (64),
-09 01     L  Usage (1),
+09 01     L  Usage (unknown),
 81 02     M  Input (Data, Variable, Absolute),    ;64 bytes input report
-09 01     L  Usage (1),
+09 01     L  Usage (unknown),
 91 02     M  Output (Data, Variable, Absolute),   ;64 bytes output report
 95 04     G  Report Count (4),                    ;(optional)
-09 01     L  Usage (1),                           ;(optional)
+09 01     L  Usage (unknown),                     ;(optional)
 B1 02     M  Feature (Data, Variable, Absolute),  ;(optional) 4 bytes feature report
 C0        M End Collection                        ;Close collection
 ```
 
-- 4回出てくる "Usage"アイテムは、（Local Itemなので）macosでは省略できるが、Windowsでは省略できないようだ。
+- 4回出てくる "Usage"アイテムは、（Local Itemなので）macosでは省略できるが、Windows（hidusb.sys）では省略できないようだ。
 - "Logical Minimum"アイテムは、引数が 0なので `14`とだけ書くこともできる。
 
 *Input or Output Report is Binary Byte Array (64 byte)*
