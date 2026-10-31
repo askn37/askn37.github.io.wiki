@@ -238,9 +238,9 @@ DFU を支援する各 標準構成記述子の `bNumInterfaces`項は、"Run-Ti
 
 ### DFU_DETACH Request
 
-| Class-Specific Request | Protocol | bmRequestType | bRequest | wValue   | wIndex | wLength | Data |
-| ---------------------- | -------- | ------------- | -------- | -------- | ------ | ------- | ---- |
-| DFU_DETACH             | Run-Time | 0 01 00001    | 0x00     | wTimeout | IF番号 | 0       | -    |
+| <nobr>Class-Specific Request</nobr> | Protocol              | bmRequestType | bRequest | wValue   | wIndex | wLength | Data |
+| ----------------------------------- | --------------------- | ------------- | -------- | -------- | ------ | ------- | ---- |
+| DFU_DETACH                          | <nobr>Run-Time</nobr> | 0 01 00001    | 0x00     | wTimeout | IF番号 | 0       | -    |
 
 この DFU_DETACH 要求は "Run-Time" 動作 にて有効。
 
@@ -406,9 +406,9 @@ Firmware イメージは、DFU_DNLOAD 指令によって 装置に "ダウンロ
 
 Firmware イメージは、DFU_UPLOAD 要求によって 装置から "アップロード" できる。装置の状態は "dfuIDLE" から "dfuUPLOAD" に遷移する。
 
-| Class-Specific Request | Protocol | bmRequestType | bRequest | wValue    | wIndex | wLength | Data     |
-| ---------------------- | -------- | ------------- | -------- | --------- | ------ | ------- | -------- |
-| DFU_UPLOAD             | DFU Mode | 1 01 00001    | 0x02     | wBlockNum | IF番号 | *       | Firmware |
+| <nobr>Class-Specific Request</nobr> | Protocol              | bmRequestType | bRequest | wValue    | wIndex | wLength | Data     |
+| ----------------------------------- | --------------------- | ------------- | -------- | --------- | ------ | ------- | -------- |
+| DFU_UPLOAD                          | <nobr>DFU Mode</nobr> | 1 01 00001    | 0x02     | wBlockNum | IF番号 | *       | Firmware |
 
 - 重要：Firmware イメージの内容には一切言及していない。故にベンダー実装依存でローカルな実装プロトコルをこの中に構築しうる。
 
