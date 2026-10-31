@@ -125,7 +125,7 @@ AVR4023 では、単一の 装置記述子、単一の 構成記述子、単一�
 
 ## FLIP Command request
 
-以下の4つの命令要求形式は、"DFU_DNLOAD" と "DFU_UPLOAD" の校正設定(SETUP)要求を使用する。
+以下の4つの命令要求形式は、"DFU_DNLOAD" と "DFU_UPLOAD" の構成設定(SETUP)要求を使用する。
 
 - 単一の FLIP命令
 - 空命令 (有効にされた応用開始命令にだけ使用)

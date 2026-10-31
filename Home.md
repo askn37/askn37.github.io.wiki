@@ -120,7 +120,7 @@ __警告: Arduino互換APIは提供されない。__
   - [DCDCコンバーター](DCDC_Converter)
   - [タイマー設定テンプレート](Timer_Template)
   - [USART 分数ボーレート発生器](USART_BAUD)
-  - **USB Control for AVR-DU**
+  - **USB Control**
     - [AVR DU 系列の USB 周辺機能実装](USB_Peripheral)
     - [USB 2.0 制御エニュメレーション](USB_Enumeration)
     - [USB 記述子](USB_Descriptor)
