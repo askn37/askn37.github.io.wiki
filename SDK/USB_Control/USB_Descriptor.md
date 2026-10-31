@@ -3,9 +3,9 @@
 - [AVR DU 系列の USB 周辺機能実装](USB_Peripheral)
 - [USB 2.0 制御エニュメレーション](USB_Enumeration)
 - [USB 記述子](USB_Descriptor) *本記事*
-- クラス別詳細
+- USBクラス別詳細
   - [USB HIDクラス記述子](USB_HID_Class)
-  - [USB CDC-ACM記述子](USB_CDC_ACM)
+  - [USB CDC-ACMクラス記述子](USB_CDC_ACM)
 
 ## GET_DESCRIPTOR
 
@@ -63,7 +63,7 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 | 0x10            | DEVICE_CAPABILITY                                                                     |         | USB 2.1 BOS             |
 | 0x30            | SUPERSPEED_USB_ENDPOINT_COMPANION                                                     |         | USB 3.0 Super-Speed     |
 
-- 例えば DFU（*Device Firmware Update*）プロトコルは エンドポイント0 だけで実装されるため、エンドポイント記述子を実装していない。
+- 例えば DFU（*Device Firmware Upgrade*）プロトコルは エンドポイント0 だけで実装されるため、エンドポイント記述子を実装していない。
 - USB 2.0 の場合、Low/Full-Speed 装置であっても DEVICE_QUALIFIER 記述子は呼ばれるため、応答を返す必要がある。
 
 0x20 以降は クラス固有要求（Class-Specific Request）で、[bDeviceClass](#bdeviceclass) と組み合わせることで同じ種別値が使い回される。
@@ -264,9 +264,7 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 
 ### bConfigurationValue
 
-この構成を特定する指標番号。採番は 0x00 以外の実装都合で良い。
-
-指標番号は必ずしも連番である必要はない。例えば [bDescriptorType](#bdescriptortype) や [bString](#bstring) で使用されない空番に指標番号を割り当てると、すべての記述子を単一のアドレス参照テーブルで列挙して管理（memcpyで複写等）することが容易になる。
+この構成を特定する指標番号。実装上は `0x00` 以上の連番が好んで使われるが、採番は `0x00` を含めて実装都合で良く、必ずしも連番である必要はない。
 
 ### iConfiguration
 
@@ -401,15 +399,15 @@ INTERFACE_ASSOCIATION や CS_INTERFACE といった クラス固有定義に関�
 
 ### bInterfaceNumber
 
-このインターフェース記述子の指標番号を表す。0x00 も許されるが好ましくない。採番は必ずしも連番である必要はない。
+このインターフェース記述子の指標番号を表す。規約では、採番は必ずしも連番である必要も `0x00` から始める必要もない。しかし実装では `0x00`（もっぱら唯一の既定インターフェスの意）から [`bNumInterfaces`](#bnuminterfaces)-1 の範囲が好んで使われる。
 
 ### bAlternateSetting
 
-このインターフェース記述子に代えて、代替可能な記述子を示す指標番号。0x00 とすると代替選択不可となる。
+このインターフェース記述子に代えて、代替可能な記述子を示す指標番号。自分自身の `bInterfaceNumber` 番号を示すと代替選択不可となる。
 
 ### bNumEndpoints
 
-このインタフェースで使用されるエンドポイントの数。普通 0x00 ではありえないが、例外もある。
+このインタフェースで使用されるエンドポイントの数。普通 `0x00` ではありえないが、例外もある。
 
 ### bInterfaceClass
 
@@ -456,6 +454,7 @@ INTERFACE_ASSOCIATION や CS_INTERFACE といった クラス固有定義に関�
 | 3-0 | EP番号   | 0-15  |                    |
 
 - EP0 用の エンドポイント記述子 は不要。
+- libusb や libhid 実装にありがちだが、インターフェース／エンドポイント記述子を厳密にパースしない簡易的実装では、実機能とエンドポイント番号の関係を固定的に決め打ちしていることがよくある。
 - AVR DU系統のエンドポイント仮想レジスタ群アドレスとは、上下ニブルを入れ換えることで一致する。
 
 ### bmAttributes

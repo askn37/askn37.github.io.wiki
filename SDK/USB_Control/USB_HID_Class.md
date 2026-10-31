@@ -3,9 +3,9 @@
 - [AVR DU 系列の USB 周辺機能実装](USB_Peripheral)
 - [USB 2.0 制御エニュメレーション](USB_Enumeration)
 - [USB 記述子](USB_Descriptor)
-- クラス別詳細
+- USBクラス別詳細
   - [USB HIDクラス記述子](USB_HID_Class) *本記事*
-  - [USB CDC-ACM記述子](USB_CDC_ACM)
+  - [USB CDC-ACMクラス記述子](USB_CDC_ACM)
 
 標準要求で装置を初期化・認識し、HIDクラス要求 で入出力情報交換を行う。
 
@@ -104,7 +104,7 @@ Configuration descriptor
 - "Long Item" は 255バイトまでの ペイロードを持つことができる。
 - 最終的に生成される 入出力レポート（Report Protocolを構成する）は、固定長変数の集合となる。可変長変数は定義できない。
 
-- [Waratah](https://github.com/microsoft/hidtools) - New HID Descriptor Tool from Microsoft
+- 参考：[Waratah](https://github.com/microsoft/hidtools) - New HID Descriptor Tool from Microsoft / Github
 
 *Interface Request*
 
@@ -670,4 +670,4 @@ C0        M End Collection                        ;Close collection
   - [USB協会 Defined Class Codes](https://www.usb.org/defined-class-codes)
   - [Device Class Definition for HID 1.11](https://usb.org/document-library/device-class-definition-hid-111)
   - [HID Descriptor Tool](https://usb.org/document-library/hid-descriptor-tool) - Legacy
-  - [Waratah](https://github.com/microsoft/hidtools) - New HID Descriptor Tool from Microsoft
+  - [Waratah](https://github.com/microsoft/hidtools) - New HID Descriptor Tool from Microsoft / Github

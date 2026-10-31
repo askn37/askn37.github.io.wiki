@@ -3,9 +3,9 @@
 - [AVR DU 系列の USB 周辺機能実装](USB_Peripheral) *本記事*
 - [USB 2.0 制御エニュメレーション](USB_Enumeration)
 - [USB 記述子](USB_Descriptor)
-- クラス別詳細
+- USBクラス別詳細
   - [USB HIDクラス記述子](USB_HID_Class)
-  - [USB CDC-ACM記述子](USB_CDC_ACM)
+  - [USB CDC-ACMクラス記述子](USB_CDC_ACM)
 
 ## USB周辺機能の制御
 
@@ -853,7 +853,7 @@ $ ls -1 /dev/cu.*
 
 [UPDI4AVR-USB](https://github.com/askn37/UPDI4AVR-USB) / github.com
 
-- AVR DU系統にインストールできる UPDI/TPI/PDI/ISP プログラムライターファームウェア。USB-HID/CDC クラスコンポジット複合デバイスの実装例。
+- AVR DU系統にインストールできる UPDI/TPI/PDI/ISP プログラムライターファームウェア。USB-HID/CDC-ACM クラスコンポジットデバイスの実装例。
 
 [Microchip PIC & AVR Examples](https://github.com/microchip-pic-avr-examples) - __Microchip MPLAB X (XC8)__ コードジェネレーターサンプル / github.com
 

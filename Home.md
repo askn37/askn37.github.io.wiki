@@ -124,9 +124,13 @@ __警告: Arduino互換APIは提供されない。__
     - [AVR DU 系列の USB 周辺機能実装](USB_Peripheral)
     - [USB 2.0 制御エニュメレーション](USB_Enumeration)
     - [USB 記述子](USB_Descriptor)
-    - クラス別詳細
-      - [USB HIDクラス](USB_HID_Class)
-      - [USB CDC-ACM記述子](USB_CDC_ACM) :new:
+    - USBクラス別詳細
+      - [USB HIDクラス記述子](USB_HID_Class)
+      - [USB CDC-ACMクラス記述子](USB_CDC_ACM)
+      - **USB DFUクラス**
+        - [USB Device Firmware Upgrade 規約 Revision 1.1](USB_DFU) :new:
+        - [Atmel USB DFU Bootloader](USB_ATML_DFU) :new:
+        - [Atmel USB FLIP DFU Protocol (AVR4023)](USB_ATML_FLIP_DFU) :new:
 - __Appendix__
   - [modernAVR 周辺機能比較一覧](Peripheral)
   - [ICSPコネクタ端子配列](ICSP_Connector)
