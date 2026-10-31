@@ -295,10 +295,10 @@ AVR4023 では、単一の 装置記述子、単一の 構成記述子、単一�
 | ------------------ | ------------ | -------------------------------- |
 | Group identifier   | 0x01         | 選択群                           |
 | Command identifier | 0x00         | 書き込み開始命令                 |
-| Argument 1         | ページMSB    | ページ内開始メモリ番地上位       |
-| Argument 2         | ページLSB    | ページ内開始メモリ番地下位       |
-| Argument 3         | ページMSB    | ページ内終了メモリ番地上位       |
-| Argument 4         | ページLSB    | ページ内終了メモリ番地下位       |
+| Argument 1         | Page MSB     | ページ内開始メモリ番地上位       |
+| Argument 2         | Page LSB     | ページ内開始メモリ番地下位       |
+| Argument 3         | Page MSB     | ページ内終了メモリ番地上位       |
+| Argument 4         | Page LSB     | ページ内終了メモリ番地下位       |
 |                    |              | （`wlength`==64 位置まで空送り） |
 | Data payload       | 書込イメージ | （書込開始番地まで空送り）       |
 |                    |              | データペイロード本体             |
@@ -345,11 +345,11 @@ FLIPコマンドは 6バイトだが、EP0パケットサイズの終了位置�
 | Field              | Value            | Description                |
 | ------------------ | ---------------- | -------------------------- |
 | Group identifier   | 0x03             | 選択群                     |
-| Command identifier | 0x00             | 読込開始命令           |
-| Argument 1         | ページMSB        | ページ内開始メモリ番地上位 |
-| Argument 2         | ページLSB        | ページ内開始メモリ番地下位 |
-| Argument 3         | ページMSB        | ページ内終了メモリ番地上位 |
-| Argument 4         | ページLSB        | ページ内終了メモリ番地下位 |
+| Command identifier | 0x00             | 読込開始命令               |
+| Argument 1         | Page MSB         | ページ内開始メモリ番地上位 |
+| Argument 2         | Page LSB         | ページ内開始メモリ番地下位 |
+| Argument 3         | Page MSB         | ページ内終了メモリ番地上位 |
+| Argument 4         | Page LSB         | ページ内終了メモリ番地下位 |
 |                    |                  |                            |
 | Data payload       | 読出イメージ内容 | DFU_UPLOAD `wLength`指定量 |
 
@@ -377,16 +377,16 @@ FLIPコマンドは 6バイトだが、EP0パケットサイズの終了位置�
 
 *Blank check memory command.*
 
-| Field              | Value     | Description                |
-| ------------------ | --------- | -------------------------- |
-| Group identifier   | 0x03      | 選択群                     |
-| Command identifier | 0x01      | 空検査命令               |
-| Argument 1         | ページMSB | ページ内開始メモリ番地上位 |
-| Argument 2         | ページLSB | ページ内開始メモリ番地下位 |
-| Argument 3         | ページMSB | ページ内終了メモリ番地上位 |
-| Argument 4         | ページLSB | ページ内終了メモリ番地下位 |
-|                    |           |                            |
-| Data payload       | None      | なし（`wLength`=6）        |
+| Field              | Value    | Description                |
+| ------------------ | -------- | -------------------------- |
+| Group identifier   | 0x03     | 選択群                     |
+| Command identifier | 0x01     | 空検査命令                 |
+| Argument 1         | Page MSB | ページ内開始メモリ番地上位 |
+| Argument 2         | Page LSB | ページ内開始メモリ番地下位 |
+| Argument 3         | Page MSB | ページ内終了メモリ番地上位 |
+| Argument 4         | Page LSB | ページ内終了メモリ番地下位 |
+|                    |          |                            |
+| Data payload       | None     | なし（`wLength`=6）        |
 
 - 実行完了後は、内部保持している ページ番号選択値を 暗にインクリメントすべきだ。
 
@@ -401,7 +401,7 @@ FLIPコマンドは 6バイトだが、EP0パケットサイズの終了位置�
 | STATUS_MEM_PROTECTED     | 0x03    | 0x00   | メモリアクセス保護状態         |
 | STATUS_BLANK_FAIL        | 0x05    | 0x00   | 空検査不成功                   |
 
-- "STATUS_MEM_UNKNOW" または "STATUS_MEM_OUTOFRANGE" が起きた場合は、"DFU_DNLOAD" 要求の ZLP は中断（中止）されなければならない。
+- "STATUS_MEM_UNKNOW" または "STATUS_MEM_OUTOFRANGE" が起きた場合は、"DFU_DNLOAD" 要求は中断（所定外の ZLPを送って中止）されなければならない。
 
 ### Excec group
 
@@ -426,7 +426,7 @@ FLIPコマンドは 6バイトだが、EP0パケットサイズの終了位置�
 
 - 消去値には明示的に `0xFF` が示されているが、実際それ以外の期待値で初期化することは考慮しなくても良い。（メモリ空検査命令は指定値なしで暗に `0xFF` 充填を期待している）
 - USB周辺機能が セルフホスト型の装置では、MCU 自身のハードウェアチップ一括消去命令を実行できない（つまり BOOTLOADER、SECURITY/LOCKBITS、CONFIGURATION/FUSES の各単位部は書込保護されている）ので、ページ消去命令の羅列で チップ消去を模倣することになる。当然これには時間がかかる。
-- FLASH単位部消去で EEPROM単位部を連動して消去するか否かは、AVR の場合は LOCKBITS の設定に拠るのが正当と思われる。いずれの規定でも EEPROM消去連動についての言及はないが、暗にホストがハードウェアチップ一括消去互換が期待しているならば EEPROM単位部も連動して消去されるのが筋であろう。
+- FLASH単位部消去で EEPROM単位部を連動して消去するか否かは、AVR の場合は LOCKBITS の設定に拠るのが正当と思われる。いずれの規定でも EEPROM消去連動についての言及はないが、暗にホストがハードウェアチップ一括消去互換を期待しているならば EEPROM単位部も連動して消去されるのが筋であろう。
 
 *Chip erase status.*
 
