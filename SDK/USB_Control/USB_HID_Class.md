@@ -30,8 +30,6 @@ Configuration descriptor
 
 この記述子は、HID 装置で必要な 複数の従属クラス記述子 をグループ化するために定義される。`bDescriptorType` は `0x21`。`bLength`は 少なくとも 9バイト。
 
-<details>
-
 *Device Request*
 
 | Device Request                    | bmRequestType | bRequest | wValue              | wIndex        | wLength | Data       |
@@ -88,13 +86,9 @@ Configuration descriptor
 
 この項は従属クラス記述子の長さをバイト数で表す。`bDescriptorType` とペアで `bNumDescriptors` 回数ぶん繰り返すことができる。
 
-</details>
-
 ## HID報告記述子 HID Report Descriptor
 
 この記述子（HID_REPORT）は、[HID記述子](#HID記述子-human-interface-device-descriptor) の従属クラス記述子で、通常の記述子（Descriptor）とは全く様式が異なる。
-
-<details>
 
 - ヘッダが存在しない。全長と従属クラス符号（`0x22`）は [HID記述子](#HID記述子-human-interface-device-descriptor) で指定される。
 - この記述子内容は、HIDドライバで実装している "HIDレポートパーサー"に丸ごと渡される。つまりスクリプト言語の一種。"Report Protocol"入出力（バイナリ）フォーマットを決定する。
@@ -327,24 +321,16 @@ Report Count (8),
 
 - `bLongitemTag`は定義されていないが、`0xF0-0xFF` はベンダーが定義できる。
 
-</details>
-
 ## HID物性記述子 HID Physical Descriptor
 
 この記述子（HID_PHYSICAL）は、[HID記述子](#HID記述子-human-interface-device-descriptor) の従属クラス記述子で、通常の記述子（Descriptor）とは全く様式が異なる。
-
-<details>
 
 - ヘッダが存在しない。全長と従属クラス符号（`0x23`）は [HID記述子](#HID記述子-human-interface-device-descriptor) で指定される。
 - この記述子内容は、HIDドライバで実装している "HIDレポートパーサー"に丸ごと渡される。つまりスクリプト言語の一種。
 - 装置のどのセンサーが、人体のどの部位に関連付くかという情報を定義できる。正しく "人体入出力機器" らしい性質を与える。
 - この実装は完全に任意のため、滅多にお目にかかることがない。
 
-</details>
-
 ## HIDクラス要求記述子 HID Class Request Descriptor
-
-<details>
 
 HIDクラスは、以下の [標準インターフェース要求](USB_Enumeration#標準インターフェース要求-standard-interface-request) を拡張する。
 
@@ -496,8 +482,6 @@ if (bRequest == USB_REQ_HID_GetReport) {  /* 0x01 */
 }
 ```
 
-</details>
-
 ## 付録A:HID報告記述子サンプル
 
 こういうのは実例を見た方が早い。
@@ -505,8 +489,6 @@ if (bRequest == USB_REQ_HID_GetReport) {  /* 0x01 */
 ### 3-button Mouse
 
 標準HID装置なので、"Usage ID" が文字列でデバッグ表示されている。（なくてもよい）"Usage Minimum/Maximum" の用法に注目。
-
-<details>
 
 ```
 05 01  G Usage Page (Generic Desktop),        ;Use the Generic Desktop Usage Page
@@ -547,13 +529,9 @@ C0     M End Collection                       ;Close Mouse collection
 | 1    |      | X displacement |
 | 2    |      | Y displacement |
 
-</details>
-
 ### 101-Keyboard
 
 標準HID装置なので、"Usage ID" が文字列でデバッグ表示されている。（なくてもよい）"Usage Minimum/Maximum" の用法に注目。
-
-<details>
 
 ```
 05 01  G Usage Page (Generic Desktop),
@@ -624,13 +602,9 @@ C0     M End Collection                       ;Close Keyboard collection
 | 3   | COMPOSE     |
 | 4   | KANA        |
 
-</details>
-
 ### CMSIS-DAP/EDBG (Full-Speed)
 
 HIDクラスベンダー固有定義の、非常に単純な HID_REPORT の例。
-
-<details>
 
 ```
 06 00 FF  G Usage Page (Page# for Vendor-Specific),
@@ -661,8 +635,6 @@ C0        M End Collection                        ;Close collection
 *Feature Report is Binary Byte Array (4 byte)*
 
 - OCD 割込等で使われる。使わないならこの3個のアイテムは省略できる。
-
-</details>
 
 ## 関連リンク
 

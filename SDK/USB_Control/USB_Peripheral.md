@@ -22,8 +22,6 @@ AVR-DU系列の`USB0`周辺機能は、__XMEGA-AU__ 系列のそれとよく似�
 
 ### 使用できる USBベンダー／プロダクトID
 
-<details>
-
 本記事では USB-CDC互換実装を目指し、Windows／macosとも OS標準デバイスドライバによる USBシリアル通信の実現を目標とする。それに関連してVID／PIDペア、および供給者識別符号は、Microchip社公式 MCHP製品向け公開サンプルコードに準じて次を仮定する。
 
 - USB-CDC VID:`0x04D8` + PID:`0x0B15`
@@ -57,8 +55,6 @@ AVR-DU系列の`USB0`周辺機能は、__XMEGA-AU__ 系列のそれとよく似�
 - 自ずから、Windows 8 未満用の Microchip/Atmel 公式 USBドライバには AVR DU系統専用項目が存在しないため、既知の VID:PID ペアを流用するか、Windows 8 以降の標準 USBドライバを想定しなければならない。
 - 参考：[dfu-programmer/arguments.c](https://github.com/dfu-programmer/dfu-programmer/blob/master/src/arguments.c)
 
-</details>
-
 ## USB-CDC用 エンドポイントの設計
 
 USB-CDCでは以下の3組で計5個のエンドポイントを使用する。ここでいう入出力とはホスト側基準なので、デバイス側から見ると逆の名称である。
@@ -68,8 +64,6 @@ USB-CDCでは以下の3組で計5個のエンドポイントを使用する。�
 - EP1_IN - 割込送信: `TRNCOMPL`割込
 - EP2_OUT - バルク受信:
 - EP2_IN - バルク送信:
-
-<details>
 
 各エンドポイントには 8byteの仮想レジスタが割り当てられ、USB制御器（それ自体が一種の独立したマイクロコントローラーだ）から非同期で参照される。従ってこれらは必ず SRAM上に確保されなければならない。
 
@@ -383,13 +377,9 @@ ISR(USB0_BUSEVENT_vect) {
 
 > EP1_INの`UNFOVF`は`BUSNAK`の効果でホスト側がアンダーランになるとセットされる。
 
-</details>
-
 ## 制御転送 Control transactions
 
 制御転送のあらましは [USB2.0概説](https://avr.jp/user/EC/PDF/USBspcs.pdf) に過不足なく書かれている。この文書の記述範囲は USB物理通信でやりとりされる 4種類の USBパケットがどのようにエンコード／デコードされ、そのデータペイロードがワークメモリに対して読み書きされるかまでだ。
-
-<details>
 
 ```plain
         CONTROL IN        CONTROL OUT
@@ -487,8 +477,6 @@ if (EP0_SETUP.bRequest == CDC_REQ_SetLineEncoding) {
 }
 ```
 
-</details>
-
 ## USB 制御エニュメレーション
 
 ここまでの標準制御が実装できると、USB 制御エニュメレーションに進むことができる。このネゴシエートが完了するまでは他の制御通信が始まることはない。
@@ -496,8 +484,6 @@ if (EP0_SETUP.bRequest == CDC_REQ_SetLineEncoding) {
 本項については別項。*⇨* [*USB 2.0 制御エニュメレーション*](USB_Enumeration)
 
 ## 割込バルク転送 Bulk-IN interrupt transactions
-
-<details>
 
 USB-CDCプロトコルでは、割込バルク転送用のエンドポイント EP1_INを定義するが、実際のその使用はオプションだ。使用しないなら`EP1_IN.STATUS`の`BUSNAK`属性を事前に立てておき、ホストへは常に`NAK`（アンダーラン）を返すようにしておけば、あとは全く忘れてしまって良い。
 
@@ -523,13 +509,9 @@ if (bit_is_set(USB0_INTFLAGSB, USB_TRNCOMPL_bp)) {
 
 > USB-CDCの割込送信では`SerialState`を含む 10byteの定型フォーマットされた`CDC_REQ_SerialState`(`bRequest=0x20`)パケットを投げる。これは RS-232C の、TxD、RxD 以外のピン論理が変更されたことを ホストへ通知するために使われる。
 
-</details>
-
 ## バルク送信 Bulk-In sending transactions
 
 `SOF`割込の遅延送出を踏まえて`write()`関数を実装すると、次のように書ける。なおここではよくあるリングバッファは使わない。単一の送信バッファと`BUSNAK`および`UNFOVF`属性変化によるハードウェアフロー制御だけを使用する。
-
-<details>
 
 ```cpp
 /* 送信バッファが空になるのを待つ：ブロッキングあり */
@@ -587,13 +569,9 @@ size_t write_blocks (const void* _buffer, size_t _length) {
 
 > USBエニュメレーション中の ディスクリプタ構造体送信は、この方法を使うと `BOOTROW` や `USERROW` 拡張メモリ領域に置いたまま `memcpy` なしで直接渡すことができる。
 
-</details>
-
 ## バルク受信 Bulk-OUT receiving transactions
 
 バルク受信では`MULTIPKT`を使うか否かで戦略が異なる。
-
-<details>
 
 1文字単位でデータを扱うキャラクタデバイス型の通信では`MULTIPKT`は無効とし、`ACK`と`NAK`（オーバーラン）を意識的に使い分けるハードウェアフロー制御が適する。
 
@@ -666,11 +644,7 @@ size_t read_blocks (void* _buffer, size_t _length) {
 
 `MULTIPKT`受信でのこの性質は、送信データ塊が定型長のブロックデバイス型実装では問題にならないが、キャラクタデバイス型で不定長のデータを扱う対話型の実装では __文字落ち__ を飲まなければならないので都合が悪い。よって文字単位での通信を目的とするなら`MULTIPKT`機能無効のほうが適する。
 
-</details>
-
 ## その他の TIPS
-
-<details>
 
 ### エンドポイントFIFOの読み方
 
@@ -797,8 +771,6 @@ $ ls -1 /dev/cu.*
 
 - Mass Storage 装置では省略禁止かつ 16進数（大文字）表記で 12桁以上が必要とされる。
 
-</details>
-
 ## まとめ／要点
 
 ここまでの考察と検証で、AVR-DU系列での USB-CDCの実装が可能になった。実際には構成ディスクリプタの設計やそのエニュメレーション（承認確認）、USB-CDC仕様に備わる付帯機能（`LineEncoding`や`SerialState`）への対応など多岐にわたるコードを記述しなければならないが、それでも USBプロトコルスタックの中核は 3KiB程度を目安に実装することができた。
@@ -810,8 +782,6 @@ $ ls -1 /dev/cu.*
 - `UNFOVF`がセットされたなら、直近で再送による USBホストの応答が期待できる。
 - `SOF`割込は 1ms につき 1回発生しうる。
 - IN方向では`MULTIPKT`機能を活用すると便利。OUT方向は目的によって選択する。
-
-<details>
 
 以下は記事中では端折ったが、実装のコツとして挙げておく。
 
@@ -825,8 +795,6 @@ $ ls -1 /dev/cu.*
 - (`BUS`)`RESET`割込が届いたら、`USB0_ADDR`を 0にリセットし、新たなエニュメレーション開始に備えなければならない。
 - バスパワー機器で(`BUS`)`SUSPEND`割込が届いたら、7ms 以内に低消費電力状態（0.5mA〜2mA以下）へ移行しなければ電力喪失の恐れがある。
 - バスパワー機器で(`BUS`)`RESUME`割込が届いたら、通常電力状態（最大500mA、構成ディスクリプタ内で必要電力量を指定）に戻って良い。
-
-</details>
 
 ## 関連リンク
 

@@ -74,8 +74,6 @@
 
 *既知の CDCインターフェース補助クラス符号の一覧*
 
-<details>
-
 | Code | Class subclass                    |
 | ---- | --------------------------------- |
 | 0x01 | Direct Line Control Model         |
@@ -92,13 +90,9 @@
 | 0x0C | Ethernet Emulation Model          |
 | 0x0D | Network Control Model             |
 
-</details>
-
 #### CDC Interface Protocol code
 
 *既知の CDCインターフェース規約符号の一覧*
-
-<details>
 
 | Code | Class Protocol                            |
 | ---- | ----------------------------------------- |
@@ -112,8 +106,6 @@
 | 0x07 | Ethernet Emulation Model                  |
 | 0xFE | External Protocol: Functional defne       |
 | 0xFF | Vendor-specific                           |
-
-</details>
 
 ## Class-Specific Functional Descriptor
 
@@ -135,8 +127,6 @@
 #### Class-Specific Functional Descriptor subtype code
 
 *既知の従属機能符号一覧*
-
-<details>
 
 | Subtype | Functional description                               |
 | ------- | ---------------------------------------------------- |
@@ -167,8 +157,6 @@
 | 0x18    | Telephone Control Model                              |
 | 0x19    | OBEX Service Identifier                              |
 | 0x1A    | NCM                                                  |
-
-</details>
 
 ### Header Functional Descriptor
 

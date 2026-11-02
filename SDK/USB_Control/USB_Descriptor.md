@@ -11,8 +11,6 @@
 
 この 装置要求は、さまざまな構成記述子（ディスクリプタ）の返答を要求する。USB エニュメレーションの根幹。EP0_SETUP の `wValue` に記述子種別と指示指標番号、`wIndex` に 0または言語ID、`wLength` に返却すべき `DATA`長が格納されている。
 
-<details>
-
 | Device Request                    | bmRequestType | bRequest | wValue              | wIndex        | wLength | Data     |
 | --------------------------------- | ------------- | -------- | ------------------- | ------------- | ------- | -------- |
 | [GET_DESCRIPTOR](#get_descriptor) | 1 00 00000    | 0x06     | 記述子種別/指標番号 | 0または言語ID | *       | 記述内容 |
@@ -89,13 +87,9 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 - UAC - *USB Audio Class*
 - UVC - *USB Video Class*
 
-</details>
-
 ## 装置記述子 Device Descriptor
 
 この記述子は USB装置全体の基本情報を表明し、列挙子木の根として ただひとつが定義される。`bDescriptorType`は 0x01。`bLength`は 18バイト（0x12）固定。
-
-<details>
 
 | Ofs | Size | Field                                                  | Type           | Description                        |
 | --- | ---- | ------------------------------------------------------ | -------------- | ---------------------------------- |
@@ -232,13 +226,9 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 
 0x01 以上の、装置で支援される 構成記述子の数。普通 0x00 ではありえない。
 
-</details>
-
 ## 構成記述子 Configuration Descriptor
 
 この記述子は 装置記述子の下位に連なる列挙子木の枝葉として ひとつ以上が定義される。`bDescriptorType` は 0x02。`bLength`は 9バイト（0x09）固定。
-
-<details>
 
 装置記述子は全体でひとつしか存在できないが、構成記述子は複数持つことができる。それぞれが異なるインタフェース記述子（とエンドポイント記述子）をまとめることができ、異なる電力形態を定義することができる。
 
@@ -289,11 +279,7 @@ USB 2.0 までは、装置の バス給電での最大要求電流を 2mA 単位
 - 盲目的に最大値を書くべきではない。例えばバス給電 4ポート USBハブ経由で確実に動作が期待されるのは 100mA（`0x32`）以下だろう。
 - USB 3.0 以降は 8mA 単位で指定するよう変更され、バス給電機器は 最大 900mA（0x70）まで要求可能。
 
-</details>
-
 ## 全般構成記述子 General Configuration Descriptor
-
-<details>
 
 この特別な構成記述子要求は、[CONFIGURATION](#構成記述子-configuration-descriptor) の [wTotalLength](#wtotallength) がゼロでない場合、そのバイト長で 構成記述子を "呼び直す" 動作である。基本となる 構成記述子 の後には [INTERFACE_ASSOCIATION](#インターフェース関連記述子-interface-association-descriptor)（IAD）構成等がまとめて列挙できる。
 
@@ -334,13 +320,9 @@ RQ=00:09:0001:0000:0000           SET_CONFIGURATION (#1)  ;End Enumeration
 
 INTERFACE_ASSOCIATION や CS_INTERFACE といった クラス固有定義に関わる従属記述子は、標準要求で個別に取得されることはない。全般構成記述子要求でのみ、一括して取得される。
 
-</details>
-
 ## 文字列記述子 String Descriptor
 
 この記述子は [iManufacturer,iProduct,iSerialNumber,](#imanufacturer-iproduct-iserialnumber)[iConfiguration,](#iconfiguration)[iInterface](#iinterface) 等から間接的に参照される。参照される指標番号は、0x00 については装置が 支援可能な 言語識別ID のカタログ要求となり、そうでなければ UTF-16 符号化文字列実体の要求となる。
-
-<details>
 
 ### wLANGID
 
@@ -378,13 +360,9 @@ INTERFACE_ASSOCIATION や CS_INTERFACE といった クラス固有定義に関�
 
 指標番号は 常に 0x00 以外となるが、必ずしも連番である必要はない。例えば [bDescriptorType](#bdescriptortype) や [bConfigurationValue](#bconfigurationvalue) で使用されない空番に指標番号を割り当てると、すべての記述子を単一のアドレス参照テーブルで列挙して管理することが容易になる。
 
-</details>
-
 ## インターフェース記述子 Interface Descriptor
 
 この記述子は 構成記述子の下位に連なる列挙子木の枝葉として ひとつ以上が定義される。`bDescriptorType` は 0x04。`bLength`は 9バイト（0x09）固定。
-
-<details>
 
 | Ofs | Size | Field                                     | Type           | Description                                    |
 | --- | ---- | ----------------------------------------- | -------------- | ---------------------------------------------- |
@@ -426,13 +404,9 @@ INTERFACE_ASSOCIATION や CS_INTERFACE といった クラス固有定義に関�
 
 このインタフェース記述子を説明する識別記述を指す指標番号（Index）で、未使用なら 0x00 とする。実体は [文字列記述子](#文字列記述子-string-descriptor) で取得される。
 
-</details>
-
 ## エンドポイント記述子 Endpoint Descriptor
 
 この記述子は 構成記述子の下位に連なる列挙子木の枝葉として ひとつ以上が定義される。`bDescriptorType` は 0x05。`bLength`は 7バイト（0x07）固定。
-
-<details>
 
 | Ofs | Size | Field                                 | Type       | Description                      |
 | --- | ---- | ------------------------------------- | ---------- | -------------------------------- |
@@ -521,13 +495,9 @@ INTERFACE_ASSOCIATION や CS_INTERFACE といった クラス固有定義に関�
 
 - https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/usbspec/ns-usbspec-_usb_endpoint_descriptor
 
-</details>
-
 ## 構成修飾記述子 Device Qualifier Descriptor
 
 この記述子は、装置の通信速度を変更できるときに要求される。`bDescriptorType` は 0x06。`bLength`は 10バイト（0x0A）固定。
-
-<details>
 
 現在選択されている速度そのままで通信を継続する（あるいは速度変更に対応しない）装置ではこれを無視して `ZLP`を返せば良い。記述子の内容は [装置記述子](#装置記述子-device-descriptor)に似ており、オフセット 8から 16の 9バイトが抜かれ、最後に予約バイトを付加している。
 
@@ -546,8 +516,6 @@ INTERFACE_ASSOCIATION や CS_INTERFACE といった クラス固有定義に関�
 - 装置の [bcdUSB](#bcdusb) とホストの既定バージョンと合わないときは、1回は要求されるとみなして良い。
 - [装置記述子](#装置記述子-device-descriptor) の `bMaxPacketSize` が 64 の場合、"High-Speed" 対応可能かを確認すべく要求される。
 - 実際の対応速度や実装は、[bNumConfigurations](#bnumconfigurations) で示される [構成記述子](#構成記述子-configuration-descriptor) 麾下の内容で決まる。
-
-</details>
 
 ## 別速度設定記述子 Other Speed Configuration Descriptor
 
@@ -570,8 +538,6 @@ INTERFACE_ASSOCIATION や CS_INTERFACE といった クラス固有定義に関�
 ## インターフェース関連記述子 Interface Association Descriptor
 
 この記述子（IAD）は、複数のインターフェース記述を束ね、ひと組の機能（Function）としてグループ化するために定義される。`bDescriptorType` は 0x0B。`bLength`は 8バイト（0x08）固定。
-
-<details>
 
 | Ofs | Size | Field                                   | Type           | Description                                         |
 | --- | ---- | --------------------------------------- | -------------- | --------------------------------------------------- |
@@ -618,8 +584,6 @@ INTERFACE_ASSOCIATION や CS_INTERFACE といった クラス固有定義に関�
 ### iFunction
 
 このインタフェース記述子を説明する識別記述を指す指標番号（Index）で、未使用なら 0x00 とする。実体は [文字列記述子](#文字列記述子-string-descriptor) で取得される。
-
-</details>
 
 ## 関連リンク
 
