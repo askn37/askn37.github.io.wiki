@@ -513,8 +513,7 @@ INTERFACE_ASSOCIATION や CS_INTERFACE といった クラス固有定義に関�
 | 8   | 1    | [bNumConfigurations](#bnumconfigurations) | 数値           | 使用可能な構成記述数                 |
 | 9   | 1    | Reserved                                  |                |                                      |
 
-- 装置の [bcdUSB](#bcdusb) とホストの既定バージョンと合わないときは、1回は要求されるとみなして良い。
-- [装置記述子](#装置記述子-device-descriptor) の `bMaxPacketSize` が 64 の場合、"High-Speed" 対応可能かを確認すべく要求される。
+- 装置の [bcdUSB](#bcdusb) とホストの既定バージョンと合わないときは、1回は要求されるとみなして良い。[装置記述子](#装置記述子-device-descriptor) の `bMaxPacketSize` が 64 の場合、"High-Speed" 対応可能かを確認すべく要求される。
 - 実際の対応速度や実装は、[bNumConfigurations](#bnumconfigurations) で示される [構成記述子](#構成記述子-configuration-descriptor) 麾下の内容で決まる。
 
 ## 別速度設定記述子 Other Speed Configuration Descriptor
@@ -532,8 +531,8 @@ INTERFACE_ASSOCIATION や CS_INTERFACE といった クラス固有定義に関�
 | 7   | 1    | [bmAttributes](#bmattributes)               | ビット定義 | （後述）                                      |
 | 8   | 1    | [bMaxPower](#bmaxpower)                     | 数値       | 2mA単位の最大要求電流（0x01-0xFA）            |
 
-- `bDescriptorType` が異なる以外は [構成記述子](#構成記述子-configuration-descriptor) と全く同じ構造で、その機能も同じである。つまりこれが読まれると [全般構成記述子](#全般構成記述子-general-configuration-descriptor) も続いて要求されるので、直後に必要な [インターフェース記述子](#インターフェース記述子-interface-descriptor) と [エンドポイント記述子](#エンドポイント記述子-endpoint-descriptor) を列挙する必要がある。
-- "High-Speed" を有効化するには、[構成記述子](#構成記述子-configuration-descriptor)の `bMaxPacketSize` を必ず 64、バルク[エンドポイント記述子](#エンドポイント記述子-endpoint-descriptor)の `wMaxPacketSize` を必ず 512 に指定する。
+- `bDescriptorType` が異なる以外は [構成記述子](#構成記述子-configuration-descriptor)と全く同じ構造で、その機能も同じである。つまりこれが読まれると [全般構成記述子](#全般構成記述子-general-configuration-descriptor)も続いて要求されるので、直後に必要な [インターフェース記述子](#インターフェース記述子-interface-descriptor)と [エンドポイント記述子](#エンドポイント記述子-endpoint-descriptor)を列挙する必要がある。
+- "High-Speed" を有効化するには、[構成記述子](#構成記述子-configuration-descriptor)または[構成修飾記述子](#構成修飾記述子-device-qualifier-descriptor)の [bcdUSB](#bcdusb)を `0x2**`、`bMaxPacketSize` を必ず 64、バルク[エンドポイント記述子](#エンドポイント記述子-endpoint-descriptor)の `wMaxPacketSize` を必ず 512 に指定する。
 
 ## インターフェース関連記述子 Interface Association Descriptor
 
