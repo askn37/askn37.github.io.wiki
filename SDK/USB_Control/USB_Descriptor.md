@@ -45,21 +45,21 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 
 記述子種別値 には以下の種類がある。一般に 0x01,0x02,0x04,0x05 の対応は必須。
 
-| bDescriptorType | Descriptor                                                                            | bLength | Description             |
-| --------------- | ------------------------------------------------------------------------------------- | ------- | ----------------------- |
-| 0x01            | [DEVICE](#装置記述子-device-descriptor)                                               | 18      | 必須                    |
-| 0x02            | [CONFIGURATION](#構成記述子-configuration-descriptor)                                 | 9       | ひとつ以上必須          |
-| 0x03            | [STRING](#文字列記述子-string-descriptor)                                             |         | 任意                    |
-| 0x04            | [INTERFACE](#インターフェース記述子-interface-descriptor)                             | 9       | ひとつ以上必須          |
-| 0x05            | [ENDPOINT](#エンドポイント記述子-endpoint-descriptor)                                 | 7       | エンドポイント0以外必須 |
-| 0x06            | [DEVICE_QUALIFIER](#構成修飾記述子-device-qualifier-descriptor)                       |         | Hi-Speed (USB 2.0 のみ) |
-| 0x07            | [OTHER_SPEED_CONFIGURATION](#別速度設定記述子-other-speed-configuration-descriptor)   |         | Hi-Speed (USB 2.0 のみ) |
-| 0x08            | INTERFACE_POWER                                                                       |         | (Deprecated)            |
-| 0x09            | OTG                                                                                   |         | OTG サポート            |
-| 0x0B            | [INTERFACE_ASSOCIATION](#インターフェース関連記述子-interface-association-descriptor) |         | IAD サポート            |
-| 0x0F            | BOS                                                                                   |         | USB 2.1 以降            |
-| 0x10            | DEVICE_CAPABILITY                                                                     |         | USB 2.1 BOS             |
-| 0x30            | SUPERSPEED_USB_ENDPOINT_COMPANION                                                     |         | USB 3.0 Super-Speed     |
+| bDescriptorType | Descriptor                                                                            | bLength | Description               |
+| --------------- | ------------------------------------------------------------------------------------- | ------- | ------------------------- |
+| 0x01            | [DEVICE](#装置記述子-device-descriptor)                                               | 18      | 必須                      |
+| 0x02            | [CONFIGURATION](#構成記述子-configuration-descriptor)                                 | 9       | ひとつ以上必須            |
+| 0x03            | [STRING](#文字列記述子-string-descriptor)                                             |         | 任意                      |
+| 0x04            | [INTERFACE](#インターフェース記述子-interface-descriptor)                             | 9       | ひとつ以上必須            |
+| 0x05            | [ENDPOINT](#エンドポイント記述子-endpoint-descriptor)                                 | 7       | エンドポイント0以外必須   |
+| 0x06            | [DEVICE_QUALIFIER](#構成修飾記述子-device-qualifier-descriptor)                       |         | High-Speed (USB 2.0 のみ) |
+| 0x07            | [OTHER_SPEED_CONFIGURATION](#別速度設定記述子-other-speed-configuration-descriptor)   |         | High-Speed (USB 2.0 のみ) |
+| 0x08            | INTERFACE_POWER                                                                       |         | (Deprecated)              |
+| 0x09            | OTG                                                                                   |         | OTG サポート              |
+| 0x0B            | [INTERFACE_ASSOCIATION](#インターフェース関連記述子-interface-association-descriptor) |         | IAD サポート              |
+| 0x0F            | BOS                                                                                   |         | USB 2.1 以降              |
+| 0x10            | DEVICE_CAPABILITY                                                                     |         | USB 2.1 BOS               |
+| 0x30            | SUPERSPEED_USB_ENDPOINT_COMPANION                                                     |         | USB 3.0 Super-Speed       |
 
 - 例えば DFU（*Device Firmware Upgrade*）プロトコルは エンドポイント0 だけで実装されるため、エンドポイント記述子を実装していない。
 - USB 2.0 の場合、Low/Full-Speed 装置であっても DEVICE_QUALIFIER 記述子は呼ばれるため、応答を返す必要がある。
@@ -198,6 +198,7 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 | 0x01xx      | 8          |
 | 0x0200 以上 | 8,16,32,64 |
 
+- Full-Speed 以上は必ず 64 とする。
 - エンドポイント0 については、実装されることが絶対条件なのでこれ以外の設定は必要とされず、対応するエンドポイント記述子も存在しない。
 
 ### idVendor / idProduct
@@ -460,14 +461,15 @@ INTERFACE_ASSOCIATION や CS_INTERFACE といった クラス固有定義に関�
 
 当該エンドポイントの ペイロード長をバイト単位で指定する。Bit[10-0] が有効。エンドポイントの性質によって許される値が異なる。
 
-| Type        | USB 3.0 SS | USB 2.0 HS | USB 1.1 FS | USB 1.1 LS |
-| ----------- | ---------- | ---------- | ---------- | ---------- |
-| Control     | 512        | 64         | 8,16,32,64 | 8          |
-| Bulk        | 1023       | 512        | 8,16,32,64 | -          |
-| Interrupt   | 0-1024     | 0-1024     | 0-64       | 8          |
-| Isochronous | 0-1024     | 0-1024     | 0-1023     | -          |
+| Type        | Super-Speed | High-Speed | Full-Speed | Low-Speed |
+| ----------- | ----------- | ---------- | ---------- | --------- |
+| Control     | 512         | 64         | 8,16,32,64 | 8         |
+| Bulk        | 1024        | 512        | 8,16,32,64 | -         |
+| Interrupt   | 0-1024      | 0-1024     | 0-64       | 8         |
+| Isochronous | 0-1024      | 0-1024     | 0-1023     | -         |
 
 - Bit[15-11] は予約されており、0とすべき。広帯域エンドポイント拡張仕様（USB 2.0 High-Speed, High Bandwidth Endpoint）で使用される。
+- Full-Speed 等時転送は、最大値が 1023 であることに注意。
 
 ### bInterval
 
