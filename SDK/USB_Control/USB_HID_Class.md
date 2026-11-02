@@ -225,6 +225,8 @@ Configuration descriptor
 - "Report ID"アイテムは、指定した値を前置子として "Report" の前に挿入する。ビットフィールド途中であれば次のバイト境界へ ゼロパディングされる。
 - "Report ID"は、未定義と、ゼロ指定は区別される。未定義なら "Report ID"バイト項（つまり定数）は生成されない。
 
+> Usage Page/ID の規約は、参考リンクの "HID Usage Tables" を参照。 
+
 #### 分解能換算
 
 "Logical / Physical"アイテムは、分解能を定義する。例えば温度装置から 0〜999 が送られ、これを応用記述が 32〜212華氏度として受け取るなら "Logical Min,Max = 0,999"、"Physical Min,Max = 32,212" と表現する。
@@ -641,5 +643,6 @@ C0        M End Collection                        ;Close collection
 - [USB協会](https://usb.org/)
   - [USB協会 Defined Class Codes](https://www.usb.org/defined-class-codes)
   - [Device Class Definition for HID 1.11](https://usb.org/document-library/device-class-definition-hid-111)
+  - [HID Usage Tables 1.7](https://usb.org/document-library/hid-usage-tables-17)
   - [HID Descriptor Tool](https://usb.org/document-library/hid-descriptor-tool) - Legacy
   - [Waratah](https://github.com/microsoft/hidtools) - New HID Descriptor Tool from Microsoft / Github
