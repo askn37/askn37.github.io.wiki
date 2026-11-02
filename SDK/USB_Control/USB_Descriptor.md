@@ -532,8 +532,8 @@ INTERFACE_ASSOCIATION や CS_INTERFACE といった クラス固有定義に関�
 | 7   | 1    | [bmAttributes](#bmattributes)               | ビット定義 | （後述）                                      |
 | 8   | 1    | [bMaxPower](#bmaxpower)                     | 数値       | 2mA単位の最大要求電流（0x01-0xFA）            |
 
-- "High-Speed" を有効化するには、`bMaxPacketSize` を必ず 64、バルクエンドポイントの `wMaxPacketSize` を必ず 512 に指定する。
 - `bDescriptorType` が異なる以外は [構成記述子](#構成記述子-configuration-descriptor) と全く同じ構造で、その機能も同じである。つまりこれが読まれると [全般構成記述子](#全般構成記述子-general-configuration-descriptor) も続いて要求されるので、直後に必要な [インターフェース記述子](#インターフェース記述子-interface-descriptor) と [エンドポイント記述子](#エンドポイント記述子-endpoint-descriptor) を列挙する必要がある。
+- "High-Speed" を有効化するには、[構成記述子](#構成記述子-configuration-descriptor)の `bMaxPacketSize` を必ず 64、バルク[エンドポイント記述子](#エンドポイント記述子-endpoint-descriptor)の `wMaxPacketSize` を必ず 512 に指定する。
 
 ## インターフェース関連記述子 Interface Association Descriptor
 
