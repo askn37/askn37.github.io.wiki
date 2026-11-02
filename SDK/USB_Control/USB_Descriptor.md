@@ -55,7 +55,7 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 | 0x04            | [INTERFACE](#インターフェース記述子-interface-descriptor)                             | 9       | ひとつ以上必須          |
 | 0x05            | [ENDPOINT](#エンドポイント記述子-endpoint-descriptor)                                 | 7       | エンドポイント0以外必須 |
 | 0x06            | [DEVICE_QUALIFIER](#構成修飾記述子-device-qualifier-descriptor)                       |         | Hi-Speed (USB 2.0 のみ) |
-| 0x07            | OTHER_SPEED_CONFIGURATION                                                             |         | Hi-Speed (USB 2.0 のみ) |
+| 0x07            | [OTHER_SPEED_CONFIGURATION](#別速度設定記述子-other-speed-configuration-descriptor)   |         | Hi-Speed (USB 2.0 のみ) |
 | 0x08            | INTERFACE_POWER                                                                       |         | (Deprecated)            |
 | 0x09            | OTG                                                                                   |         | OTG サポート            |
 | 0x0B            | [INTERFACE_ASSOCIATION](#インターフェース関連記述子-interface-association-descriptor) |         | IAD サポート            |
@@ -126,11 +126,12 @@ if (bRequest == USB_REQ_GetDescriptor) {  /* 0x06 */
 | USB 1.0  | 0x0100 | （新規非推奨）   |
 | USB 1.1  | 0x0101 | 1.0 Minor Fix    |
 | USB 2.0  | 0x0200 |                  |
+| USB 2.1  | 0x0201 | （BOS対応）      |
 | USB 2.10 | 0x0210 | （3.0 backport） |
 | USB 3.0  | 0x0300 |                  |
 
 - USB 1.1 は、従前の曖昧な仕様の厳格化を図っただけなので、実質 1.0 と変わりがない。
-- USB 2.10（2.1ではない）は、公式規約としては実在しない。しかし USB 3.0 と互換性のある装置要求が可能な場合に表明するケースがある。実際に USB協会公式の [Mass Storage Bulk Only 1.0](https://usb.org/document-library/mass-storage-bulk-only-10) で用例が見られる。いわば隠しバージョン。
+- USB 2.1 と 2.10 は、公式規約としては実在しない。しかし USB 3.0 と互換性のある装置要求が可能な場合に表明するケースがある。実際に USB協会公式の [Mass Storage Bulk Only 1.0](https://usb.org/document-library/mass-storage-bulk-only-10) で用例が見られる。いわば隠しバージョン。
 - AVR DU系統では USB 2.0 を名乗れば問題ない。ソフトウェア的に USB 1.1 を名乗っても構わないが、エンドポイントペイロード長 [wMaxPacketSize](#wmaxpacketsize) が制限される。
 
 ### bDeviceClass
@@ -543,9 +544,28 @@ INTERFACE_ASSOCIATION や CS_INTERFACE といった クラス固有定義に関�
 | 9   | 1    | Reserved                                  |                |                                      |
 
 - 装置の [bcdUSB](#bcdusb) とホストの既定バージョンと合わないときは、1回は要求されるとみなして良い。
+- [装置記述子](#装置記述子-device-descriptor) の `bMaxPacketSize` が 64 の場合、"High-Speed" 対応可能かを確認すべく要求される。
 - 実際の対応速度や実装は、[bNumConfigurations](#bnumconfigurations) で示される [構成記述子](#構成記述子-configuration-descriptor) 麾下の内容で決まる。
 
 </details>
+
+## 別速度設定記述子 Other Speed Configuration Descriptor
+
+この記述子は、装置の通信速度を変更できるときに要求される。`bDescriptorType` は 0x07。`bLength`は 9バイト（0x09）固定。有効な [構成修飾記述子](#構成修飾記述子-device-qualifier-descriptor) が認識されたのちに要求される。なお USB 3.0 では使用されない。
+
+| Ofs | Size | Field                                       | Type       | Description                                   |
+| --- | ---- | ------------------------------------------- | ---------- | --------------------------------------------- |
+| 0   | 1    | bLength                                     | 数値       | 記述子全体長（0x09）                          |
+| 1   | 1    | [bDescriptorType](#bdescriptortype)         | 定数       | 記述子種別値（0x07）OTHER_SPEED_CONFIGURATION |
+| 2   | 2    | [wTotalLength](#wtotallength)               | 数値       | この構成に含まれる全記述子の総バイト数        |
+| 4   | 1    | [bNumInterfaces](#bnuminterfaces)           | 数値       | この構成に含まれるインターフェース数          |
+| 5   | 1    | [bConfigurationValue](#bconfigurationvalue) | 数値       | この構成を特定する指標番号                    |
+| 6   | 1    | [iConfiguration](#iconfiguration)           | 指標番号   | この記述子を説明する文字列記述子指標番号      |
+| 7   | 1    | [bmAttributes](#bmattributes)               | ビット定義 | （後述）                                      |
+| 8   | 1    | [bMaxPower](#bmaxpower)                     | 数値       | 2mA単位の最大要求電流（0x01-0xFA）            |
+
+- "High-Speed" を有効化するには、`bMaxPacketSize` を必ず 64、バルクエンドポイントの `wMaxPacketSize` を必ず 512 に指定する。
+- `bDescriptorType` が異なる以外は [構成記述子](#構成記述子-configuration-descriptor) と全く同じ構造で、その機能も同じである。つまりこれが読まれると [全般構成記述子](#全般構成記述子-general-configuration-descriptor) も続いて要求されるので、直後に必要な [インターフェース記述子](#インターフェース記述子-interface-descriptor) と [エンドポイント記述子](#エンドポイント記述子-endpoint-descriptor) を列挙する必要がある。
 
 ## インターフェース関連記述子 Interface Association Descriptor
 

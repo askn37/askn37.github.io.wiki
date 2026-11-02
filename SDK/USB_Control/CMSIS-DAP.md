@@ -83,10 +83,10 @@ UPDI4AVR と euboot の視点；
 
 *wMaxPacketSize*
 
-| Speed      | EP1 | EP2 | EP3 |
-| ---------- | --- | --- | --- |
-| Full-Speed | 64  | 64  | 4   |
-| High-Speed | 512 | 512 | 4   |
+| Speed                | EP1 | EP2 | EP3 |
+| -------------------- | --- | --- | --- |
+| Full-Speed (USB 2.0) | 64  | 64  | 4   |
+| High-Speed (USB 3.0) | 512 | 512 | 4   |
 
 - この値は DAP_Info#Packet_Size 取得値と一致するはずだ。
 
