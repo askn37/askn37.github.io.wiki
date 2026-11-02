@@ -131,6 +131,7 @@ __警告: Arduino互換APIは提供されない。__
         - [USB Device Firmware Upgrade 規約 Revision 1.1](USB_DFU) :new:
         - [Atmel USB DFU Bootloader](USB_ATML_DFU) :new:
         - [Atmel USB FLIP DFU Protocol (AVR4023)](USB_ATML_FLIP_DFU) :new:
+      - [CMSIS-DAP Protocol / EDBG-based Protocol](CMSIS-DAP) :new:
 - __Appendix__
   - [modernAVR 周辺機能比較一覧](Peripheral)
   - [ICSPコネクタ端子配列](ICSP_Connector)
