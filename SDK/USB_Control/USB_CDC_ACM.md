@@ -210,7 +210,7 @@
 | 1   | SET_LINE_CODING, SET_CONTROL_LINE_STATE, GET_LINE_CODING, SERIAL_STATE |
 | 0   | SET_COMM_FEATURE, CLEAR_COMM_FEATURE, GET_COMM_FEATURE                 |
 
-- 一般的な UART変換装置では、`0x02` または `0x06` であることが多い。 
+- 一般的な UART変換装置では、`0x02` または `0x03` であることが多い。 
 
 ### Call Management Functional Descriptor
 
