@@ -149,6 +149,20 @@ C0        M End Collection                        ;Close collection
 - EP1/EP2 送受信とも、64（または512）バイト固定長を 1フレームとし、先頭 第1バイトで DAPコマンドを表す。第2バイト以降は各コマンドでフォーマットが異なる。
 - EP1 で要求された DAPコマンドに対し、EP2 で同じ DAPコマンドで応答を返すと、1回の DAPコマンドセットが完了する。
 
+```
+Host to Device Request
+| BYTE | SHORT *| WORD ***|
+> CMD  | RecLen | Data    |
+|******|********|+++++++++|
+
+Device to Host Response
+| BYTE ***| WORD **********|
+< (CMD)   | Register Value |
+|*Reserved|****************|
+```
+
+- 応答の最初の1バイトは、仕様では未定義で、慣例的には コマンド番号で折り返す。
+
 | Command     | Group           | Description            |
 | ----------- | --------------- | ---------------------- |
 | 0x00        | General         | DAP_Info               |
@@ -188,7 +202,7 @@ C0        M End Collection                        ;Close collection
 
 - DAP_Info は、すべての対応装置でなにがしか実装されているはず。それ以外はベンダーで対応の可否が異なる。
 - DAP_HostStatus は接続テスト用で、装置に装備した LEDを任意で”Lチカ”させられる機能。ないこともある。
-- DAP_Connect / DAP_Disconnect は、SWO/JTAG の接続開始／終了制御する機能。たいてい実装されている。
+- DAP_Connect / DAP_Disconnect は、装置=ターゲット間との接続開始／終了制御する機能。たいてい実装されている。
 - UART COM群は、CDC-ACMの SerialState 等と同じ機能を、DAPコマンド層で扱えるようにしたもの。OCD（GDB）経由での制御を想定。
 - `0x80`から`0x9F`の 32個の IDは、ベンダーコマンドセクションという。この範囲は各ベンダーが自由に定義することができるが、当然ベンダーが異なれば IDが重複することになるので、DAP_Info#Product_Name コマンド等で どのベンダー対応なのかを識別できることが好ましい。
 
@@ -197,7 +211,7 @@ C0        M End Collection                        ;Close collection
 DAP_Info コマンドは、すべて 2バイトからなり、EP1_OUTで送出される。第2バイトに機能ID が指定される。装置からの応答は EP2_INを通じて行い、第1バイトにコマンド番号、第2バイトに続くデータ長、第3バイト以降に結果を格納する。
 
 - 全ての実装で全ての機能が実装されているわけではない。おもな対応機能は "Capabilities" で返すビットマップで示される。
-- 結果の "String" は ASCIIZ 形式（C言語型）が想定される。ゼロ長応答可。*UTF16-LE ではない*
+- 結果の "String" は UTF8 形式。ゼロ長応答可。*UTF16-LE ではない*
 
 | ID   | Function                   | Response |
 | ---- | -------------------------- | -------- |
@@ -211,7 +225,7 @@ DAP_Info コマンドは、すべて 2バイトからなり、EP1_OUTで送出�
 | 0x08 | Target Board Name          | String   |
 | 0x09 | Product Firmware Version   | String   |
 | 0xF0 | Capabilities               | BYTE(1)  |
-| 0xF1 | Test Domain Timer          | LONG(8)  |
+| 0xF1 | Test Domain Timer          | DWORD(8) |
 | 0xFB | UART Receive Buffer Size   | WORD(4)  |
 | 0xFC | UART Transmit Buffer Size  | WORD(4)  |
 | 0xFD | SWO Trace Buffer Size      | WORD(4)  |
@@ -219,7 +233,7 @@ DAP_Info コマンドは、すべて 2バイトからなり、EP1_OUTで送出�
 | 0xFF | maximum Packet Size        | SHORT(2) |
 
 - "CMSIS-DAP Protocol Version" は "2.1.2" 等と書く。
-- "Test Domain Timer" は Cortex 依存の汎用 32 bit タイマー設定周波数。*FLOAT(8)かも*
+- "Test Domain Timer" は Cortex 依存の汎用 32 bit タイマー設定周波数。*FLOATかも*
 - "UART Buffer Size" は、フロー制御非対応 UARTでの文字落ち救済に関わる。
 - "maximum Packet Size" は重要で、最大コマンド長が 64 か 512（あるいはそれ以外）かは、これで検証できる。
 
@@ -239,8 +253,8 @@ DAP_Info コマンドは、すべて 2バイトからなり、EP1_OUTで送出�
 | 7   | UART Communication Port |
 | 8   | USB COM Port            |
 
-- Bit3 は SWO物理層がマンチェスタ符号化対応という意味。*送信はともかく受信回路が面倒なやつ*
-- Bit7 は 装置の UARTポートが外部開放、Bit8 は VCP（Virtual COM）対応の意味。VCPのみ有効だと内部完結なので、ボーレート設定に意味がないことがわかる。
+- Bit3 は SWO物理層がマンチェスタ符号化方式という意味。*送信はともかく受信回路が面倒なやつ*
+- Bit7 は DAP_UART コマンド群対応の意味、Bit8 は VCP（Virtual COM）対応の意味。
 - ベンダー拡張しか実装しない装置の場合、全部非サポートという応答も普通にある。*euboot はそう*
 
 ### DAP Other Commands
