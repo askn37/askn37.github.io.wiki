@@ -135,10 +135,11 @@ __警告: Arduino互換APIは提供されない。__
 - __Appendix__
   - [modernAVR 周辺機能比較一覧](Peripheral)
   - [ICSPコネクタ端子配列](ICSP_Connector)
-  - [Bootloaders for modernAVR](https://github.com/askn37/multix-zinnia-sdk-modernAVR/tree/main/bootloaders) - AVR-Dx/Ex/Lx/Sx 系統用 Arduino 互換ブートローダー
-  - [Bootloaders for megaAVR / tinyAVR](https://github.com/askn37/multix-zinnia-sdk-megaAVR/tree/main/bootloaders) - tinyAVR-0/1/2、megaAVR-0 系統用 Arduino 互換ブートローダー
-  - [UPDI4AVR-USB](https://github.com/askn37/UPDI4AVR-USB/) - UPDI/PDI/TPI/ISP プログラムライター
-  - [JTAG2UPDI Firmware (Clone)](https://github.com/askn37/jtag2updi/) - UPDI プログラムライター
+  - [euboot : EDBG USB bootloader for AVR-DU series](https://github.com/askn37/euboot) - AVR-DU 系統専用の ネイティブ USB ブートローダー（EDBG プロトコル）
+  - [Bootloaders for modernAVR](https://github.com/askn37/multix-zinnia-sdk-modernAVR/tree/main/bootloaders) - AVR-Dx/Ex/Lx/Sx 系統用 Arduino 互換ブートローダー（STK500 プロトコル）
+  - [Bootloaders for megaAVR / tinyAVR](https://github.com/askn37/multix-zinnia-sdk-megaAVR/tree/main/bootloaders) - tinyAVR-0/1/2、megaAVR-0 系統用 Arduino 互換ブートローダー（STK500 プロトコル）
+  - [UPDI4AVR-USB](https://github.com/askn37/UPDI4AVR-USB/) - UPDI/PDI/TPI/ISP プログラムライター（EDBG プロトコル）
+  - [JTAG2UPDI Firmware (Clone)](https://github.com/askn37/jtag2updi/) - UPDI プログラムライター（STK500 プロトコル）
   - *以下は更新凍結中 : 参考リンク*
     - [UPDI4AVR Software](https://github.com/askn37/UPDI4AVR-Software/)
     - [UPDI4AVR Firmware (FW634B)](https://github.com/askn37/multix-zinnia-updi4avr-firmware-builder/tree/main/libraries/UPDI4AVR/examples/UPDI4AVR_FW634B)
