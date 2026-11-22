@@ -501,7 +501,7 @@ INTERFACE_ASSOCIATION や CS_INTERFACE といった クラス固有定義に関�
 
 この記述子は、装置の通信速度を変更できるときに要求される。`bDescriptorType` は 0x06。`bLength`は 10バイト（0x0A）固定。
 
-現在選択されている速度そのままで通信を継続する（あるいは速度変更に対応しない）装置ではこれを無視して `ZLP`を返せば良い。記述子の内容は [装置記述子](#装置記述子-device-descriptor)に似ており、オフセット 8から 16の 9バイトが抜かれ、最後に予約バイトを付加している。
+現在選択されている速度そのままで通信を継続する（あるいは速度変更に対応しない）装置ではこれを無視して `STALL`を返さなくてはならない。記述子の内容は [装置記述子](#装置記述子-device-descriptor)に似ており、オフセット 8から 16の 9バイトが抜かれ、最後に予約バイトを付加している。
 
 | Ofs | Size | Field                                     | Type           | Description                          |
 | --- | ---- | ----------------------------------------- | -------------- | ------------------------------------ |
@@ -515,12 +515,13 @@ INTERFACE_ASSOCIATION や CS_INTERFACE といった クラス固有定義に関�
 | 8   | 1    | [bNumConfigurations](#bnumconfigurations) | 数値           | 使用可能な構成記述数                 |
 | 9   | 1    | Reserved                                  |                |                                      |
 
+- これを無視する場合、Windowsと macos（おそらく*BSDも）では`ZLP`を返しても良いが、Linuxは`STALL`を返さないとならない。
 - 装置の [bcdUSB](#bcdusb) とホストの既定バージョンと合わないときは、1回は要求されるとみなして良い。[装置記述子](#装置記述子-device-descriptor) の `bMaxPacketSize` が 64 の場合、"High-Speed" 対応可能かを確認すべく要求される。
 - 実際の対応速度や実装は、[bNumConfigurations](#bnumconfigurations) で示される [構成記述子](#構成記述子-configuration-descriptor) 麾下の内容で決まる。
 
 ## 別速度設定記述子 Other Speed Configuration Descriptor
 
-この記述子は、装置の通信速度を変更できるときに要求される。`bDescriptorType` は 0x07。`bLength`は 9バイト（0x09）固定。有効な [構成修飾記述子](#構成修飾記述子-device-qualifier-descriptor) が認識されたのちに要求される。なお USB 3.0 では使用されない。
+この記述子は、装置の通信速度を変更できるときに要求される。`bDescriptorType` は 0x07。`bLength`は 9バイト（0x09）固定。有効な [構成修飾記述子](#構成修飾記述子-device-qualifier-descriptor) が認識されたのちに要求される。なお USB 3.x では使用されない。
 
 | Ofs | Size | Field                                       | Type       | Description                                   |
 | --- | ---- | ------------------------------------------- | ---------- | --------------------------------------------- |
