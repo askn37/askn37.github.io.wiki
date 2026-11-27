@@ -13,6 +13,7 @@ AVR各品種は型番からフラッシュメモリ搭載量、系統種別、�
 
 > 本ページではこれら以前の Atmel世代製品（非UPDI品種）については論じない。
 
+<details>
 - tinyAVR-0 系統
   - modernAVR 系統の始祖。classicVAR 以前とは IOヘッダファイル の内部構造が全く異なる。
   - ATtiny を名乗るので外囲器は 24P以下だが、旧ATmega と単純比較で倍以上のコスト性能比を持つ。
@@ -128,6 +129,77 @@ AVR各品種は型番からフラッシュメモリ搭載量、系統種別、�
   - 製品展開は、Flash 32KiB が 20P/28P/28DIP/32P、Flash 64KiB が 28P/28DIP/32P/48P と少し特殊になっている。
   - UPDI／RESET 割当ピンは用途変更できない。従って HV制御も対応しない。AVR_EB 譲りの PDICFG も備えているので、自己監視機能の干渉も相まって、Brick しうる FUSE 操作には慎重を要する。
   - 対応する "AVR32SD32 Curiosity Nano Evaluation Kit" には、従来のユーザー定義 LED に加えて、自己監視回路向けの 2色LED が追加されている。
+</details>
+
+## 型番の読み方
+
+- tinyAVR、megaAVR
+
+| カラム       | 説明                       |
+| ------------ | -------------------------- |
+| AT           | 製品属                     |
+| tiny,mega    | 系列名                     |
+| 8,16,32,64   | Flash容量                  |
+| 0,1,2        | 製品系統                   |
+| 2..9         | 外囲器ピン数               |
+|              | 1 6pin（製品化なし）       |
+|              | 2 8pin                     |
+|              | 3 10pin（製品化なし）      |
+|              | 4 14pin                    |
+|              | 5 18pin                    |
+|              | 6 20pin                    |
+|              | 7 24pin                    |
+|              | 8 28pin                    |
+|              | 9 40pinまたは 48pin        |
+| -            | セパレータ                 |
+| A,S,SS,M,P,X | 外囲器形式                 |
+|              | A TQFP                     |
+|              | S SOIC300                  |
+|              | SS SOIC150                 |
+|              | M VQFN                     |
+|              | P PDIP                     |
+|              | X SSOP                     |
+| N,F,U        | 温度範囲                   |
+|              | NまたはU -40℃~+105℃        |
+|              | F -40℃~+125℃               |
+| R            | 搬送形式                   |
+|              | (なし)チューブまたはトレイ |
+|              | R テープまたはリール       |
+| -            | (セパレータ)               |
+| VAO          | 変種                       |
+|              | (なし)工業用               |
+|              | VAO 車載用                 |
+
+- AVR
+
+| カラム            | 説明                       |
+| ----------------- | -------------------------- |
+| AVR               | 製品属                     |
+| 16,32,64,128      | Flash容量                  |
+| Dx,Ex,Lx,Sx       | 製品系統                   |
+| 14,20,28,32,48,64 | 外囲器ピン数               |
+| T                 | 搬送形式                   |
+|                   | (なし)チューブまたはトレイ |
+|                   | T テープまたはリール       |
+| -                 | セパレータ                 |
+| I,E               | 温度範囲                   |
+|                   | I -40℃~+105℃               |
+|                   | E -40℃~+125℃               |
+| /                 | セパレータ                 |
+| MR/RXB/PT/SP...   | 外囲器形式                 |
+|                   | MR VQFN64                  |
+|                   | 6LX VQFN48                 |
+|                   | RXB VQFN32                 |
+|                   | STX VQFN28                 |
+|                   | 3LW VQFN28                 |
+|                   | 2LX VQFN20                 |
+|                   | PT TQFP32                  |
+|                   | SS SSOP                    |
+|                   | SO SOIC                    |
+|                   | SL SOIC                    |
+|                   | ST TSSOP                   |
+|                   | SP SPDIP                   |
+
 
 ## 周辺機能数比較
 
@@ -249,25 +321,32 @@ UPDI から SIB 情報を取得すると、NVMCTRL のバージョンを外部�
 | $0E    | -              | -            | ADDR2      | ADDR2      | ADDR2      | ADDR2      |
 | $0F    | -              | -            | -          | -          | -          | -          |
 
-> version 1 は欠番。便宜上 version 0 を 1 と称する資料もある。\
-> 24-bit ADDR の系列は、MSBセットで コード領域に対する SPM/ELPM アクセス方式選択となる。\
-> UPDI機能の USERROW 外部書込方法は、全種で共通・互換。\
-> version 6 = AVR_SD は ECC メモリ搭載なので、データバス幅が他とは異なる。
+> SIB詳細はデータシートにも ATDF定義にもないため、この版番号は 実機アクセスでしか確認する方法がない。\
+> 版番号0のみ、HV制御ピンとパルス電圧が異なる。また SPM/ELPM 命令がない。
+> 版番号1 は欠番。便宜上 版番号0 を 1と称する資料もあるが、SIBにそのような番号は認められない。\
+> 版番号2 以降は、Flashに対し、24bitアドレスの MSBセットで コード領域に対する SPM/ELPM 命令方式となる。\
+> 版番号2,4,6 は、Flashページ粒度が 512バイトである。\
+> 版番号4,5,6 は、BOOTROW を持ち、FUSE、SIGROW 開始番地も異なる。\
+> 版番号6 == AVR_SD は ECC メモリ搭載なので、データバス幅が 24bitとなる。また HV制御には対応しない。\
+> UPDI機能の施錠時 USERROW 外部書込方法は、全版番号で共通。
 
 ### UPDI HV Control
 
-| HV電圧 | 機能       | 端子 | 系統               |
-| ------ | ---------- | ---- | ------------------ |
-| 12V    | UPDI/RESET | PA0  | tinyAVR-0/1        |
-| 9V-12V | UPDI/RESET | PA0  | tinyAVR-2          |
-| 7.5V   | RESET      | PF6  | AVR_DD/DU/EA/EB/LA |
-| -      | UPDI       | PF7  | AVR_DD/DU/EA/EB/LA |
+| HV電圧 | 機能       | 端子 | HV版番号 | 系統                    |
+| ------ | ---------- | ---- | -------- | ----------------------- |
+| 12V    | UPDI/RESET | PA0  | 0        | tinyAVR-0/1             |
+| 9V-12V | UPDI/RESET | PA0  | 0        | tinyAVR-2               |
+| 7.5V   | RESET      | PF6  | 2        | AVR_DD/DU/EA/EB/LA      |
+| -      | UPDI       | PF7  | 2        | AVR_DD/DU/EA/EB/LA      |
+| 非対応 |            |      | 1,3      | megaAVR-0、AVR_DA/DB/SD |
 
-> megaAVR-0 AVR_DA/DB/SD は HV機能なし。（UPDI端子は専用）\
+> megaAVR-0 と AVR_DA/DB/SD は HV機能なし。（UPDI端子は専用）\
 > 何れも HV電圧印加は単発パルス。（レベルではない）\
 > tinyAVR-2 の HV許可電圧は 9V〜12V。（12V推奨）\
 > AVR_DD の PF6端子定格は 9V。（7.5V推奨）\
-> AVR_DU/EA/EB の PF6端子 __絶対__ 定格は 9V。（7.5V推奨）
+> AVR_DU/EA/EB の PF6端子 __絶対__ 定格は 9V。（7.5V推奨）\
+> ATDF定義での HV版番号は、0=UPDI12V、2=RESET7V5、1,3=非対応となる。\
+> AVR_SD に HV制御端子はないが、HV版番号は 3を割り当てられている。
 
 ### UPDI REVID
 
@@ -302,7 +381,7 @@ UPDI から SIB 情報を取得すると、NVMCTRL のバージョンを外部�
 > SIGNATURE_1=$96の場合、コード中では `__AVR_ARCH__`が102=64KiB か 103=48KiB かで容量を判定できる。\
 > UPDI層では SIB先頭が 'mega'か'AVR' かで判定できる。\
 > SIGNATURE_2は $51か $52が 48KiBである。\
-> SIGNATURE_0のアドレスは一般に 0x1100だが、AVR_EB系統のみは 0x1080である。
+> SIGNATURE_0のアドレスは 0x1100だが、AVR_EB以降の系統は 0x1080に移動している。
 
 ### SIGNATURE_1/2 対照表
 
@@ -395,18 +474,19 @@ UPDI から SIB 情報を取得すると、NVMCTRL のバージョンを外部�
 
 マクロ定数`__AVR_ARCH__`は、デバイスのメモリマップ（およびリンカースクリプト）と密接な関係にある。
 
-- `__AVR_ARCH__=103`は、CODE領域とDATA領域の合計が 64KiB未満で、CODE領域はDATA領域中の一部に全て固定的に MAPPING されている。AVR**以外は SPM/ELPM を使用できない。
-- `__AVR_ARCH__=103`は、CODE領域が 64KiBで、FLMAP（0か1、初期値1）が指定でき、CODE領域は 32KiBずつ DATA領域に MAPPING できる。RAMPZレジスタはなく（0固定で）、SPM/ELPM で CODE領域にリニアにアクセスできる。
+- `__AVR_ARCH__=103`は、CODE領域とDATA領域の合計が 64KiB未満で、CODE領域はDATA領域中の一部に全て固定的に MAPPING されている。故に`PRGMEM`を意識する必要がない。tinyAVRと megaAVRは全てこれに属するが、SPM/ELPM を使用できない。
+- `__AVR_ARCH__=102`は、CODE領域が 64KiBで、FLMAP（0か1、初期値1）が指定でき、CODE領域は 32KiBずつ DATA領域に MAPPING できる。RAMPZレジスタはなく（0固定で）、SPM/ELPM で CODE領域にリニアにアクセスできる。
 - `__AVR_ARCH__=104`は、CODE領域が 128KiBで、FLMAP（0から3、初期値3）が指定でき、CODE領域は 32KiBずつ DATA領域に MAPPING できる。RAMPZレジスタがあり（0か1が指定でき）、SPM/ELPM で CODE領域にリニアにアクセスできる。
 
-| Num | Linker      | FLMAP | RAMPZ | 型番                                       |
-| --: | ----------- | ----: | ----: | ------------------------------------------ |
-| 103 | avrxmega3.x |     - |     - | tinyAVR-0/1/2、mrgaAVR-0、AVR16**、AVR32** |
-| 102 | avrxmega2.x |     o |     - | AVR64**                                    |
-| 104 | avrxmega4.x |     o |     o | AVR128**                                   |
+| Num | Linker      | SPM/ELPM | FLMAP | RAMPZ | 型番                     |
+| --: | ----------- | -------: | ----: | ----: | ------------------------ |
+| 103 | avrxmega3.x |        - |     - |     - | tinyAVR-0/1/2、mrgaAVR-0 |
+| 103 | avrxmega3.x |        o |     - |     - | AVR16**、AVR32**         |
+| 102 | avrxmega2.x |        o |     o |     - | AVR64**                  |
+| 104 | avrxmega4.x |        o |     o |     o | AVR128**                 |
 
 > AVR** 属の 8KiB 製品は存在しない。（ブリーフノート中には記載がある）\
-> ベクターテーブルの粒度`_VECTOR_SIZE`は、`__AVR_ARCH__`とは無関係に、CODE領域が 8KiB以下なら 2、そうでなければ 4となる。つまり AVR** 属は全て 4（2ワード）である。
+> ベクターテーブルの粒度`_VECTOR_SIZE`は、`__AVR_ARCH__`とは無関係に、CODE領域が 8KiB以下なら 2、そうでなければ 4となる。つまり 8KiB品種未発売の AVR** 属は全て 4（2ワード）である。
 
 ## 内蔵フラッシュメモリ
 
