@@ -14,7 +14,7 @@ __警告: Arduino互換APIは提供されない。__
   - [__MultiX Zinnia Product SDK [megaAVR]__](https://github.com/askn37/multix-zinnia-sdk-megaAVR)
     - megaAVR-0 と tinyAVR-0/1/2 系統。（Atmelブランド世代）
   - [__MultiX Zinnia Product SDK [modernAVR]__](https://github.com/askn37/multix-zinnia-sdk-modernAVR)
-    - AVR DA/DB/DD/EA 系統。（Microchipブランド世代）
+    - AVR DA/DB/DD/DU/EA/EB/LA/SD 系統。（Microchipブランド世代）
   - [__MultiX Zinnia Product SDK [reduceAVR]__](https://github.com/askn37/multix-zinnia-sdk-reduceAVR)
     - 旧世代AVRのうち TPI方式に対応した系統。（Atmelブランド世代）
 - [__BuildOptions__](SDK_BuildOptions) -- IDEサブメニューで変更できるビルド設定 :up:
