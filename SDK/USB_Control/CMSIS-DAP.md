@@ -151,14 +151,12 @@ C0        M End Collection                        ;Close collection
 
 ```
 Host to Device Request
-| BYTE | SHORT *| WORD ***|
-> CMD  | RecLen | Data    |
-|******|********|+++++++++|
+| BYTE | SHORT  | WORD |
+> CMD  | RecLen | Data |
 
 Device to Host Response
-| BYTE ***| WORD **********|
-< (CMD)   | Register Value |
-|*Reserved|****************|
+| BYTE  | WORD           |
+< (CMD) | Register Value |
 ```
 
 - 応答の最初の1バイトは、仕様では未定義で、慣例的には コマンド番号で折り返す。
@@ -310,9 +308,9 @@ AVR_CMD コマンドは、装置に送るべき AVR プロトコル を 60（あ
 *AVR_CMD 実行例*
 
 ```
-EP1_OUT 0x80,0x12,0x3C,最初の60バイト
+EP1_OUT 0x80,0x12,0x003C,最初の60バイト
 EP2_IN  0x80,0x00
-EP1_OUT 0x80,0x22,0x28,残りの40バイト
+EP1_OUT 0x80,0x22,0x0028,残りの40バイト
 EP2_IN  0x80,0x01
 ```
 
@@ -349,9 +347,9 @@ AVR_RSP コマンドは、ホストから装置に応答すべき AVR レスポ�
 EP1_OUT 0x81      （AVR_RSP要求）
 EP2_IN  0x81,0x00 （装置からの返却なし）
 EP1_OUT 0x81      （再送）
-EP2_IN  0x81,0x12,0x3C,最初の60バイト
+EP2_IN  0x81,0x12,0x003C,最初の60バイト
 EP1_OUT 0x81
-EP2_IN  0x81,0x22,0x14,残りの20バイト
+EP2_IN  0x81,0x22,0x0014,残りの20バイト
 ```
 
 > AVR_CMD と違い、ホストからは FragmentInfo を要求しない仕様なので、喪失パケット検出／再送はできない。<br/>

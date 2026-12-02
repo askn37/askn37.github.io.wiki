@@ -17,7 +17,7 @@ __警告: Arduino互換APIは提供されない。__
     - AVR DA/DB/DD/DU/EA/EB/LA/SD 系統。（Microchipブランド世代）
   - [__MultiX Zinnia Product SDK [reduceAVR]__](https://github.com/askn37/multix-zinnia-sdk-reduceAVR)
     - 旧世代AVRのうち TPI方式に対応した系統。（Atmelブランド世代）
-- [__BuildOptions__](SDK_BuildOptions) -- IDEサブメニューで変更できるビルド設定 :up:
+- [__BuildOptions__](SDK_BuildOptions) -- IDEサブメニューで変更できるビルド設定
 - __[Core Modules](https://github.com/askn37/MacroMicroAPI_core) リファレンス__
   - [Macro_API](Macro_API)
   - [Micro_API](Micro_API)
@@ -128,10 +128,11 @@ __警告: Arduino互換APIは提供されない。__
       - [USB HIDクラス記述子](USB_HID_Class)
       - [USB CDC-ACMクラス記述子](USB_CDC_ACM)
       - **USB DFUクラス**
-        - [USB Device Firmware Upgrade 規約 Revision 1.1](USB_DFU) :new:
-        - [Atmel USB DFU Bootloader](USB_ATML_DFU) :new:
-        - [Atmel USB FLIP DFU Protocol (AVR4023)](USB_ATML_FLIP_DFU) :new:
-      - [CMSIS-DAP Protocol / EDBG-based Protocol](CMSIS-DAP) :new:
+        - [USB Device Firmware Upgrade 規約 Revision 1.1](USB_DFU)
+        - [Atmel USB DFU Bootloader](USB_ATML_DFU)
+        - [Atmel USB FLIP DFU Protocol (AVR4023)](USB_ATML_FLIP_DFU)
+      - [CMSIS-DAP Protocol / EDBG-based Protocol](CMSIS-DAP)
+        - [EDBG-based Protocol 概略](EDBG) :new:
 - __Appendix__
   - [modernAVR 周辺機能比較一覧](Peripheral)
   - [ICSPコネクタ端子配列](ICSP_Connector)
