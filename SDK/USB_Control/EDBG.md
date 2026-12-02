@@ -469,7 +469,7 @@ ARCH==PDI／UPDI ブランチのペイロード様式は共通。
 > Req | Dummy | bType | dw1  | dw2   | Dummy | Data |
 
 | 0   | 1   | 2... |
-< Res | Len | Data |
+< Res | Sub | Data |
 ```
 
 | Scp | Req | Name           | bType  | dw1        | dw2      | Data    |
@@ -535,7 +535,7 @@ bMTypeと bEType の指定値は以下の意味を持つが、実装依存で全
 < 81 11 00 09 0E XX XX 12 84 01 1E YY ZZ
 ```
 
-### PDI or UPDI - SIGN_OFF
+### PDI or UPDI - SIGN_ON
 
 SIGN_ON は、設定された ARCH値に応じた対象装置接続を開始する。
 成否は RSP_DATA または RSP_FAILED で返却する。
