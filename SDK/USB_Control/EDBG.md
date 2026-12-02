@@ -457,7 +457,7 @@ ARCH値によって構造体定義と分量が異なる。
 
 > 施錠されていたり HV制御が必要な状態の 対象装置では、装置自体から識標型番等が読みだせないので 構造体内容が真に適切か否かを検証できないことに注意。
 
-## EDBG_AVR8 (PDI or UPDI) - Arch $03 or $$05
+## EDBG_AVR8 (PDI or UPDI) - Arch $03 or $05
 
 ARCH==PDI／UPDI ブランチのペイロード様式は共通。
 コマンドによって 2バイト目以降の有無は異なる。
@@ -484,11 +484,11 @@ ARCH==PDI／UPDI ブランチのペイロード様式は共通。
 
 応答は少なくとも2バイトからなり、Data項先頭は ワードアライメントされている。
 
-| Res | Len | Name       | Data | Description |
+| Res | Sub | Name       | Data | Description |
 | --- | --- | ---------- | ---- | ----------- |
 | $00 | $00 | RSP_OK     | -    | 成功        |
-| $84 | $NN | RSP_DATA   | *    | 取得        |
-| $A0 | $00 | RSP_FAILED | -    | 失敗        |
+| $84 | Len | RSP_DATA   | *    | 取得        |
+| $A0 | Err | RSP_FAILED | -    | 失敗        |
 
 bMTypeと bEType の指定値は以下の意味を持つが、実装依存で全てが使われているわけではない。
 
@@ -608,9 +608,9 @@ bMType で指定したメモリ空間の dwAddr から dwLength長の Data を�
 成否は RSP_DATA または RSP_FAILED で返却する。
 ENTER_PROGMODE に成功していなければ、一部の領域を除き常に失敗する。
 
-RSP_DATA の応答は他と異なり、その Len項は常に 1で、その後に dwLength長の Data が後続する。
+RSP_DATA の応答は他と異なり、その Len項は常に 1（あるいは無視）で、その後に dwLength長の Data が後続する。
 JTAG3ペイロード内に Data長を示すフィールドは存在しない。
-（実行長は EDBGヘッダのフラグメント情報から求まるため）
+（実行長は EDBGヘッダのフラグメント情報から求まる）
 
 - UPDI装置の SIBは、UPDI管理空間にあるため ENTER_PROGMODEの成否と無関係に読めなければならない。
 
