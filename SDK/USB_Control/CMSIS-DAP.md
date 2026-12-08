@@ -161,48 +161,48 @@ Device to Host Response
 
 - 応答の最初の1バイトは、仕様では未定義で、慣例的には コマンド番号で折り返す。
 
-| Command     | Group           | Description            |
-| ----------- | --------------- | ---------------------- |
-| 0x00        | General         | DAP_Info               |
-| 0x01        |                 | DAP_HostStatus         |
-| 0x02        |                 | DAP_Connect            |
-| 0x03        |                 | DAP_Disconnect         |
-| 0x08        |                 | DAP_WriteABORT         |
-| 0x09        |                 | DAP_Delay              |
-| 0x0A        |                 | DAP_ResetTarget        |
-| 0x10        | Common SWD/JTAG | DAP_SWJ_Pins           |
-| 0x11        |                 | DAP_SWJ_Clock          |
-| 0x12        |                 | DAP_SWJ_Sequence       |
-| 0x13        | SWD             | DAP_SWD_Configure      |
-| 0x1D        |                 | DAP_SWD_Sequence       |
-| 0x17        | SWO             | DAP_SWO_Transport      |
-| 0x18        |                 | DAP_SWO_Mode           |
-| 0x19        |                 | DAP_SWO_Baudrate       |
-| 0x1A        |                 | DAP_SWO_Control        |
-| 0x1B        |                 | DAP_SWO_Status         |
-| 0x1C        |                 | DAP_SWO_Data           |
-| 0x1E        |                 | DAP_SWO_ExtendedStatus |
-| 0x14        | JTAG            | DAP_JTAG_Sequence      |
-| 0x15        |                 | DAP_JTAG_Configure     |
-| 0x16        |                 | DAP_JTAG_IDCODE        |
-| 0x04        | Transfer        | DAP_TransferConfigure  |
-| 0x05        |                 | DAP_Transfer           |
-| 0x06        |                 | DAP_TransferBlock      |
-| 0x07        |                 | DAP_TransferAbort      |
-| 0x7E        | Atomic          | DAP_QueueCommands      |
-| 0x7F        |                 | DAP_ExecuteCommands    |
-| 0x1F        | UART COM        | DAP_UART_Transport     |
-| 0x20        |                 | DAP_UART_Configure     |
-| 0x21        |                 | DAP_UART_Transfer      |
-| 0x22        |                 | DAP_UART_Control       |
-| 0x23        |                 | DAP_UART_Status        |
-| 0x80...0x9F | Vendor          | DAP_VENDOR_Commands    |
+| Command   | Group           | Description            |
+| --------- | --------------- | ---------------------- |
+| $00       | General         | DAP_Info               |
+| $01       |                 | DAP_HostStatus         |
+| $02       |                 | DAP_Connect            |
+| $03       |                 | DAP_Disconnect         |
+| $08       |                 | DAP_WriteABORT         |
+| $09       |                 | DAP_Delay              |
+| $0A       |                 | DAP_ResetTarget        |
+| $10       | Common SWD/JTAG | DAP_SWJ_Pins           |
+| $11       |                 | DAP_SWJ_Clock          |
+| $12       |                 | DAP_SWJ_Sequence       |
+| $13       | SWD             | DAP_SWD_Configure      |
+| $1D       |                 | DAP_SWD_Sequence       |
+| $17       | SWO             | DAP_SWO_Transport      |
+| $18       |                 | DAP_SWO_Mode           |
+| $19       |                 | DAP_SWO_Baudrate       |
+| $1A       |                 | DAP_SWO_Control        |
+| $1B       |                 | DAP_SWO_Status         |
+| $1C       |                 | DAP_SWO_Data           |
+| $1E       |                 | DAP_SWO_ExtendedStatus |
+| $14       | JTAG            | DAP_JTAG_Sequence      |
+| $15       |                 | DAP_JTAG_Configure     |
+| $16       |                 | DAP_JTAG_IDCODE        |
+| $04       | Transfer        | DAP_TransferConfigure  |
+| $05       |                 | DAP_Transfer           |
+| $06       |                 | DAP_TransferBlock      |
+| $07       |                 | DAP_TransferAbort      |
+| $7E       | Atomic          | DAP_QueueCommands      |
+| $7F       |                 | DAP_ExecuteCommands    |
+| $1F       | UART COM        | DAP_UART_Transport     |
+| $20       |                 | DAP_UART_Configure     |
+| $21       |                 | DAP_UART_Transfer      |
+| $22       |                 | DAP_UART_Control       |
+| $23       |                 | DAP_UART_Status        |
+| $80...$9F | Vendor          | DAP_VENDOR_Commands    |
 
 - DAP_Info は、すべての対応装置でなにがしか実装されているはず。それ以外はベンダーで対応の可否が異なる。
 - DAP_HostStatus は接続テスト用で、装置に装備した LEDを任意で”Lチカ”させられる機能。ないこともある。
 - DAP_Connect / DAP_Disconnect は、装置=ターゲット間との接続開始／終了制御する機能。たいてい実装されている。
 - UART COM群は、CDC-ACMの SerialState 等と同じ機能を、DAPコマンド層で扱えるようにしたもの。OCD（GDB）経由での制御を想定。
-- `0x80`から`0x9F`の 32個の IDは、ベンダーコマンドセクションという。この範囲は各ベンダーが自由に定義することができるが、当然ベンダーが異なれば IDが重複することになるので、DAP_Info#Product_Name コマンド等で どのベンダー対応なのかを識別できることが好ましい。
+- `$80`から`$9F`の 32個の IDは、ベンダーコマンドセクションという。この範囲は各ベンダーが自由に定義することができるが、当然ベンダーが異なれば IDが重複することになるので、DAP_Info#Product_Name コマンド等で どのベンダー対応なのかを識別できることが好ましい。
 
 ### DAP_Info Command
 
@@ -211,24 +211,24 @@ DAP_Info コマンドは、すべて 2バイトからなり、EP1_OUTで送出�
 - 全ての実装で全ての機能が実装されているわけではない。おもな対応機能は "Capabilities" で返すビットマップで示される。
 - 結果の "String" は UTF8 形式。ゼロ長応答可。*UTF16-LE ではない*
 
-| ID   | Function                   | Response |
-| ---- | -------------------------- | -------- |
-| 0x01 | Vendor Name                | String   |
-| 0x02 | Product Name               | String   |
-| 0x03 | Serial Number              | String   |
-| 0x04 | CMSIS-DAP Protocol Version | String   |
-| 0x05 | Target Device Vendor       | String   |
-| 0x06 | Target Device Name         | String   |
-| 0x07 | Target Board Vendor        | String   |
-| 0x08 | Target Board Name          | String   |
-| 0x09 | Product Firmware Version   | String   |
-| 0xF0 | Capabilities               | BYTE(1)  |
-| 0xF1 | Test Domain Timer          | DWORD(8) |
-| 0xFB | UART Receive Buffer Size   | WORD(4)  |
-| 0xFC | UART Transmit Buffer Size  | WORD(4)  |
-| 0xFD | SWO Trace Buffer Size      | WORD(4)  |
-| 0xFE | maximum Packet Count       | BYTE(1)  |
-| 0xFF | maximum Packet Size        | SHORT(2) |
+| ID  | Function                   | Response |
+| --- | -------------------------- | -------- |
+| $01 | Vendor Name                | String   |
+| $02 | Product Name               | String   |
+| $03 | Serial Number              | String   |
+| $04 | CMSIS-DAP Protocol Version | String   |
+| $05 | Target Device Vendor       | String   |
+| $06 | Target Device Name         | String   |
+| $07 | Target Board Vendor        | String   |
+| $08 | Target Board Name          | String   |
+| $09 | Product Firmware Version   | String   |
+| $F0 | Capabilities               | BYTE(1)  |
+| $F1 | Test Domain Timer          | DWORD(8) |
+| $FB | UART Receive Buffer Size   | WORD(4)  |
+| $FC | UART Transmit Buffer Size  | WORD(4)  |
+| $FD | SWO Trace Buffer Size      | WORD(4)  |
+| $FE | maximum Packet Count       | BYTE(1)  |
+| $FF | maximum Packet Size        | SHORT(2) |
 
 - "CMSIS-DAP Protocol Version" は "2.1.2" 等と書く。
 - "Test Domain Timer" は Cortex 依存の汎用 32 bit タイマー設定周波数。*FLOATかも*
@@ -265,19 +265,19 @@ DAP_Info コマンドは、すべて 2バイトからなり、EP1_OUTで送出�
 
 EDBGベースでの "AVR Communication Protocol" が使用される実装では、以下の CMSIS-DAP ベンダーコマンドが使用される。EDBG 仕様プロトコルの根幹部分。
 
-| ID   | Command      | Usage    | Description                                           |
-| ---- | ------------ | -------- | ----------------------------------------------------- |
-| 0x80 | AVR_CMD      | AVR      | AVRプロトコルをカプセル化したコマンド                   |
-| 0x81 | AVR_RSP      | AVR      | AVRプロトコルをカプセル化したレスポンス（のポーリング） |
-| 0x82 | AVR_EVT      | AVR      | AVRプロトコルをカプセル化したイベント（のポーリング）   |
-| 0x83 | GET_CONFIG   | EDBG     | EDBGボード構成の取得                                  |
-| 0x84 | SET_CONFIG   | EDBG     | EDBGボード構成の設定（"HHB"が付く製品のみ）           |
-| 0x85 | RESET        | ARM      | カスタムリセットシーケンスの実行                      |
-| 0x86 | ERASE_PIN    | ARM/EDBG | 消去ピン（Erase Pin）の制御                           |
-| 0x87 | SERIAL_TRACE | ARM      | 直列トレース取得コマンド                          |
-| 0x88 | GET_REQUEST  | EDBG     | EDBGの GETコマンドをカプセル化したもの                |
-| 0x89 | SET_REQUEST  | EDBG     | EDBGの SETコマンドをカプセル化したもの                |
-| 0x8A | DATA_POLLING | ALL      | データポーリングサービスの設定                        |
+| ID  | Command      | Usage    | Description                                             |
+| --- | ------------ | -------- | ------------------------------------------------------- |
+| $80 | AVR_CMD      | AVR      | AVRプロトコルをカプセル化したコマンド                   |
+| $81 | AVR_RSP      | AVR      | AVRプロトコルをカプセル化したレスポンス（のポーリング） |
+| $82 | AVR_EVT      | AVR      | AVRプロトコルをカプセル化したイベント（のポーリング）   |
+| $83 | GET_CONFIG   | EDBG     | EDBGボード構成の取得                                    |
+| $84 | SET_CONFIG   | EDBG     | EDBGボード構成の設定（"HHB"が付く製品のみ）             |
+| $85 | RESET        | ARM      | カスタムリセットシーケンスの実行                        |
+| $86 | ERASE_PIN    | ARM/EDBG | 消去ピン（Erase Pin）の制御                             |
+| $87 | SERIAL_TRACE | ARM      | 直列トレース取得コマンド                                |
+| $88 | GET_REQUEST  | EDBG     | EDBGの GETコマンドをカプセル化したもの                  |
+| $89 | SET_REQUEST  | EDBG     | EDBGの SETコマンドをカプセル化したもの                  |
+| $8A | DATA_POLLING | ALL      | データポーリングサービスの設定                          |
 
 ### AVR_CMD Command
 
@@ -292,8 +292,8 @@ AVR_CMD コマンドは、装置に送るべき AVR プロトコル を 60（あ
 
 | Field         | Byte | Description                                 |
 | ------------- | ---- | ------------------------------------------- |
-| AVR_CMD       | 1    | 0x80                                        |
-| FragmentInfo  | 1    | フラグメント情報（通番 m : 全数 n）        |
+| AVR_CMD       | 1    | $80                                         |
+| FragmentInfo  | 1    | フラグメント情報（通番 m : 全数 n）         |
 | Size          | 2    | 以下の AVR パケットのバイト長 N（MSB 先行） |
 | CommandPacket | N    | 細分化された AVR パケット                   |
 
@@ -301,20 +301,22 @@ AVR_CMD コマンドは、装置に送るべき AVR プロトコル を 60（あ
 
 | Field        | Byte | Description                               |
 | ------------ | ---- | ----------------------------------------- |
-| AVR_CMD      | 1    | 0x80                                      |
-| FragmentCode | 1    | 0x00: 次フラグメント送信要求 (m < n)      |
-|              |      | 0x01: AVR パケット全体の受領完了 (m == n) |
+| AVR_CMD      | 1    | $80                                      |
+| FragmentCode | 1    | $00: 次フラグメント送信要求 (m < n)      |
+|              |      | $01: AVR パケット全体の受領完了 (m == n) |
 
 *AVR_CMD 実行例*
 
 ```
-EP1_OUT 0x80,0x12,0x003C,最初の60バイト
-EP2_IN  0x80,0x00
-EP1_OUT 0x80,0x22,0x0028,残りの40バイト
-EP2_IN  0x80,0x01
+// 例えば 100バイトのペイロードを送る場合
+
+> 80 12 00 3C <最初の60バイト>
+< 80 00
+> 80 22 00 28 <残りの40バイト>
+< 80 01
 ```
 
-途中で `0x80,0x01` を返したりタイムアウトすれば、エラー中断となる。都度受信する CommandPacket 領域は、別のバッファに memcpy して直列化し、所望の AVR プロトコル全体を再構成する。
+途中で `$80 $01` を返したりタイムアウトすれば、エラー中断となる。都度受信する CommandPacket 領域は、別のバッファに memcpy して直列化し、所望の AVR プロトコル全体を再構成する。
 
 > 仕様上は、必ずしも毎回きっちり 60（508）バイトずつ細分化する必要はない。15フラグメントの範疇で任意に区切っても、問題ないことになっている。
 > データ構造とハンドシェークの仕様により 喪失パケット検出／再送要求も可能とみられるが、現状では実装要件にない。
@@ -327,7 +329,7 @@ AVR_RSP コマンドは、ホストから装置に応答すべき AVR レスポ�
 
 | Field   | Byte | Description |
 | ------- | ---- | ----------- |
-| AVR_RSP | 1    | 0x81        |
+| AVR_RSP | 1    | $81         |
 
 > パケットの残りは棄却する。
 
@@ -335,8 +337,8 @@ AVR_RSP コマンドは、ホストから装置に応答すべき AVR レスポ�
 
 | Field        | Byte | Description                                 |
 | ------------ | ---- | ------------------------------------------- |
-| AVR_RSP      | 1    | 0x81                                        |
-| FragmentInfo | 1    | 0x00: 装置は応答を返す準備ができていない    |
+| AVR_RSP      | 1    | $81                                         |
+| FragmentInfo | 1    | $00: 装置は応答を返す準備ができていない     |
 |              |      | その他: フラグメント情報（通番 m : 全数 n） |
 | Size         | 2    | 以下の AVR パケットのバイト長 N（MSB 先行） |
 | Response     | N    | 細分化された AVR レスポンス                 |
@@ -344,12 +346,14 @@ AVR_RSP コマンドは、ホストから装置に応答すべき AVR レスポ�
 *AVR_RSP 実行例*
 
 ```
-EP1_OUT 0x81      （AVR_RSP要求）
-EP2_IN  0x81,0x00 （装置からの返却なし）
-EP1_OUT 0x81      （再送）
-EP2_IN  0x81,0x12,0x003C,最初の60バイト
-EP1_OUT 0x81
-EP2_IN  0x81,0x22,0x0014,残りの20バイト
+// 例えば 80バイトのペイロードを得る場合
+
+> 81          （AVR_RSP要求）
+< 81 00       （装置からの返却なし）
+> 81          （ポーリング）
+< 81 12 00 3C <最初の60バイト>
+> 81
+< 81 22 00 14 <残りの20バイト>
 ```
 
 > AVR_CMD と違い、ホストからは FragmentInfo を要求しない仕様なので、喪失パケット検出／再送はできない。<br/>
@@ -362,7 +366,7 @@ AVR_EVT コマンドは、AVR_RSP コマンド と同様のポーリングによ
 
 | Field   | Byte | Description |
 | ------- | ---- | ----------- |
-| AVR_EVT | 1    | 0x82        |
+| AVR_EVT | 1    | $82         |
 
 > パケットの残りは棄却する。
 
@@ -370,7 +374,7 @@ AVR_EVT コマンドは、AVR_RSP コマンド と同様のポーリングによ
 
 | Field   | Byte | Description                                 |
 | ------- | ---- | ------------------------------------------- |
-| AVR_EVT | 1    | 0x82                                        |
+| AVR_EVT | 1    | $82                                         |
 | Size    | 2    | 以下の AVR パケットのバイト長 N（MSB 先行） |
 |         |      | ただし 0 の場合は、応答すべきイベントなし   |
 | Event   | N    | AVR イベントエンベロープ                    |
@@ -383,44 +387,44 @@ EDBG における AVR 通信プロトコルは、AVR_CMD と AVR_RSP、または
 
 *Command Frame Format*
 
-| Field               | Size | Value                                      |
-| ------------------- | ---- | ------------------------------------------ |
-| SOF                 | 1    | 0x0E（*Start of Frame* 固定値）    |
-| Protocol version    | 1    | 0x00（全パケット共通、現バージョンでは 0） |
-| Sequence ID         | 2    | 0x00 からインクリメント（LSB先行）         |
-| Protocol handler ID | 1    | 宛先サブプロトコルハンドラのID             |
-| Payload             | N    | 宛先サブプロトコルに依存した様式データ     |
+| Field               | Size | Value                                     |
+| ------------------- | ---- | ----------------------------------------- |
+| SOF                 | 1    | $0E（*Start of Frame* 固定値）            |
+| Protocol version    | 1    | $00（全パケット共通、現バージョンでは 0） |
+| Sequence ID         | 2    | $00 からインクリメント（LSB先行）         |
+| Protocol handler ID | 1    | 宛先サブプロトコルハンドラのID            |
+| Payload             | N    | 宛先サブプロトコルに依存した様式データ    |
 
 *Response Frame Format*
 
 | Field               | Size | Value                                    |
 | ------------------- | ---- | ---------------------------------------- |
-| SOF                 | 1    | 0x0E                                     |
+| SOF                 | 1    | $0E                                      |
 | Sequence ID         | 2    | 受信したIDの折り返し（LSB先行）          |
 | Protocol handler ID | 1    | 送信元サブプロトコルハンドラのID         |
 | Payload             | N    | 送信元サブプロトコルに依存した様式データ |
 
 *Event Response Frame Format*
 
-| Field               | Size | Value                                      |
-| ------------------- | ---- | ------------------------------------------ |
-| SOF                 | 1    | 0x0E（*Start of Frame* 固定値）            |
-| Protocol version    | 1    | 0x00（全パケット共通、現バージョンでは 0） |
-| Sequence ID         | 2    | 0x00 からインクリメント（LSB先行）         |
-| Protocol handler ID | 1    | 送信元サブプロトコルハンドラのID           |
-| Payload             | N    | 送信元サブプロトコルに依存した様式データ   |
+| Field               | Size | Value                                     |
+| ------------------- | ---- | ----------------------------------------- |
+| SOF                 | 1    | $0E（*Start of Frame* 固定値）            |
+| Protocol version    | 1    | $00（全パケット共通、現バージョンでは 0） |
+| Sequence ID         | 2    | $00 からインクリメント（LSB先行）         |
+| Protocol handler ID | 1    | 送信元サブプロトコルハンドラのID          |
+| Payload             | N    | 送信元サブプロトコルに依存した様式データ  |
 
 *Protocol Sub-sets*
 
-| ID   | Name              | Description                                                 |
-| ---- | ----------------- | ----------------------------------------------------------- |
-| 0x00 | DISCOVERY         | 支援される機能セットを検出するための機能                    |
-| 0x01 | HOUSEKEEPING (HK) | 管理・保守（ハウスキーピング）機能                          |
-| 0x11 | AVRISP            | SPI実装ベースの AVRISP 様式プログラミング                   |
-| 0x12 | AVR8GENERIC       | debugWIRE/JTAG/PDI/UPDI実装ベースの JTAG3 様式プログラミング |
-| 0x13 | AVR32GENERIC      | AVR32実装ベースの JTAG/aWire 様式プログラミング              |
-| 0x14 | TPI               | TPI実装ベースの STK600-XPRG 様式プログラミング              |
-| 0x20 | EDBG_CTRL         | EDBG の制御および設定                                       |
+| ID  | Name              | Description                                                  |
+| --- | ----------------- | ------------------------------------------------------------ |
+| $00 | DISCOVERY         | 支援される機能セットを検出するための機能                     |
+| $01 | HOUSEKEEPING (HK) | 管理・保守（ハウスキーピング）機能                           |
+| $11 | AVRISP            | SPI実装ベースの AVRISP 様式プログラミング                    |
+| $12 | AVR8GENERIC       | debugWIRE/JTAG/PDI/UPDI実装ベースの JTAG3 様式プログラミング |
+| $13 | AVR32GENERIC      | AVR32実装ベースの JTAG/aWire 様式プログラミング              |
+| $14 | TPI               | TPI実装ベースの STK600-XPRG 様式プログラミング               |
+| $20 | EDBG_CTRL         | EDBG の制御および設定                                        |
 
 - "AVR8GENERIC" ペイロードには、さらに下層の各実装別 サブプロトコルハンドラ構造がある。つまり、例えば UPDI読み書き指令は、"USB-HID > CMSIS-DAP > EDBG > AVR8GENERIC > UPDI" という 5重のプロトコル階層の中に格納されている。
 
